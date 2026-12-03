@@ -1030,6 +1030,11 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 /* 2026-12-03 공부 > 영상 학습: 썸네일 카드 격자 + 상세(학습 화면 iframe) */
 #vlBox[hidden]{display:none}
 .vlhow{margin:0 0 12px;font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}.vlhow code{padding:1px 6px;border-radius:6px;background:var(--pill);color:var(--ink);font-size:12.5px}
+/* 2026-12-04 채널별 탭(알파남 등): 기존 .seg 모양 그대로, 좁은 화면에서는 줄바꿈 없이 가로로 밀린다 */
+.vlseg{display:flex;width:fit-content;max-width:100%;margin:0 0 14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vlseg::-webkit-scrollbar{display:none}
+.vlseg button{flex:none;white-space:nowrap}
+.vlseg button .num{font-weight:600;opacity:.7;margin-left:2px}
 .vlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .vlcard{display:grid;grid-template-rows:auto 1fr;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);background:var(--solid);border-radius:16px;cursor:pointer;font:inherit;color:inherit;min-width:0;transition:border-color .15s,transform .15s}
 .vlcard:hover{border-color:var(--acc)}
@@ -3572,6 +3577,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   }
   /* 2026-12-03 사용자 "유튜브 학습노트 … 공부탭에 넣어줘 … 썸네일도", 레이아웃 제안에 "응": 영상 학습만 썸네일 카드 격자로, 누르면 만든 학습 화면을 그대로(iframe srcdoc) 연다.
      자료는 vlearn 컬렉션(vlearn_export.py, Youtube_upload 학습노트 폴더). 영상 주소가 없는 강의는 제목 표지를 그린다 */
+  let vlCh = 'all';
+  function setVlCh(c){ vlCh = c; }
   function vlHit(n){
     const qs = noteQ.toLowerCase().split(/\s+/).filter(Boolean); if (!qs.length) return true;
     const t = [n.title, n.sub, n.source, n.summary, (n.points || []).join(' '), (n.tags || []).join(' '), (n.inside || []).join(' ')].join('\n').toLowerCase();
@@ -3586,10 +3593,19 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const n = curVl && vlearn.find(x => x.id === curVl);
     if (!n) {
       curVl = null; box.dataset.cur = '';
-      const list = vlearn.filter(vlHit);
+      /* 2026-12-04 사용자 "영상학습 탭에 알파남 거 따로 탭 만들어주라": 채널(첫 태그)별 탭. 카드가 3개 이상인 채널만 탭이 되고 나머지는 '그 밖' */
+      const chOf = x => (x.tags || [])[0] || '';
+      const cnt = {}; vlearn.forEach(x => { const c = chOf(x); if (c) cnt[c] = (cnt[c] || 0) + 1; });
+      const chs = Object.keys(cnt).filter(c => cnt[c] >= 3).sort((a, b) => cnt[b] - cnt[a]);
+      if (vlCh !== 'all' && vlCh !== '_etc' && !chs.includes(vlCh)) vlCh = 'all';
+      const inCh = x => vlCh === 'all' || (vlCh === '_etc' ? !chs.includes(chOf(x)) : chOf(x) === vlCh);
+      const etc = vlearn.filter(x => !chs.includes(chOf(x))).length;
+      const seg = chs.length ? `<div class="seg vlseg" role="group" aria-label="채널">${[['all', '전체', vlearn.length]].concat(chs.map(c => [c, c, cnt[c]]), etc ? [['_etc', '그 밖', etc]] : [])
+        .map(([k, l, n]) => `<button type="button" data-vch="${esc(k)}" aria-pressed="${vlCh === k}">${esc(l)} <span class="num">${n}</span></button>`).join('')}</div>` : '';
+      const list = vlearn.filter(inCh).filter(vlHit).sort((a, b) => vlCh === 'all' ? 0 : String(b.date).localeCompare(String(a.date)));
       /* 2026-12-03 사용자 "/yt-study @채널아이디 1달 <- 이거 영상학습탭 ui에 툴팁아이콘 만들어서 넣어줘": 요청 방법 (?) */
       const how = `<p class="vlhow muted">채널 영상을 넣으려면 Claude에게 <code>/yt-study @채널아이디 1달</code> ${qi('Claude에게 이렇게 보내면 그 채널 영상을 유튜브 제미나이 요약으로 여기에 카드로 넣어요. · 기간: 1달·2주·60일(안 쓰면 60일) · "1mo"라고 쓰면 유튜브에 "1개월 전"으로 뜨는 영상만 · 쇼츠도 넣으려면 끝에 "쇼츠 포함" · /를 빼고 "알파남 채널 1달치 영상학습에 넣어줘"라고 해도 돼요 · 15편이 넘으면 몇 편까지 할지 먼저 물어요')}<br>요약 + 대본까지 받아 Claude가 학습하게 하려면 <code>/yt-learn @채널아이디 1달</code> ${qi('2026-12-04 사용자 "대본 받는 것도 적어놔줘": Claude에게 이렇게 보내면 ① 대본(자막)을 받아 Claude가 원문으로 학습하고 ② 인사이트를 공부 탭 글(플레이북)로 올리고 ③ 유튜브 제미나이 요약 카드를 여기에 넣고 카드에 "대본 학습함" 표시를 붙여요. · 기간: 1달·2주·60일(안 쓰면 1달) · /를 빼고 "이 채널 스크립트 따서 학습해"라고 해도 돼요 · 대본은 운영판에 올리지 않고 Claude만 가지고 있어요 · 읽을 양이 아주 많으면(50만 토큰 넘게) 시작 전에 한 번 물어요')}</p>`;
-      box.innerHTML = how + (list.length ? `<div class="vlgrid">${list.map(x => `<button class="vlcard" type="button" data-vl="${esc(x.id)}">
+      box.innerHTML = how + seg + (list.length ? `<div class="vlgrid">${list.map(x => `<button class="vlcard" type="button" data-vl="${esc(x.id)}">
         <span class="vlthumb">${vlThumb(x)}${x.length ? `<span class="vllen num">${esc(x.length)}</span>` : ''}</span>
         <span class="vlbody"><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}
         <span class="vlmeta"><span class="num">${esc(ymd(x.date))}</span>${x.source ? `<span>${esc(x.source)}</span>` : ''}</span>
@@ -3795,6 +3811,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const nc = e.target.closest('[data-ncat]');
     if (nc) { noteCat = nc.dataset.ncat; curNote = null; curVl = null; renderNotes(); return; }
     /* 2026-12-03 공부 > 영상 학습 카드 열기·목록으로 */
+    const vch = e.target.closest('[data-vch]');
+    if (vch) { setVlCh(vch.dataset.vch); renderNotes(); return; }
     const vl = e.target.closest('[data-vl]');
     if (vl) { curVl = vl.dataset.vl; renderNotes(); $('study').scrollIntoView({block:'start'}); return; }
     if (e.target.closest('[data-vlback]')) { curVl = null; renderNotes(); return; }
