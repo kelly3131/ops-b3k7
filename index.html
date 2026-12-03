@@ -1029,6 +1029,7 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .kstat>span:first-child{display:flex;align-items:center}
 /* 2026-12-03 공부 > 영상 학습: 썸네일 카드 격자 + 상세(학습 화면 iframe) */
 #vlBox[hidden]{display:none}
+.vlhow{margin:0 0 12px;font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}.vlhow code{padding:1px 6px;border-radius:6px;background:var(--pill);color:var(--ink);font-size:12.5px}
 .vlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .vlcard{display:grid;grid-template-rows:auto 1fr;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);background:var(--solid);border-radius:16px;cursor:pointer;font:inherit;color:inherit;min-width:0;transition:border-color .15s,transform .15s}
 .vlcard:hover{border-color:var(--acc)}
@@ -3539,12 +3540,14 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if (!n) {
       curVl = null; box.dataset.cur = '';
       const list = vlearn.filter(vlHit);
-      box.innerHTML = list.length ? `<div class="vlgrid">${list.map(x => `<button class="vlcard" type="button" data-vl="${esc(x.id)}">
+      /* 2026-12-03 사용자 "/yt-study @채널아이디 1달 <- 이거 영상학습탭 ui에 툴팁아이콘 만들어서 넣어줘": 요청 방법 (?) */
+      const how = `<p class="vlhow muted">채널 영상을 넣으려면 Claude에게 <code>/yt-study @채널아이디 1달</code> ${qi('Claude에게 이렇게 보내면 그 채널 영상을 유튜브 제미나이 요약으로 여기에 카드로 넣어요. · 기간: 1달·2주·60일(안 쓰면 60일) · "1mo"라고 쓰면 유튜브에 "1개월 전"으로 뜨는 영상만 · 쇼츠도 넣으려면 끝에 "쇼츠 포함" · /를 빼고 "알파남 채널 1달치 영상학습에 넣어줘"라고 해도 돼요 · 15편이 넘으면 몇 편까지 할지 먼저 물어요')}</p>`;
+      box.innerHTML = how + (list.length ? `<div class="vlgrid">${list.map(x => `<button class="vlcard" type="button" data-vl="${esc(x.id)}">
         <span class="vlthumb">${vlThumb(x)}${x.length ? `<span class="vllen num">${esc(x.length)}</span>` : ''}</span>
         <span class="vlbody"><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}
         <span class="vlmeta"><span class="num">${esc(ymd(x.date))}</span>${x.source ? `<span>${esc(x.source)}</span>` : ''}</span>
         ${(x.tags || []).length ? `<span class="vltags">${x.tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}</span></button>`).join('')}</div>`
-        : `<div class="empty">${noteQ ? '찾는 말이 든 영상 학습이 없어요.' : '아직 올라온 영상 학습이 없어요.'}</div>`;
+        : `<div class="empty">${noteQ ? '찾는 말이 든 영상 학습이 없어요.' : '아직 올라온 영상 학습이 없어요.'}</div>`);
       return;
     }
     if (box.dataset.cur === n.id && box.querySelector('iframe')) return;   // 보던 화면은 다시 그리지 않는다(스크롤·입력 유지)
