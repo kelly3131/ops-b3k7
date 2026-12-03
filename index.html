@@ -3588,7 +3588,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       curVl = null; box.dataset.cur = '';
       const list = vlearn.filter(vlHit);
       /* 2026-12-03 사용자 "/yt-study @채널아이디 1달 <- 이거 영상학습탭 ui에 툴팁아이콘 만들어서 넣어줘": 요청 방법 (?) */
-      const how = `<p class="vlhow muted">채널 영상을 넣으려면 Claude에게 <code>/yt-study @채널아이디 1달</code> ${qi('Claude에게 이렇게 보내면 그 채널 영상을 유튜브 제미나이 요약으로 여기에 카드로 넣어요. · 기간: 1달·2주·60일(안 쓰면 60일) · "1mo"라고 쓰면 유튜브에 "1개월 전"으로 뜨는 영상만 · 쇼츠도 넣으려면 끝에 "쇼츠 포함" · /를 빼고 "알파남 채널 1달치 영상학습에 넣어줘"라고 해도 돼요 · 15편이 넘으면 몇 편까지 할지 먼저 물어요')}</p>`;
+      const how = `<p class="vlhow muted">채널 영상을 넣으려면 Claude에게 <code>/yt-study @채널아이디 1달</code> ${qi('Claude에게 이렇게 보내면 그 채널 영상을 유튜브 제미나이 요약으로 여기에 카드로 넣어요. · 기간: 1달·2주·60일(안 쓰면 60일) · "1mo"라고 쓰면 유튜브에 "1개월 전"으로 뜨는 영상만 · 쇼츠도 넣으려면 끝에 "쇼츠 포함" · /를 빼고 "알파남 채널 1달치 영상학습에 넣어줘"라고 해도 돼요 · 15편이 넘으면 몇 편까지 할지 먼저 물어요')}<br>요약 + 대본까지 받아 Claude가 학습하게 하려면 <code>/yt-learn @채널아이디 1달</code> ${qi('2026-12-04 사용자 "대본 받는 것도 적어놔줘": Claude에게 이렇게 보내면 ① 대본(자막)을 받아 Claude가 원문으로 학습하고 ② 인사이트를 공부 탭 글(플레이북)로 올리고 ③ 유튜브 제미나이 요약 카드를 여기에 넣고 카드에 "대본 학습함" 표시를 붙여요. · 기간: 1달·2주·60일(안 쓰면 1달) · /를 빼고 "이 채널 스크립트 따서 학습해"라고 해도 돼요 · 대본은 운영판에 올리지 않고 Claude만 가지고 있어요 · 읽을 양이 아주 많으면(50만 토큰 넘게) 시작 전에 한 번 물어요')}</p>`;
       box.innerHTML = how + (list.length ? `<div class="vlgrid">${list.map(x => `<button class="vlcard" type="button" data-vl="${esc(x.id)}">
         <span class="vlthumb">${vlThumb(x)}${x.length ? `<span class="vllen num">${esc(x.length)}</span>` : ''}</span>
         <span class="vlbody"><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}
