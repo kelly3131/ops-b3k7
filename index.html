@@ -692,6 +692,7 @@ button.b:hover{border-color:var(--faint);background:var(--solid)}
 .nbh>div{min-width:0}
 .nbh b{display:block;font-size:15px;font-weight:600;line-height:1.3}
 .nbh small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.nbrun{font-size:12.5px;color:var(--muted)}.nbrun b{color:var(--ink);font-weight:600} /* 2026-12-03 글쓰기 회차 시각 */
 .nbbig{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .nbbig b{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .nbbig b small{font-size:14px;font-weight:400;color:var(--muted);margin-left:2px}
@@ -782,6 +783,7 @@ details.note>:not(summary){margin-top:6px}
 /* 알약 색: 좋음·나쁨 */
 .pill.ok{background:color-mix(in srgb,var(--ok) 12%,var(--solid));color:var(--ok)}
 .pill.bad{background:color-mix(in srgb,var(--bad) 10%,var(--solid));color:var(--bad)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 12%,var(--solid));color:var(--warn)} /* 2026-12-03 누락 → 재노출 */
 /* 안쪽 카드 둥글기·테두리: 16px + 연한 선으로 */
 .ncard,.nitem,.memo-list li{border-radius:16px}
 .memo-list li,.nitem{border-color:var(--line)}
@@ -2561,11 +2563,13 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       const st = ok >= per ? '<span class="nbst ok">다 걸림</span>' : ok ? `<span class="nbst part">${per - ok}편 남음</span>` : '<span class="nbst zero">예약 없음</span>';
       const dots = Array.from({length: Math.max(per, r.length)}, (_, k) => `<i class="nbd ${r[k] ? r[k].state : ''}"></i>`).join('');
       const sub = [b.id !== b.login && b.login ? '로그인 ' + b.login : b.id, b.profile ? 'Aside ' + b.profile : '프로필 없음'].join(' · ');
+      /* 2026-12-03 사용자 수정 요청 "각 블로그마다 몇시회차에 글쓰는지 표시해줘": newblog_board.py runs(오늘 도는 routine_plan 회차 시각) */
+      const runs = (b.runs || []).length ? `<div class="nbrun">글쓰기 회차 <b class="num">${b.runs.map(h => esc(String(h))).join('·')}시</b></div>` : '';
       /* 2026-11-08 사용자 "블로그 예약 확인이라고 수정하고 기존블로그도 다 해놔": group 기존 → 신규 앞에 줄 제목 */
       const gl = b.group === '기존' ? '기존 블로그' : '신규 블로그', pg = i ? (NB.blogs[i - 1].group === '기존' ? '기존 블로그' : '신규 블로그') : '';
       const head = b.group && gl !== pg ? `<div class="nbsec">${gl}</div>` : '';
       return head + `<article class="nbcard ${cls}" style="--key:${b.key || NB_KEY[i % 10]};--tint:${b.tint || NB_TINT[i % 10]}">
-        <div class="nbh"><span class="itile">${esc((b.name || b.id).slice(0, 1))}</span><div><b>${esc(b.name || b.id)}</b><small>${esc(sub)}</small></div></div>
+        <div class="nbh"><span class="itile">${esc((b.name || b.id).slice(0, 1))}</span><div><b>${esc(b.name || b.id)}</b><small>${esc(sub)}</small></div></div>${runs}
         <div class="nbbig"><b class="num">${ok}<small>/ ${per}편</small></b>${st}</div>
         <div class="nbdots" style="grid-template-columns:repeat(${Math.max(per, r.length)},1fr)">${dots}</div>
         ${r.length ? `<ul class="nbl">${r.map(x => `<li class="${x.state}"><span>${esc(x.time || '--:--')}</span><span title="${esc(x.title)}">${x.state === 'slot' ? '확인 전 · ' : ''}${esc(x.title || '')}</span></li>`).join('')}</ul>` : ''}
@@ -2820,7 +2824,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const keyOf = id => (ALL.concat(SC_EXTRA).find(x => x.id === id) || {}).key || 'var(--muted)';
     const since = s => { const t = String(s || ''); return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(5, 10).replace('-', '.') : t; };
     // 2026-11-19 사용자 댓글 "제목 통째로 검색하면 다 첫번째지.. 순번은 제거" → '노출'만
-    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>`
+    /* 2026-12-03 사용자 수정 요청 "12/2누락 12/3재노출 이런식으로 표시": 누락이었다가 다시 보인 글(post_missing.py missed·back) */
+    const mdS = s => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? (+m[1]) + '/' + (+m[2]) : ''; };
+    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}`
       : p.st === '누락' ? `<span class="pill bad">누락${p.since ? ' · ' + esc(since(p.since)) + '부터' : ''}</span>`
       : `<span class="pill">${esc(p.st || '색인 전')}</span>`;
     const row = p => { const ok = /^https?:\/\//.test(String(p.url || ''));
@@ -3258,7 +3264,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const rvN = t => String(t || '').replace(/\s+/g, ''), rvKey = new Set((SCRV || []).map(v => v.blog + '|' + rvN(v.title)));
     if (ql) rows = rows.filter(r => String(r.title||'').toLowerCase().includes(ql));
     const hl = t => { const s = esc(t); if (!ql) return s; const q2 = esc(ql), i = s.toLowerCase().indexOf(q2); return i < 0 ? s : s.slice(0,i) + '<mark>' + s.slice(i, i+q2.length) + '</mark>' + s.slice(i+q2.length); };
-    $('posts').innerHTML = rows.length ? `<table><thead><tr><th>블로그</th><th>제목</th><th class="hide-s">작성일</th><th class="r">조회수</th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="sw" style="background:${colorOf(r.blog)}"></span></td><td>${rvKey.has(r.blog + '|' + rvN(r.title)) ? '<span class="ktag b" style="margin-right:6px">리뷰</span>' : ''}${hl(r.title)}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written||'')}</td><td class="r num" style="font-weight:800">${r.views}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">${query ? '찾는 제목이 그날 조회된 글에 없어요.' : '그날 조회된 글이 없어요.'}</div>`;
+    $('posts').innerHTML = rows.length ? `<table><thead><tr><th>블로그</th><th>제목</th><th class="hide-s">작성일</th><th class="r">조회수</th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="sw" style="background:${colorOf(r.blog)}"></span></td><td>${rvKey.has(r.blog + '|' + rvN(r.title)) ? '<span class="ktag b" style="margin-right:6px">리뷰</span>' : ''}${r.logno ? `<a href="https://blog.naver.com/${esc((ALL.find(b => b.id === r.blog) || {}).addr || r.blog)}/${esc(r.logno)}" target="_blank" rel="noopener" title="새 창에서 글 열기" style="color:inherit;text-decoration:none">${hl(r.title)} <span class="muted sm">↗</span></a>` : hl(r.title)}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written||'')}</td><td class="r num" style="font-weight:800">${r.views}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">${query ? '찾는 제목이 그날 조회된 글에 없어요.' : '그날 조회된 글이 없어요.'}</div>`;
   }
   $('q').addEventListener('input', e => { query = e.target.value.trim(); if (query) { go('posts', false); showPsub('views'); } renderPosts(); });
 
