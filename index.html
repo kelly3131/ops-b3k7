@@ -1150,6 +1150,12 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
       <button class="tab" role="tab" aria-selected="false" data-isub="visit">요청분석</button>
     </div>
     <div data-isubp="visit" hidden style="display:grid;gap:18px">
+    <!-- 2026-12-03 사용자 "지금 이거 운영판 어딘가에 적어놓고 추적해보자": 애드포스트 하루 5,000원 시험 추적(adtrack/all, js/50-home.js renderAdTrack) -->
+    <section class="wide" aria-labelledby="s-adt" id="adtSec" hidden>
+      <div class="wh"><h2 id="s-adt">애드포스트 하루 5,000원 추적</h2><span class="muted" id="adtUpd"></span></div>
+      <p class="lead" style="margin:0">시험 12/08~12/21 · 1주차 목표 하루 4,300원, 2주차 5,000원. 계획은 아래 목록의 '애드포스트 하루 5,000원 만들기'에 있어요.</p>
+      <div id="adtBox" style="display:grid;gap:12px"></div>
+    </section>
     <section class="wide" aria-labelledby="s-va">
       <div class="wh"><h2 id="s-va">요청분석 목록</h2><span class="muted" id="vaCnt"></span></div>
       <p class="lead" style="margin:0">부탁하신 분석을 날짜순으로 모아요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="무엇이 잘된다는 분석에는 쇼핑커넥트 구매와 애드포스트 클릭으로 이어졌는지도 같이 적어요.">?</span></p>
@@ -3085,6 +3091,50 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   let AN = [];
   const VAOPEN = new Set();
   document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.va) { d.open ? VAOPEN.add(d.dataset.va) : VAOPEN.delete(d.dataset.va); fitSoon(); } }, true);
+  /* 2026-12-03 사용자 "지금 이거 운영판 어딘가에 적어놓고 추적해보자": 애드포스트 하루 5,000원 시험 추적(adtrack/all, adpost_track.py).
+     요청분석 탭 맨 위. 날짜별 막대(블로그별 색으로 쌓음) + 그 주 목표 점선 + 조회 합, 주별 평균·판정, 블로그별 평균 대 목표. 작성자 = 파브 */
+  let ADTRACK = null;
+  function renderAdTrack(){
+    const box = $('adtBox'); if (!box) return;
+    const T = ADTRACK;
+    if (!T || !(T.days || []).length) { $('adtSec').hidden = true; return; }
+    $('adtSec').hidden = false;
+    $('adtUpd').textContent = [T.author ? '작성 ' + T.author : '', T.updated ? '갱신 ' + T.updated : ''].filter(Boolean).join(' · ');
+    const N = T.names || {}, B = T.blogs || [], W = T.weeks || [];
+    const goalOf = d => { const w = W.find(w => w.from <= d && d <= w.to); return w ? w.goal : null; };
+    const mx = Math.max(5500, ...T.days.map(x => x.total || 0));
+    const h = v => Math.round(v / mx * 150);
+    const fmt = v => v == null ? '–' : Number(v).toLocaleString('ko-KR');
+    const cols = T.days.map((x, i) => {
+      const g = goalOf(x.d), m = +x.d.slice(5, 7), dd = +x.d.slice(8, 10), pm = i ? +T.days[i-1].d.slice(5, 7) : 0;
+      const inBase = T.base && T.base.from <= x.d && x.d <= T.base.to;
+      const segs = x.won ? B.map(b => `<i style="display:block;height:${h(x.won[b] || 0)}px;background:${colorOf(b)}"></i>`).reverse().join('') : '';
+      const tip = x.won ? `${x.d} · 합계 ${fmt(x.total)}원 · 조회 ${fmt(x.views)}회\n` + B.map(b => `${N[b] || b} ${fmt(x.won[b])}원`).join('\n') : `${x.d} · 아직 자료 없음`;
+      return `<div title="${esc(tip)}" style="flex:1 1 0;min-width:14px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative">
+        <small class="num muted" style="font-size:10px;height:12px">${x.total ? Math.round(x.total / 100) / 10 + 'k' : ''}</small>
+        <div style="position:relative;height:150px;width:100%;display:flex;align-items:flex-end;justify-content:center;${inBase ? 'background:var(--line);border-radius:4px' : ''}">
+          ${g ? `<span style="position:absolute;left:0;right:0;bottom:${h(g)}px;border-top:2px dashed var(--bad)"></span>` : ''}
+          <div style="width:70%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:3px 3px 0 0;overflow:hidden">${segs || '<i style="display:block;height:2px;background:var(--line)"></i>'}</div></div>
+        <small class="num muted" style="font-size:10px">${m !== pm ? m + '/' + dd : dd}</small>
+        <small class="num muted" style="font-size:9px">${x.views ? fmt(x.views) : ''}</small></div>`;
+    }).join('');
+    const legend = B.map(b => `<span class="key"><i class="sw" style="background:${colorOf(b)}"></i>${esc(N[b] || b)}</span>`).join('') + '<span class="key"><i class="sw" style="background:none;border-top:2px dashed var(--bad);height:0"></i>그 주 목표</span><span class="key"><i class="sw" style="background:var(--line)"></i>기준선 주</span>';
+    const base = T.base || {};
+    const stat = (v, l) => `<div class="s"><b class="num">${v}</b><span>${esc(l)}</span></div>`;
+    const sums = [stat(base.won ? fmt(base.won) + '원' : '–', `기준선 하루(${(base.from||'').slice(5)}~${(base.to||'').slice(5)}, ${base.n||0}일)`)]
+      .concat(W.map(w => stat(w.avg ? fmt(w.avg.won) + '원' : '–', `${w.label} 하루 평균 / 목표 ${fmt(w.goal)}원${w.avg ? ` (${w.avg.n}일)` : ''}`)));
+    const last = W.slice().reverse().find(w => w.avg) || null, cur = last ? last.avg.blogs : (base.blogs || {});
+    const rows = B.map(b => { const v = cur[b], g = (T.blogGoal || {})[b];
+      return `<tr><td><span class="sw" style="background:${colorOf(b)}"></span> ${esc(N[b] || b)}</td><td class="r num">${fmt((base.blogs || {})[b])}</td><td class="r num" style="font-weight:800">${fmt(v)}</td><td class="r num muted">${fmt(g)}</td></tr>`; }).join('');
+    const verdicts = W.filter(w => w.verdict).map(w => `<li>${esc(w.verdict)}</li>`).join('');
+    box.innerHTML = `<div class="kwsum">${sums.join('')}</div>
+      <div style="display:flex;gap:2px;align-items:flex-end;overflow-x:auto;padding:4px 0">${cols}</div>
+      <div class="legend">${legend}</div>
+      <div class="tw"><table><thead><tr><th>블로그(하루 평균)</th><th class="r">기준선</th><th class="r">${last ? esc(last.label) : '지금'}</th><th class="r">목표</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div><b>판정</b>${verdicts ? `<ul style="margin:6px 0 0">${verdicts}</ul>` : '<p class="muted sm" style="margin:4px 0 0">1주차(12/08~12/14) 자료가 다 들어오는 12/15 아침, 2주차는 12/22 아침에 여기에 한 줄씩 적혀요.</p>'}</div>
+      <p class="foot">${esc(T.note || '')}</p>`;
+  }
+
   function renderAnalysis(){
     const byDate = (a, b) => String(b.date).localeCompare(String(a.date));
     /* 2026-11-13 사용자 "분석 메뉴에 탭 하나 만들어서 분석자료 올려줘": analysis 문서에 tab:'visit'이 있으면 '방문자 분석' 탭에만 보인다.
@@ -3746,6 +3796,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     db.collection('shoplinks').onSnapshot(s => { LINKS = s.docs.map(d => d.data()).find(d => d && d.rows) || null; renderLinks(); });
     db.collection('shopsold').onSnapshot(s => { SOLD = s.docs.map(d => d.data()).find(d => d && d.rows) || null; renderSold(); renderGoals(); });
     db.collection('shocon').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); SC = x ? x.rows : []; SCU = x ? (x.updated || '') : ''; SCD = x ? (x.daily || []) : []; SCRV = x ? (x.reviews || []) : []; renderShocon(); renderSold(); renderScGraph(); renderReviews(); renderPosts(); renderExpo(); });
+    db.collection('adtrack').onSnapshot(s => { ADTRACK = s.docs.map(d => d.data()).find(d => d && d.days) || null; renderAdTrack(); });
     db.collection('analysis').onSnapshot(s => { AN = s.docs.map(d => ({id:d.id, ...d.data()})); renderAnalysis(); });
     db.collection('visits').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); UV = x ? x.rows : []; DUR = x ? (x.dur || []) : []; UVU = x ? (x.updated || '') : ''; renderUv(); renderGoals(); });
     db.collection('changes').onSnapshot(s => { CHG = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderChanges(); renderChart(); });
