@@ -1400,6 +1400,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <!-- 2026-11-21 사용자 "업데이트 패치기록같은거 … 탭하나 만들어서 업데이트할때마다 거기에도 기록해줘", "버전기록말이야": 자료 db docs/version_log(python3 version_log.py add), 그리는 곳 js/70-study.js renderDocs -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="ver">버전 기록</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="gemi">계정 정지</button>
+      <!-- 2026-12-03 사용자 "운영판 블로그설정에 너를 소개하는 란을 만들어. 다른애들도 만들거야": 자료 board/testdata/docs/agents.json(docs/agents)의 agents 목록, 그리는 곳 js/70-study.js renderAgents -->
+      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="agents">에이전트 소개</button>
     </div>
     <div data-stsubp="chg" hidden style="display:grid;gap:18px">
       <section class="wide" aria-labelledby="s-chgline">
@@ -1444,6 +1446,11 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     <section class="wide" aria-labelledby="s-setup" data-stsubp="setup">
       <div class="wh"><h2 id="s-setup">블로그 설정</h2><span class="muted" id="setupUpd"></span></div>
       <div id="setupBody"><div class="empty">불러오는 중이에요.</div></div>
+    </section>
+    <section class="wide" data-stsubp="agents" hidden aria-labelledby="s-agents">
+      <div class="wh"><h2 id="s-agents">에이전트 소개</h2><span class="muted" id="agentsUpd"></span></div>
+      <p class="lead" style="margin:0">운영을 나눠 맡은 Claude들이에요. 채팅에서 이름으로 불러 주세요.</p>
+      <div id="agentsBody" class="bgrid"><div class="empty">불러오는 중이에요.</div></div>
     </section>
     <section class="wide" data-stsubp="ver" hidden aria-labelledby="s-ver">
       <div class="wh"><h2 id="s-ver">버전 기록</h2><span class="muted" id="verUpd"></span></div>
@@ -3403,13 +3410,26 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   const DOC_SUM = {"weekly_trend": "매주 월요일 지난주 블로그별 조회수·쇼핑 수익을 표로 모으고 흐름을 풀이해요", "shocon_rank_guide": "쇼커 글 통합검색 노출을 AI 없이 매시간 읽는 스크립트 사용법과 결과 보는 법", "changelog": "운영 규칙·코드·루틴을 바꾼 내용을 최신순으로 무엇·왜·어떻게 적은 기록", "tool_reviews": "써 볼지 물어본 외부 도구를 검토한 결과와 쓸지 말지 정한 이유", "board_design": "운영판 디자인을 점검해 글자 대비·색 띠·휴대폰 차트 등 5가지를 고친 기록", "feedback": "글쓰기·이미지·자동화에서 받은 피드백을 원칙과 실제 예시로 묶은 모음", "lowq_watch": "대량 발행 블로그가 언제 저품질에 걸리는지 본 기록, 하루 50편은 1일 만에 걸림"};
   const DOCOPEN = new Set();
   document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.dopen) { d.open ? DOCOPEN.add(d.dataset.dopen) : DOCOPEN.delete(d.dataset.dopen); } }, true);
+  /* 2026-12-03 블로그 설정 > 에이전트 소개: docs/agents 문서의 agents 목록을 카드로(카드 하나 = 목록 한 줄). 칸: name·intro·duties·where·now·call·since */
+  function renderAgents(){
+    const box = $('agentsBody'); if (!box) return;
+    const doc = docs.find(d => d.id === 'agents'), A = (doc && doc.agents) || [];
+    $('agentsUpd').textContent = doc && doc.updated ? '고친 날 ' + doc.updated : '';
+    const li = v => (Array.isArray(v) ? v : (v ? [v] : [])).map(x => `<li>${esc(x)}</li>`).join('');
+    const row = (k, v) => v && (!Array.isArray(v) || v.length) ? `<div><b class="sm">${k}</b>${Array.isArray(v) ? `<ul style="margin:4px 0 0;padding-left:18px">${li(v)}</ul>` : `<p style="margin:4px 0 0">${esc(v)}</p>`}</div>` : '';
+    box.innerHTML = A.length ? A.map(a => `<article class="bcard" style="display:grid;gap:10px">
+      <div><h3 style="margin:0">${esc(a.name || '')}</h3>${a.intro ? `<p class="muted" style="margin:4px 0 0">${esc(a.intro)}</p>` : ''}</div>
+      ${row('맡은 일', a.duties)}${row('쓰는 곳', a.where)}${row('지금 하는 일', a.now)}${row('부르는 법', a.call)}${row('시작일', a.since)}</article>`).join('')
+      : '<div class="empty">아직 소개한 에이전트가 없어요.</div>';
+  }
   function renderDocs(){
     /* 2026-12-03: 문서가 없으면 '불러오는 중'에 멈춰 있지 않게 빈 칸 문구를 보인다 */
     const setupDoc = docs.find(d => d.id === 'blog-setup'); $('setupBody').innerHTML = setupDoc ? '<article class="md">' + mdToHtml(setupDoc.md) + '</article>' : '<div class="empty">아직 적힌 블로그 설정이 없어요.</div>'; $('setupUpd').textContent = setupDoc && setupDoc.updated ? '고친 날 ' + setupDoc.updated : '';
     /* 2026-11-21 버전 기록 탭(블로그 설정 > 버전 기록): docs/version_log 문서를 그대로 보여 준다. 탐색의 문서 목록에는 넣지 않는다 */
     const verDoc = docs.find(d => d.id === 'version_log');
     if ($('verBody')) { $('verBody').innerHTML = verDoc ? '<article class="md">' + mdToHtml(verDoc.md) + '</article>' : '<div class="empty">아직 적힌 버전이 없어요.</div>'; $('verUpd').textContent = verDoc ? [verDoc.sum, verDoc.updated ? '고친 날 ' + verDoc.updated : ''].filter(Boolean).join(' · ') : ''; }
-    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log');
+    renderAgents();
+    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents');
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
     /* 2026-11-14 사용자 댓글 "글들을 보기가 힘들다. 리스트로 만들어줘": 위 탭 대신 요청분석처럼 한 줄씩(제목·고친 날), 누르면 펼쳐진다. 펼친 줄은 자료가 새로 와도 그대로(DOCOPEN) */
