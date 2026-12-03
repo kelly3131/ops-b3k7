@@ -3354,7 +3354,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   const DOCOPEN = new Set();
   document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.dopen) { d.open ? DOCOPEN.add(d.dataset.dopen) : DOCOPEN.delete(d.dataset.dopen); } }, true);
   function renderDocs(){
-    const setupDoc = docs.find(d => d.id === 'blog-setup'); if (setupDoc) { $('setupBody').innerHTML = '<article class="md">' + mdToHtml(setupDoc.md) + '</article>'; $('setupUpd').textContent = setupDoc.updated ? '고친 날 ' + setupDoc.updated : ''; }
+    /* 2026-12-03: 문서가 없으면 '불러오는 중'에 멈춰 있지 않게 빈 칸 문구를 보인다 */
+    const setupDoc = docs.find(d => d.id === 'blog-setup'); $('setupBody').innerHTML = setupDoc ? '<article class="md">' + mdToHtml(setupDoc.md) + '</article>' : '<div class="empty">아직 적힌 블로그 설정이 없어요.</div>'; $('setupUpd').textContent = setupDoc && setupDoc.updated ? '고친 날 ' + setupDoc.updated : '';
     /* 2026-11-21 버전 기록 탭(블로그 설정 > 버전 기록): docs/version_log 문서를 그대로 보여 준다. 탐색의 문서 목록에는 넣지 않는다 */
     const verDoc = docs.find(d => d.id === 'version_log');
     if ($('verBody')) { $('verBody').innerHTML = verDoc ? '<article class="md">' + mdToHtml(verDoc.md) + '</article>' : '<div class="empty">아직 적힌 버전이 없어요.</div>'; $('verUpd').textContent = verDoc ? [verDoc.sum, verDoc.updated ? '고친 날 ' + verDoc.updated : ''].filter(Boolean).join(' · ') : ''; }
