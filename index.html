@@ -1069,6 +1069,13 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .rt-d{margin:3px 0 0;line-height:1.55;overflow-wrap:anywhere}
 .rt-m{margin:4px 0 0;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
 .rt-ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
+/* 2026-12-04 수정 요청: 영상 학습 상세는 안쪽 스크롤 없이 브라우저 스크롤만, 카드 글(채널 이름)이 카드 밖으로 넘치지 않게, 블로그 설정 한눈에 보기 표는 칸 너비에 꽉 차게 */
+.vlframe{overflow:hidden}
+.vlcard{grid-template-columns:minmax(0,1fr);min-width:0}
+.vlmeta,.vlmeta span:not(.num){min-width:0}
+#setupBody .md{max-width:none}
+#setupBody .md>:not(.tw){max-width:72ch}
+#setupBody .md .tw table{display:table;width:100%}
 </style>
 
 <div class="frame"><div class="shell">
@@ -1812,6 +1819,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   ];
   /* 클립 벤치마킹(2026-10-31 사용자). 블로그 BENCH와 같은 모양 {name, url, tags[], since, notes[], took[]} */
   const CLIP_BENCH = [
+    {name:'nu-ing 클립 (77년생 팀장 언니의 데일리룩)', url:'https://naver.me/xk9GD7CC', tags:['무드집','패션'], since:'2026-12-04',
+     notes:['클립 채널 clip.naver.com/@nu-ing, 소개 "77년생 팀장 언니의 데일리룩"', '사용자(12/04): 무드집 클립 벤치마킹', '무엇을 가져올지는 아직 안 봄(무드집 클립은 11/27부터 멈춤)'], took:[]},
     {name:'monghamom 클립 프로필', url:'https://naver.me/GmtVQY93', tags:['주제 선정'], since:'2026-11-20',
      notes:['클립 채널 clip.naver.com/@monghamom', '사용자(11/20): "클립 벤치마킹인데 주제선정을 잘하심"'], took:[]},
     {name:"'먼작귀 굿즈 구매 후기' 클립", url:'https://naver.me/xy7ROYU8', tags:['네이버 추천검색어'], since:'2026-10-31',
@@ -3686,7 +3695,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       /* 2026-12-04 사용자 "영상학습 탭에 알파남 거 따로 탭 만들어주라": 채널(첫 태그)별 탭. 카드가 3개 이상인 채널만 탭이 되고 나머지는 '그 밖' */
       const chOf = x => (x.tags || [])[0] || '';
       const cnt = {}; vlearn.forEach(x => { const c = chOf(x); if (c) cnt[c] = (cnt[c] || 0) + 1; });
-      const chs = Object.keys(cnt).filter(c => cnt[c] >= 3).sort((a, b) => cnt[b] - cnt[a]);
+      /* 2026-12-04 사용자 "필터는 '애드버코더'로 걸러서 분류해줘 알파남처럼": VL_PIN 채널은 카드가 1개여도 탭이 된다 */
+      const VL_PIN = ['애드버코더'];
+      const chs = Object.keys(cnt).filter(c => cnt[c] >= 3 || VL_PIN.includes(c)).sort((a, b) => cnt[b] - cnt[a]);
       if (vlCh !== 'all' && vlCh !== '_etc' && !chs.includes(vlCh)) vlCh = 'all';
       const inCh = x => vlCh === 'all' || (vlCh === '_etc' ? !chs.includes(chOf(x)) : chOf(x) === vlCh);
       const etc = vlearn.filter(x => !chs.includes(chOf(x))).length;
@@ -3707,10 +3718,13 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     box.dataset.cur = n.id;
     box.innerHTML = `<div class="vlview"><div class="row"><button class="sb" type="button" data-vlback>← 영상 목록</button>${n.video ? `<a class="sb" href="${esc(n.video)}" target="_blank" rel="noopener">원본 영상 보기</a>` : ''}</div>
       <div class="docmeta"><span>영상 학습</span>${n.source ? `<span>${esc(n.source)}</span>` : ''}<span class="num">${esc(ymd(n.date))}</span>${n.length ? `<span class="num">${esc(n.length)}</span>` : ''}</div>
-      <iframe class="vlframe" title="${esc(n.title)}" loading="eager"></iframe></div>`;
+      <iframe class="vlframe" title="${esc(n.title)}" loading="eager" scrolling="no"></iframe></div>`;
     const fr = box.querySelector('iframe');
-    const fit = () => { try { const d = fr.contentDocument; if (d && d.documentElement) fr.style.height = Math.max(400, d.documentElement.scrollHeight) + 'px'; } catch (e) {} };
+    /* 2026-12-04 수정 요청 "안에 스크롤 없애. 브라우저스크롤이 있으니까": 학습 화면 안쪽 스크롤을 막고, 높이를 내용(가로 넘침·여백 포함)보다 조금 넉넉히 맞춘다 */
+    let fitH = 0;   // 100vh 같은 화면에서 4px씩 끝없이 커지지 않게, 8px 넘게 달라질 때만 고친다
+    const fit = () => { try { const d = fr.contentDocument; if (!d || !d.documentElement) return; const h = Math.max(400, d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (Math.abs(h - fitH) > 8) { fitH = h + 4; fr.style.height = fitH + 'px'; } } catch (e) {} };
     fr.addEventListener('load', () => {
+      try { const st = fr.contentDocument.createElement('style'); st.textContent = 'html,body{overflow-y:hidden!important}'; fr.contentDocument.head.appendChild(st); } catch (e) {}
       fit();
       try { const ro = new ResizeObserver(fit); ro.observe(fr.contentDocument.body); } catch (e) {}
       setTimeout(fit, 600); setTimeout(fit, 2000);   // 글꼴이 늦게 와서 높이가 바뀔 때
