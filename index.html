@@ -2904,9 +2904,11 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       `<a href="https://m.blog.naver.com/${b.addr}" target="_blank" rel="noopener">블로그</a>` + (b.clip ? `<a href="https://clip.naver.com/@${b.clip}" target="_blank" rel="noopener">클립</a>` : '') +
       (b.bc ? `<a href="https://brandconnect.naver.com/${b.bc}/affiliate/sales-dashboard" target="_blank" rel="noopener">쇼핑커넥트 실적</a>` : '') +
       (b.adpost ? `<a href="https://adpost.naver.com/" target="_blank" rel="noopener">애드포스트</a>` : '') + `</div></div>`;
-    $('links').innerHTML = ALL.filter(b => !GPAUSED[b.id]).map(lcard).join('') +
+    /* 2026-12-04 사용자 수정 요청(바로가기 onedayitem74·everydaykit73 카드 '삭제', findandpick85 카드 '저품질난애들 삭제해'): 그 두 곳과 저품질로 멈춘 곳(GPAUSED) 카드는 바로가기에서 뺀다 */
+    const LINK_HIDE = b => b.id === 'onedayitem74' || b.id === 'everydaykit73' || /저품질/.test(GPAUSED[b.id] || '');
+    $('links').innerHTML = ALL.filter(b => !GPAUSED[b.id] && !LINK_HIDE(b)).map(lcard).join('') +
       `<div class="lcard" style="--tint:var(--t6);--key:var(--k6)"><div class="lt"><span class="itile">관</span><div>관리 화면<small>네이버 도구</small></div></div><div class="go"><a href="https://clipcreators.naver.com/web" target="_blank" rel="noopener">클립 크리에이터</a><a href="https://creator-advisor.naver.com" target="_blank" rel="noopener">크리에이터 어드바이저</a></div></div>` +
-      ALL.filter(b => GPAUSED[b.id]).sort((a, b) => pRank(a.id) - pRank(b.id)).map(lcard).join('');
+      ALL.filter(b => GPAUSED[b.id] && !LINK_HIDE(b)).sort((a, b) => pRank(a.id) - pRank(b.id)).map(lcard).join('');
     renderBench();
     /* 2026-11-12 'ui 통일·긴 글 접기': 블로그 12곳 목표를 늘어놓던 줄은 접는 줄 안으로 */
     $('pubNote').innerHTML = '<p class="foot">벽돌 하나 = 발행된 글 한 편 · 점선 = 하루 목표 합계 ' + qi('하루 목표 = ' + ALL.map(b => b.id + ' ' + b.goal).join(', ') + ' · 예약 글은 발행된 뒤에 잡혀요.') + '</p>';
