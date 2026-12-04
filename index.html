@@ -1054,6 +1054,21 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .vltags i{font-style:normal;font-size:11.5px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
 .vlview{display:grid;gap:10px;min-width:0}
 .vlframe{width:100%;min-height:400px;border:1px solid var(--line);border-radius:16px;background:#fff;display:block}
+/* 2026-12-04 블로그 설정 > 회차 표(js/70-study.js renderRoutine) */
+.rt-h{gap:6px}
+.rt-t{font-size:17px!important}
+.bcard ul.rt-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
+.rt-it{border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.rt-it:first-child{border-top:0;padding-top:0}
+.rt-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.rt-hd small{font-size:12px}
+.rt-nv,.rt-tag{font-size:11.5px;border:1px solid var(--edge);border-radius:6px;padding:0 6px;color:var(--muted);white-space:nowrap}
+.rt-nv.on{color:var(--warn);border-color:currentColor}
+.rt-nv.off{color:var(--ok)}
+.rt-role{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:2px}
+.rt-d{margin:3px 0 0;line-height:1.55;overflow-wrap:anywhere}
+.rt-m{margin:4px 0 0;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.rt-ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
 </style>
 
 <div class="frame"><div class="shell">
@@ -1431,7 +1446,14 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="gemi">계정 정지</button>
       <!-- 2026-12-03 사용자 "운영판 블로그설정에 너를 소개하는 란을 만들어. 다른애들도 만들거야": 자료 board/testdata/docs/agents.json(docs/agents)의 agents 목록, 그리는 곳 js/70-study.js renderAgents -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="agents">에이전트 소개</button>
+      <!-- 2026-12-04 사용자 "블로그설정쪽에 각 시간회차마다 네가 무슨일하는지 적어놔. 변경되면 변경된거 업데이트해": 자료 docs/routine_board(routine_board.py가 data/routine_plan.json의 desc·naver로 만듦), 그리는 곳 js/70-study.js renderRoutine -->
+      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="routine">회차 표</button>
     </div>
+    <section class="wide" data-stsubp="routine" hidden aria-labelledby="s-routine">
+      <div class="wh"><h2 id="s-routine">회차 표</h2><span class="muted" id="routineUpd"></span></div>
+      <p class="lead" style="margin:0">시간마다 Claude·코덱스가 하는 일이에요. 하루는 23시 글쓰기부터 시작해요. 회차를 바꾸면 이 표도 다음 운영판 올리기 때 같이 바뀌어요.</p>
+      <div id="routineBody" style="display:grid;gap:14px"><div class="empty">불러오는 중이에요.</div></div>
+    </section>
     <div data-stsubp="chg" hidden style="display:grid;gap:18px">
       <section class="wide" aria-labelledby="s-chgline">
         <div class="wh"><h2 id="s-chgline">바뀐 일</h2><div class="seg" id="chgRange" role="group" aria-label="기간"></div></div>
@@ -3511,6 +3533,25 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       ${row('맡은 일', a.duties)}${row('쓰는 곳', a.where)}${row('지금 하는 일', a.now)}${row('부르는 법', a.call)}${row('시작일', a.since)}</article>`).join('')
       : '<div class="empty">아직 소개한 에이전트가 없어요.</div>';
   }
+  /* 2026-12-04 블로그 설정 > 회차 표: docs/routine_board(routine_board.py). 시각마다 한 덩어리, 여러 번 도는 회차·실행기 밖·끝난 회차는 따로 */
+  function renderRoutine(){
+    const box = $('routineBody'); if (!box) return;
+    const d = docs.find(x => x.id === 'routine_board');
+    if (!d) { box.innerHTML = '<div class="empty">아직 회차 표가 없어요.</div>'; return; }
+    $('routineUpd').textContent = [d.sum, d.updated ? '만든 때 ' + d.updated : ''].filter(Boolean).join(' · ');
+    const nv = v => v ? `<span class="rt-nv${v === '씀' ? ' on' : (v === '안 씀' ? ' off' : '')}">네이버 ${esc(v)}</span>` : '';
+    const desc = v => v ? esc(v) : '<span class="chg-warn">설명 없음(확인 필요)</span>';
+    const groups = []; (d.rows || []).forEach(r => { const g = groups[groups.length - 1]; if (g && g.h === r.hour) g.rows.push(r); else groups.push({h: r.hour, rows: [r]}); });
+    const item = r => `<li class="rt-it"><div class="rt-hd"><b>${esc(r.blogName || r.id)}</b>${r.blogName ? `<small class="muted">${esc(r.id)}</small>` : ''}${nv(r.naver)}${r.note ? `<span class="rt-tag">${esc(r.note)}</span>` : ''}</div>
+      ${r.role ? `<div class="rt-role">${esc(r.role)}</div>` : ''}<p class="rt-d">${desc(r.desc)}</p>
+      ${(r.merged || []).length ? `<p class="rt-m">같이 하는 일: ${r.merged.map(m => esc(m.id) + (m.span ? ` <span class="muted">(${esc(m.span)})</span>` : '')).join(', ')}</p>` : ''}</li>`;
+    const common = (d.dayCommon || []).length ? `<details class="acc ancard varow" open><summary><b>글쓰기 회차(day-블로그) 모두 같은 일</b></summary><ul class="rt-ul">${d.dayCommon.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
+    const hours = groups.map(g => `<article class="bcard rt-h"><h3 class="rt-t">${g.h}시</h3><ul class="rt-list">${g.rows.map(item).join('')}</ul></article>`).join('');
+    const rep = (d.repeat || []).length ? `<article class="bcard rt-h"><h3 class="rt-t">하루 여러 번</h3><ul class="rt-list">${d.repeat.map(x => `<li class="rt-it"><div class="rt-hd"><b>${esc(x.id)}</b>${nv(x.naver)}<span class="rt-tag">${x.hours.join('·')}시</span></div><p class="rt-d">${desc(x.desc)}</p></li>`).join('')}</ul></article>` : '';
+    const ext = (d.extra || []).length ? `<article class="bcard rt-h"><h3 class="rt-t">실행기 밖에서 도는 것</h3><ul class="rt-list">${d.extra.map(x => `<li class="rt-it"><div class="rt-hd"><b>${esc(x.when)}</b><small class="muted">${esc(x.id)}</small>${nv(x.naver)}</div><p class="rt-d">${esc(x.desc)}</p></li>`).join('')}</ul></article>` : '';
+    const end = (d.ended || []).length ? `<details class="acc ancard varow"><summary><b>최근 14일에 끝난 회차 ${d.ended.length}개</b></summary><ul class="rt-ul">${d.ended.map(e => `<li>${esc(e.id)} <span class="muted">(${(e.hours || []).join('·')}시, ${esc(String(e.until).slice(5).replace('-', '/'))}까지)</span></li>`).join('')}</ul></details>` : '';
+    box.innerHTML = common + hours + rep + ext + end + `<p class="foot">원본 <span class="path">${esc(d.src || '')}</span></p>`;
+  }
   function renderDocs(){
     /* 2026-12-03: 문서가 없으면 '불러오는 중'에 멈춰 있지 않게 빈 칸 문구를 보인다 */
     const setupDoc = docs.find(d => d.id === 'blog-setup'); $('setupBody').innerHTML = setupDoc ? '<article class="md">' + mdToHtml(setupDoc.md) + '</article>' : '<div class="empty">아직 적힌 블로그 설정이 없어요.</div>'; $('setupUpd').textContent = setupDoc && setupDoc.updated ? '고친 날 ' + setupDoc.updated : '';
@@ -3519,8 +3560,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if ($('verBody')) { $('verBody').innerHTML = verDoc ? '<article class="md">' + mdToHtml(verDoc.md) + '</article>' : '<div class="empty">아직 적힌 버전이 없어요.</div>';
       /* 2026-12-03 수정 요청 가독성: 'v2.41.1 — 2026-12-03 · 제목' 소제목의 번호는 알약, 날짜는 흐리게 */
       $('verBody').querySelectorAll('.md h2').forEach(h => { const m = h.textContent.match(/^(v\d+\.\d+\.\d+)\s*[—-]\s*(\d{4}-\d{2}-\d{2})\s*·\s*(.*)$/); if (m) h.innerHTML = `<span class="vno">${esc(m[1])}</span><span class="vdate">${esc(m[2])}</span>${esc(m[3])}`; }); $('verUpd').textContent = verDoc ? [verDoc.sum, verDoc.updated ? '고친 날 ' + verDoc.updated : ''].filter(Boolean).join(' · ') : ''; }
-    renderAgents();
-    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents');
+    renderAgents(); renderRoutine();
+    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'routine_board');
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
     /* 2026-11-14 사용자 댓글 "글들을 보기가 힘들다. 리스트로 만들어줘": 위 탭 대신 요청분석처럼 한 줄씩(제목·고친 날), 누르면 펼쳐진다. 펼친 줄은 자료가 새로 와도 그대로(DOCOPEN) */
