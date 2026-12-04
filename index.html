@@ -1446,6 +1446,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="gemi">계정 정지</button>
       <!-- 2026-12-03 사용자 "운영판 블로그설정에 너를 소개하는 란을 만들어. 다른애들도 만들거야": 자료 board/testdata/docs/agents.json(docs/agents)의 agents 목록, 그리는 곳 js/70-study.js renderAgents -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="agents">에이전트 소개</button>
+      <!-- 2026-12-04 사용자 "우리가 스킬 만든거, 블로그설정 - 에이전트소개탭 옆에 스킬소개탭을 만들어서 설명해줘": 자료 board/testdata/docs/skills.json(docs/skills), 그리는 곳 js/70-study.js renderSkills. 스킬을 만들거나 바꾸면 이 파일도 고친다 -->
+      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="skills">스킬 소개</button>
       <!-- 2026-12-04 사용자 "블로그설정쪽에 각 시간회차마다 네가 무슨일하는지 적어놔. 변경되면 변경된거 업데이트해": 자료 docs/routine_board(routine_board.py가 data/routine_plan.json의 desc·naver로 만듦), 그리는 곳 js/70-study.js renderRoutine -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="routine">회차 표</button>
     </div>
@@ -1502,6 +1504,11 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <div class="wh"><h2 id="s-agents">에이전트 소개</h2><span class="muted" id="agentsUpd"></span></div>
       <p class="lead" style="margin:0">운영을 나눠 맡은 Claude들이에요. 채팅에서 이름으로 불러 주세요.</p>
       <div id="agentsBody" class="bgrid"><div class="empty">불러오는 중이에요.</div></div>
+    </section>
+    <section class="wide" data-stsubp="skills" hidden aria-labelledby="s-skills">
+      <div class="wh"><h2 id="s-skills">스킬 소개</h2><span class="muted" id="skillsUpd"></span></div>
+      <p class="lead" style="margin:0">자주 시키는 일을 순서째 묶어 둔 것이에요. 채팅에 <b>/이름</b>과 주소를 치면 처음부터 끝까지 한 번에 해요.</p>
+      <div id="skillsBody" class="bgrid"><div class="empty">불러오는 중이에요.</div></div>
     </section>
     <section class="wide" data-stsubp="ver" hidden aria-labelledby="s-ver">
       <div class="wh"><h2 id="s-ver">버전 기록</h2><span class="muted" id="verUpd"></span></div>
@@ -3533,6 +3540,20 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       ${row('맡은 일', a.duties)}${row('쓰는 곳', a.where)}${row('지금 하는 일', a.now)}${row('부르는 법', a.call)}${row('시작일', a.since)}</article>`).join('')
       : '<div class="empty">아직 소개한 에이전트가 없어요.</div>';
   }
+  /* 2026-12-04 블로그 설정 > 스킬 소개: docs/skills 문서의 skills 목록을 카드로. 칸: name·cmd·intro·call·when·steps·models·out·cost·not·example·auto·since, 아래에 installed(가져온 스킬) */
+  function renderSkills(){
+    const box = $('skillsBody'); if (!box) return;
+    const doc = docs.find(d => d.id === 'skills'), S = (doc && doc.skills) || [], I = (doc && doc.installed) || [];
+    $('skillsUpd').textContent = doc && doc.updated ? '고친 날 ' + doc.updated : '';
+    const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
+    const row = (k, v, ol) => arr(v).length ? `<div><b class="sm">${k}</b>${Array.isArray(v) ? `<${ol ? 'ol' : 'ul'} style="margin:4px 0 0;padding-left:20px">${v.map(x => `<li>${esc(x)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>` : `<p style="margin:4px 0 0">${esc(v)}</p>`}</div>` : '';
+    const call = v => arr(v).length ? `<div><b class="sm">부르는 법</b><div style="display:grid;gap:4px;margin-top:4px">${arr(v).map(x => `<code style="white-space:normal;word-break:break-all">${esc(x)}</code>`).join('')}</div></div>` : '';
+    const cards = S.map(s => `<article class="bcard" style="display:grid;gap:10px">
+      <div><h3 style="margin:0">${esc(s.name || '')} <code>${esc(s.cmd || '')}</code></h3>${s.intro ? `<p class="muted" style="margin:4px 0 0">${esc(s.intro)}</p>` : ''}</div>
+      ${call(s.call)}${row('이럴 때', s.when)}${row('하는 순서', s.steps, true)}${row('누가 하나', s.models)}${row('결과가 가는 곳', s.out)}${row('드는 비용', s.cost)}${row('하지 않는 것', s.not)}${row('해 본 예', s.example)}${row('저절로 도는 것', s.auto)}${row('만든 날', s.since)}</article>`).join('');
+    const inst = I.length ? `<article class="bcard" style="display:grid;gap:8px"><h3 style="margin:0">가져다 쓰는 스킬</h3><p class="muted" style="margin:0">우리가 만들지 않고 설치해 쓰는 것이에요.</p><ul style="margin:0;padding-left:18px">${I.map(x => `<li><b>${esc(x.name)}</b> ${esc(x.intro || '')}</li>`).join('')}</ul></article>` : '';
+    box.innerHTML = (cards + inst) || '<div class="empty">아직 소개한 스킬이 없어요.</div>';
+  }
   /* 2026-12-04 블로그 설정 > 회차 표: docs/routine_board(routine_board.py). 시각마다 한 덩어리, 여러 번 도는 회차·실행기 밖·끝난 회차는 따로 */
   function renderRoutine(){
     const box = $('routineBody'); if (!box) return;
@@ -3560,8 +3581,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if ($('verBody')) { $('verBody').innerHTML = verDoc ? '<article class="md">' + mdToHtml(verDoc.md) + '</article>' : '<div class="empty">아직 적힌 버전이 없어요.</div>';
       /* 2026-12-03 수정 요청 가독성: 'v2.41.1 — 2026-12-03 · 제목' 소제목의 번호는 알약, 날짜는 흐리게 */
       $('verBody').querySelectorAll('.md h2').forEach(h => { const m = h.textContent.match(/^(v\d+\.\d+\.\d+)\s*[—-]\s*(\d{4}-\d{2}-\d{2})\s*·\s*(.*)$/); if (m) h.innerHTML = `<span class="vno">${esc(m[1])}</span><span class="vdate">${esc(m[2])}</span>${esc(m[3])}`; }); $('verUpd').textContent = verDoc ? [verDoc.sum, verDoc.updated ? '고친 날 ' + verDoc.updated : ''].filter(Boolean).join(' · ') : ''; }
-    renderAgents(); renderRoutine();
-    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'routine_board');
+    renderAgents(); renderSkills(); renderRoutine();
+    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'routine_board');
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
     /* 2026-11-14 사용자 댓글 "글들을 보기가 힘들다. 리스트로 만들어줘": 위 탭 대신 요청분석처럼 한 줄씩(제목·고친 날), 누르면 펼쳐진다. 펼친 줄은 자료가 새로 와도 그대로(DOCOPEN) */
