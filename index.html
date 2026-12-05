@@ -1076,6 +1076,11 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 #setupBody .md{max-width:none}
 #setupBody .md>:not(.tw){max-width:72ch}
 #setupBody .md .tw table{display:table;width:100%}
+
+/* 2026-12-05 예약 탭: 테더링 계정 폰 아이콘(툴팁은 .qi 공용 말풍선) */
+.qi.nbteth{width:18px;height:18px;border-radius:5px;vertical-align:-3px}
+.qi.nbteth svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qi.nbteth.on{border-color:var(--acc);color:var(--acc)}
 </style>
 
 <div class="frame"><div class="shell">
@@ -2710,6 +2715,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       const dots = Array.from({length: Math.max(per, r.length)}, (_, k) => `<i class="nbd ${r[k] ? r[k].state : ''}"></i>`).join('');
       const sub = [b.id !== b.login && b.login ? '로그인 ' + b.login : b.id, b.profile || '프로필 없음'].join(' · ');
       /* 2026-12-03 사용자 수정 요청 "각 블로그마다 몇시회차에 글쓰는지 표시해줘": newblog_board.py runs(오늘 도는 routine_plan 회차 시각) */
+      /* 2026-12-05 사용자 "예약탭에 테더링하는 계정은 표시를 좀 해줘. 아이콘 해놓고 툴팁": newblog_board.py tether = {on, how} */
+      const tt = b.tether ? `<span class="qi nbteth${b.tether.on ? ' on' : ''}" tabindex="0" role="button" aria-label="테더링 계정" data-tip="${esc((b.tether.on ? '테더링으로 접속하는 계정' : '테더링 계정(아직 켜기 전)') + '\n' + (b.tether.how || '폰 테더링') + '으로만 네이버에 들어가요\n원고를 다 쓴 뒤 한 편씩 예약하고 30분 쉬어요\n폰 연결이 안 되면 집 인터넷으로 들어가지 않고 원고만 기다려요' + (b.tether.on ? '' : '\n켜기 전에는 집 인터넷 그대로예요'))}"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>` : '';
       const runs = (b.runs || []).length ? `<div class="nbrun">글쓰기 회차 <b class="num">${b.runs.map(h => esc(String(h))).join('·')}시</b></div>` : '';
       /* 2026-11-08 사용자 "블로그 예약 확인이라고 수정하고 기존블로그도 다 해놔": group 기존 → 신규 앞에 줄 제목 */
       /* 2026-12-05 사용자 "기존블로그 -> 실명계정 으로 텍스트변경": 묶음 이름 '실명'(옛 자료의 '기존'도 같은 줄) */
@@ -2717,7 +2724,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       const gl = grpName(b.group), pg = i ? grpName(NB.blogs[i - 1].group) : '';
       const head = b.group && gl !== pg ? `<div class="nbsec">${gl}</div>` : '';
       return head + `<article class="nbcard ${cls}" style="--key:${b.key || NB_KEY[i % 10]};--tint:${b.tint || NB_TINT[i % 10]}">
-        <div class="nbh"><span class="itile">${esc((b.name || b.id).slice(0, 1))}</span><div><b>${esc(b.name || b.id)}</b><small>${esc(sub)}</small></div></div>${runs}
+        <div class="nbh"><span class="itile">${esc((b.name || b.id).slice(0, 1))}</span><div><b>${esc(b.name || b.id)}${tt}</b><small>${esc(sub)}</small></div></div>${runs}
         <div class="nbbig"><b class="num">${ok}<small>/ ${per}편</small></b>${st}</div>
         <div class="nbdots" style="grid-template-columns:repeat(${Math.max(per, r.length)},1fr)">${dots}</div>
         ${r.length ? `<ul class="nbl">${r.map(x => `<li class="${x.state}"><span>${esc(x.time || '--:--')}</span><span title="${esc(x.title)}">${x.state === 'slot' ? '확인 전 · ' : ''}${esc(x.title || '')}</span></li>`).join('')}</ul>` : ''}
