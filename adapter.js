@@ -349,6 +349,8 @@ html.dark .fx-chip.ask{color:#e3c27d}
         };
       },
       doc: path => fs.doc(path),
+      // 2026-12-05 '유튜브' 메뉴: 로그인 뒤에만 읽는 페이지(pages/<id> = {title, html, updated})
+      page: async id => { const d = await fs.doc('pages/' + id).get(); return d.exists ? unpack('pages', d) : null; },
     };
   };
 })();
