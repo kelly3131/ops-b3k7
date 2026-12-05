@@ -1418,7 +1418,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     <div class="kwcmp" id="nbSum"><div class="empty">불러오는 중이에요.</div></div>
     <div class="nbgrid" id="nbGrid"></div>
     <div id="nbWait"></div>
-    <div class="fnote"><p class="foot">신규 블로그는 하루 3편, 기존 블로그는 하루 5편이 목표예요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="예약 완료 = 예약 버튼까지 눌러 네이버 예약 목록에 들어간 글(게시물 상태 기록·예약 기록에서 읽어요)
+    <div class="fnote"><p class="foot">실명계정은 큐·무드집 하루 5편, 나머지 5곳 하루 3편이 목표예요(애드포스트 시험 기간 하늘아래·곰이 4편). <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="예약 완료 = 예약 버튼까지 눌러 네이버 예약 목록에 들어간 글(게시물 상태 기록·예약 기록에서 읽어요)
 시각만 잡음 = 예약 시각은 정했는데 예약 완료 기록이 아직 없는 글
 로그인 필요 = 로그인이 풀려 예약을 못 하고 기다리는 글
 예약을 마치면 그 회차가 자동으로 이 화면을 고쳐요">?</span></p></div>
@@ -2689,7 +2689,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     $('nbDay').innerHTML = days.map((d, i) => `<button type="button" data-nbd="${i}" aria-pressed="${i === nbDay}">${dayLbl(d, i)}</button>`).join('');
     if (!NB || !NB.blogs) { sum.innerHTML = '<div class="empty">아직 자료가 없어요. 첫 예약 회차가 돌면 채워요.</div>'; grid.innerHTML = ''; return; }
     $('nbWhen').textContent = (NB.updated ? ymd(NB.updated) + ' 갱신' : '');
-    const day = days[nbDay] || days[0], perD = NB.per_day || 5, perOf = b => b.per || perD, rows = NB.rows || [], waits = NB.waits || [];
+    /* 2026-12-05: 실명계정은 날짜마다 목표가 다를 수 있어(애드포스트 시험) per_days[고른 날]을 먼저 본다 */
+    const day = days[nbDay] || days[0], perD = NB.per_day || 5, perOf = (b, d) => (b.per_days && b.per_days[d || day]) || b.per || perD, rows = NB.rows || [], waits = NB.waits || [];
     let tot = 0, full = 0, zero = 0, goalSum = 0; /* 2026-11-12 사용자 댓글 '글은 일 3개씩으로 바꾸고': 블로그마다 per(기존 5·신규 3)로 센다 */
     grid.innerHTML = NB.blogs.map((b, i) => {
       const r = rows.filter(x => x.blog === b.id && x.date === day).sort((x, y) => String(x.time).localeCompare(String(y.time)));
@@ -2702,7 +2703,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       /* 2026-12-03 사용자 수정 요청 "각 블로그마다 몇시회차에 글쓰는지 표시해줘": newblog_board.py runs(오늘 도는 routine_plan 회차 시각) */
       const runs = (b.runs || []).length ? `<div class="nbrun">글쓰기 회차 <b class="num">${b.runs.map(h => esc(String(h))).join('·')}시</b></div>` : '';
       /* 2026-11-08 사용자 "블로그 예약 확인이라고 수정하고 기존블로그도 다 해놔": group 기존 → 신규 앞에 줄 제목 */
-      const gl = b.group === '기존' ? '기존 블로그' : '신규 블로그', pg = i ? (NB.blogs[i - 1].group === '기존' ? '기존 블로그' : '신규 블로그') : '';
+      /* 2026-12-05 사용자 "기존블로그 -> 실명계정 으로 텍스트변경": 묶음 이름 '실명'(옛 자료의 '기존'도 같은 줄) */
+      const grpName = g => (g === '실명' || g === '기존') ? '실명계정' : '신규 블로그';
+      const gl = grpName(b.group), pg = i ? grpName(NB.blogs[i - 1].group) : '';
       const head = b.group && gl !== pg ? `<div class="nbsec">${gl}</div>` : '';
       return head + `<article class="nbcard ${cls}" style="--key:${b.key || NB_KEY[i % 10]};--tint:${b.tint || NB_TINT[i % 10]}">
         <div class="nbh"><span class="itile">${esc((b.name || b.id).slice(0, 1))}</span><div><b>${esc(b.name || b.id)}</b><small>${esc(sub)}</small></div></div>${runs}
@@ -2719,7 +2722,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       `<div class="kwbox"><b>로그인 기다리는 글</b><div class="v num" style="${wn ? 'color:var(--bad)' : ''}">${wn}<small>편</small></div></div>`;
     $('nbWait').innerHTML = wn ? `<div class="kbox"><div class="kbh"><h3>로그인 기다리는 글 <span class="kcnt num">${wn}</span></h3><span class="muted">이 블로그에 로그인해 주시면 예약해요</span></div><div style="padding:6px 18px 12px"><ul class="nbl" style="font-size:13.5px;gap:6px">${waits.map(x => { const b = NB.blogs.find(z => z.id === x.blog) || {}; return `<li><span>${esc(b.name || x.blog)}</span><span>${esc(x.title || '')}${b.profile ? ' · Aside ' + esc(b.profile) : ''}</span></li>`; }).join('')}</ul></div></div>` : '';
     /* 메뉴 배지: 오늘 편수가 안 찬 블로그 수 */
-    const today = days[0], short = NB.blogs.filter(b => rows.filter(x => x.blog === b.id && x.date === today && x.state === 'ok').length < perOf(b)).length;
+    const today = days[0], short = NB.blogs.filter(b => rows.filter(x => x.blog === b.id && x.date === today && x.state === 'ok').length < perOf(b, today)).length;
     document.querySelectorAll('[data-nbbadge]').forEach(e => { e.textContent = short; e.hidden = !short; });
     const nn = $('navNb'); if (nn) { nn.textContent = short; nn.hidden = !short; }
   }
