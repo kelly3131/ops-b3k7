@@ -1081,6 +1081,10 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .qi.nbteth{width:18px;height:18px;border-radius:5px;vertical-align:-3px}
 .qi.nbteth svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .qi.nbteth.on{border-color:var(--acc);color:var(--acc)}
+/* 2026-12-05 사용자: 주간 보고의 "바꾼 것" 칸(분석으로 실제 바꾼 것)은 분석 글과 배경색을 달리 */
+.wk-change{background:var(--t9);border-left:4px solid var(--k9);border-radius:12px;padding:12px 16px;margin:16px 0}
+.wk-change h3{margin-top:4px;color:var(--ink)}
+.wk-change .tw{background:var(--solid);border-radius:8px}
 </style>
 
 <div class="frame"><div class="shell">
@@ -3567,6 +3571,14 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const box = document.createElement('div'); box.innerHTML = html;
     box.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.appendChild(t); });
     box.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    /* 2026-12-05 사용자 "네가 변경하겠다고 한거 운영판 주간보고에 추가해. 배경컬러 달리해서 분석글과 구분해":
+       제목이 '바꾼 것'으로 시작하는 h3 칸(다음 h2·h3 전까지)을 다른 배경 상자로 감싼다 */
+    box.querySelectorAll('h3').forEach(h => {
+      if (!/^\s*(🔧\s*)?바꾼 것/.test(h.textContent)) return;
+      const w = document.createElement('div'); w.className = 'wk-change';
+      h.before(w); let n = h;
+      while (n && !(n !== h && /^H[1-3]$/.test(n.tagName))) { const nx = n.nextElementSibling; w.appendChild(n); n = nx; }
+    });
     return box.innerHTML;
   }
   /* 2026-11-14 사용자 댓글 "내용에 대한 요약을 50자 이내로": 이웃 탭 글 줄 제목 아래 한 줄 요약. 문서에 sum 칸이 있으면 그것을 먼저 쓴다(새 문서는 올릴 때 sum을 같이) */
