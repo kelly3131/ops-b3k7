@@ -2699,7 +2699,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       const cls = ok >= per ? 'full' : ok ? 'part' : 'zero';
       const st = ok >= per ? '<span class="nbst ok">다 걸림</span>' : ok ? `<span class="nbst part">${per - ok}편 남음</span>` : '<span class="nbst zero">예약 없음</span>';
       const dots = Array.from({length: Math.max(per, r.length)}, (_, k) => `<i class="nbd ${r[k] ? r[k].state : ''}"></i>`).join('');
-      const sub = [b.id !== b.login && b.login ? '로그인 ' + b.login : b.id, b.profile ? 'Aside ' + b.profile : '프로필 없음'].join(' · ');
+      const sub = [b.id !== b.login && b.login ? '로그인 ' + b.login : b.id, b.profile || '프로필 없음'].join(' · ');
       /* 2026-12-03 사용자 수정 요청 "각 블로그마다 몇시회차에 글쓰는지 표시해줘": newblog_board.py runs(오늘 도는 routine_plan 회차 시각) */
       const runs = (b.runs || []).length ? `<div class="nbrun">글쓰기 회차 <b class="num">${b.runs.map(h => esc(String(h))).join('·')}시</b></div>` : '';
       /* 2026-11-08 사용자 "블로그 예약 확인이라고 수정하고 기존블로그도 다 해놔": group 기존 → 신규 앞에 줄 제목 */
@@ -2720,7 +2720,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       `<div class="kwbox"><b>다 걸린 블로그</b><div class="v num">${full}<small>/ ${n}곳</small></div></div>` +
       `<div class="kwbox"><b>예약이 하나도 없는 블로그</b><div class="v num" style="${zero ? 'color:var(--bad)' : ''}">${zero}<small>곳</small></div></div>` +
       `<div class="kwbox"><b>로그인 기다리는 글</b><div class="v num" style="${wn ? 'color:var(--bad)' : ''}">${wn}<small>편</small></div></div>`;
-    $('nbWait').innerHTML = wn ? `<div class="kbox"><div class="kbh"><h3>로그인 기다리는 글 <span class="kcnt num">${wn}</span></h3><span class="muted">이 블로그에 로그인해 주시면 예약해요</span></div><div style="padding:6px 18px 12px"><ul class="nbl" style="font-size:13.5px;gap:6px">${waits.map(x => { const b = NB.blogs.find(z => z.id === x.blog) || {}; return `<li><span>${esc(b.name || x.blog)}</span><span>${esc(x.title || '')}${b.profile ? ' · Aside ' + esc(b.profile) : ''}</span></li>`; }).join('')}</ul></div></div>` : '';
+    $('nbWait').innerHTML = wn ? `<div class="kbox"><div class="kbh"><h3>로그인 기다리는 글 <span class="kcnt num">${wn}</span></h3><span class="muted">Ego Lite 로그인이 확인되면 예약해요</span></div><div style="padding:6px 18px 12px"><ul class="nbl" style="font-size:13.5px;gap:6px">${waits.map(x => { const b = NB.blogs.find(z => z.id === x.blog) || {}; return `<li><span>${esc(b.name || x.blog)}</span><span>${esc(x.title || '')}${b.profile ? ' · ' + esc(b.profile) : ''}</span></li>`; }).join('')}</ul></div></div>` : '';
     /* 메뉴 배지: 오늘 편수가 안 찬 블로그 수 */
     const today = days[0], short = NB.blogs.filter(b => rows.filter(x => x.blog === b.id && x.date === today && x.state === 'ok').length < perOf(b, today)).length;
     document.querySelectorAll('[data-nbbadge]').forEach(e => { e.textContent = short; e.hidden = !short; });
