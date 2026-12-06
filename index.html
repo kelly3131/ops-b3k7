@@ -14,6 +14,7 @@
    블로그 색은 아이콘·작은 칩·점에만. 그래프·진행 막대에만 그라데이션. 넓은 화면 = 왼쪽 메뉴 + 본문, 휴대폰 = 아래 탭 막대.
    밝은 화면이 기본이고 다크 모드는 버튼으로만(기기 설정은 따르지 않음, 2026-10-07 사용자) */
 :root{
+  --rs-done:#91aa9b; --rs-partial:#cfbb96; --rs-blocked:#ba9898; --rs-idle:#d0d4d8;
   /* 색(밝은 화면). 2026-11-07 bland.kr 값 + 2026-10-16 3.0 블로그 구분 색. 2026-11-16 정리: 세 군데 흩어져 있던 것을 여기 한곳으로 */
   --bg:#f9fafb; --solid:#ffffff; --soft:#f2f4f6; --thbg:#f9fafb;
   --edge:#e5e8eb; --line:#f2f4f6;
@@ -1085,13 +1086,45 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .wk-change{background:var(--t9);border-left:4px solid var(--k9);border-radius:12px;padding:12px 16px;margin:16px 0}
 .wk-change h3{margin-top:4px;color:var(--ink)}
 .wk-change .tw{background:var(--solid);border-radius:8px}
+
+/* 회차 현황: 기존 카드·글꼴을 쓰고 상태 색은 낮은 채도로 구분한다. */
+.rs-status{min-width:0;display:grid;gap:14px}
+.rs-status h2,.rs-status h3,.rs-status p{margin:0}
+.rs-status .ghead{flex-wrap:wrap;gap:10px}
+.rs-overview{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:8px 0}
+.rs-donut{width:164px;height:164px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--rs-idle)}
+.rs-center{width:124px;height:124px;border-radius:50%;background:var(--solid);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.rs-center b{font-size:17px}.rs-center span{color:var(--muted);font-size:12px}
+.rs-legend{display:grid;grid-template-columns:repeat(2,auto);gap:14px 24px}
+.rs-legend span,.rs-dots span{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.rs-legend i,.rs-dots i{display:inline-block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.rs-rows{display:grid;gap:8px}.rs-row{border:1px solid var(--edge);border-radius:12px;padding:14px;display:grid;gap:8px;min-width:0}
+.rs-rowhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rs-rowhead .num{margin-left:auto;font-size:13px}
+.rs-tag{font-size:11px;border-radius:8px;padding:3px 8px;color:var(--ink2);background:var(--soft)}
+.rs-tag[data-state=done]{border-left:4px solid var(--rs-done)}.rs-tag[data-state=partial]{border-left:4px solid var(--rs-partial)}
+.rs-tag[data-state=blocked]{border-left:4px solid var(--rs-blocked)}
+.rs-slots,.rs-reason,.rs-detail{font-size:12px;line-height:1.7;overflow-wrap:anywhere;color:var(--muted)}
+.rs-dots{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted)}
+.rs-dots i[data-fill=filled]{background:var(--rs-done)}.rs-dots i[data-fill=missing]{background:var(--rs-blocked)}
+.rs-dots i[data-fill=pending]{background:var(--rs-partial)}
+.rs-row summary{cursor:pointer;font-size:12px;color:var(--muted)}.rs-detail p{padding-top:8px}
+.rs-scroll{overflow:auto;max-width:100%;padding-bottom:8px}
+.rs-grass{display:grid;grid-template-columns:86px repeat(var(--rs-days),20px);gap:4px;width:max-content;align-items:center}
+.rs-blog{position:sticky;left:0;background:var(--solid);z-index:1;font-size:12px;height:24px;display:flex;align-items:center}
+.rs-daynum{text-align:center;font-size:10px;color:var(--muted)}
+.rs-cell{width:20px;height:24px;border:1px solid var(--edge);border-radius:4px;padding:0;cursor:pointer;background:var(--solid)}
+.rs-cell[data-state=done]{background:var(--rs-done)}.rs-cell[data-state=partial]{background:var(--rs-partial)}
+.rs-cell[data-state=blocked]{background:var(--rs-blocked)}.rs-cell[data-state=idle]{background:var(--rs-idle)}
+.rs-cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px}.rs-cell:disabled{cursor:default;opacity:.4}
+.rs-selection{white-space:pre-wrap;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.rs-selection:empty{display:none}
+@media(max-width:540px){.rs-overview{justify-content:center;gap:16px}.rs-legend{gap:12px}.rs-status .calnav{margin-left:auto}.rs-rowhead{gap:7px}.rs-dots{gap:7px 12px}}
 </style>
 
 <div class="frame"><div class="shell">
   <!-- 넓은 화면(1100px 이상) 왼쪽 메뉴 -->
   <aside class="side" aria-label="보드 메뉴(왼쪽)">
     <div class="brand2"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<button type="button" class="sidetog" id="sideTog" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button></div>
-    <button type="button" data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>요약</button>
+    <button type="button" data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button>
     <button type="button" data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button>
     <button type="button" data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>키워드 분석<span class="badge" data-insbadge hidden></span></button>
     <button type="button" data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button>
@@ -1106,7 +1139,7 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
     <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<small>3.0</small></div>
     <button class="pbtn" id="themeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" id="themeIco"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><span id="themeTxt">다크 모드</span></button>
     <nav class="links" aria-label="보드 메뉴">
-      <button class="nav" data-go="home">요약</button>
+      <button class="nav" data-go="home">현황판</button>
       <button class="nav" data-go="posts">글별 조회</button>
       <button class="nav" data-go="ins">키워드 분석<span class="cnt num" id="navIns" hidden></span></button>
       <button class="nav" data-go="shocon">쇼커</button>
@@ -1135,6 +1168,16 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
     <!-- 2026-10-16 사용자: 블로그마다 목표를 따로, 늘 이번 달과 다음 달 목표를 같이, 지금 실적은 전월 대비로 -->
     <!-- 3.0: 맨 위 숫자 카드 4장. 합계는 돈(쇼핑커넥트·애드포스트)만 -->
     <!-- 2026-11-30 사용자 댓글 '월별로 보게해줘 밑에섹션처럼': 숫자 카드 위 달 넘기기(블로그별 목표와 같은 달) -->
+    <section class="wide rs-status" aria-labelledby="rsTitle">
+      <div class="ghead"><h2 id="rsTitle">회차 현황</h2><div class="calnav" role="group" aria-label="실행일 넘기기"><button id="rsDayPrev" type="button" aria-label="전날">‹</button><span id="rsDayLabel" class="num"></span><button id="rsDayNext" type="button" aria-label="다음 날">›</button></div></div>
+      <p class="muted" id="rsDates"></p>
+      <div class="rs-overview"><div id="rsDonut" class="rs-donut" role="img"><div id="rsCenter" class="rs-center"></div></div><div id="rsLegend" class="rs-legend"></div></div>
+      <div id="rsRows" class="rs-rows"><div class="empty">회차 현황을 불러오는 중이에요.</div></div>
+      <div class="ghead"><h3>월별 현황</h3><div class="calnav" role="group" aria-label="회차 현황 월 넘기기"><button id="rsMonthPrev" type="button" aria-label="이전 달">‹</button><span id="rsMonthLabel" class="num"></span><button id="rsMonthNext" type="button" aria-label="다음 달">›</button></div></div>
+      <p class="muted">칸에 마우스를 올리거나 누르면 이유가 보여요. 빈 테두리는 기록 없음·집계 전이에요.</p>
+      <div class="rs-scroll"><div id="rsGrass" class="rs-grass"></div></div>
+      <p id="rsSelection" class="rs-selection" aria-live="polite"></p><p id="rsNote" class="foot"></p>
+    </section>
     <div class="ghead"><span class="muted" style="font-size:13px">수익 합계</span><div class="calnav" role="group" aria-label="숫자 카드 볼 달"><button id="ksPrev" type="button" aria-label="앞 달">‹</button><span id="ksLabel" class="num" style="font-weight:500"></span><button id="ksNext" type="button" aria-label="다음 달">›</button></div></div>
     <div class="kpis" id="goalSum"><div class="empty">숫자를 불러오는 중이에요.</div></div>
     <section class="wide flat" aria-labelledby="s-goal">
@@ -1599,8 +1642,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
 <!-- 2026-10-16 사용자: "모바일에서는 탭이 많아지니까 위로 올리면 탭 전부가 나타나게" → 아래 막대는 4개 + 전체, 막대를 위로 밀거나 손잡이·전체를 누르면 탭 전부 -->
 <nav class="tabbar" id="tabbar" aria-label="보드 메뉴(휴대폰)">
   <button type="button" class="tb-handle" data-tbmore aria-label="탭 전부 보기"><span></span></button>
-  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>요약</button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석<span class="badge" data-insbadge hidden></span></button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button><button data-go="newb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>예약<span class="badge" data-nbbadge hidden></span></button><button data-go="memo"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>고민</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>블로그 설정</button><button data-go="docs"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>탐색</button><button type="button" data-ytnote><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>유튜브 ↗</button></div>
-  <ul class="tb-main"><li><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>요약</button></li><li><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button></li><li><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석<span class="badge" data-insbadge hidden></span></button></li><li><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button></li><li><button type="button" data-tbmore aria-expanded="false" aria-controls="tbAll"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>전체</button></li></ul>
+  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석<span class="badge" data-insbadge hidden></span></button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button><button data-go="newb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>예약<span class="badge" data-nbbadge hidden></span></button><button data-go="memo"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>고민</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>블로그 설정</button><button data-go="docs"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>탐색</button><button type="button" data-ytnote><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>유튜브 ↗</button></div>
+  <ul class="tb-main"><li><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button></li><li><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button></li><li><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석<span class="badge" data-insbadge hidden></span></button></li><li><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button></li><li><button type="button" data-tbmore aria-expanded="false" aria-controls="tbAll"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>전체</button></li></ul>
 </nav>
 
 <!-- 2026-11-16 사용자: "맨위로가기 고정버튼 만들어줘" → 조금 내려가면 오른쪽 아래에 나타나고, 누르면 맨 위로 -->
@@ -2188,6 +2231,69 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('citeModal').hidden) openCite(false); });
   $('cvTot').addEventListener('click', () => { citeView = 'total'; renderCite(); });
   $('cvMon').addEventListener('click', () => { citeView = 'month'; renderCite(); });
+  /* 회차·예약·실제 수집 자료를 함께 보는 현황판. 블로그 필터와 무관하게 7곳 표시. */
+  let RSTATUS = null, rsDay = '', rsMonth = '';
+  const rsNames = {done:'다 됨', partial:'일부', blocked:'막힘', idle:'할 일 없음'};
+  const rsColors = {done:'var(--rs-done)', partial:'var(--rs-partial)', blocked:'var(--rs-blocked)', idle:'var(--rs-idle)'};
+  function rsAddDay(day, n){ return new Date(new Date(day + 'T00:00:00Z').getTime() + n * 864e5).toISOString().slice(0, 10); }
+  function rsSummary(r){
+    return `${r.name} · ${rsNames[r.state]} · 예약 ${r.reserved}/${r.cap}\n${r.reason}\n` + r.slots.map(s => `${s.hour}시 · ${s.label}: ${s.result}`).join('\n');
+  }
+  function renderRoutineStatus(){
+    if (!RSTATUS) { $('rsRows').innerHTML = '<div class="empty">회차 현황 자료가 아직 없어요.</div>'; return; }
+    if (!rsDay) rsDay = RSTATUS.today;
+    if (!rsMonth) rsMonth = RSTATUS.today.slice(0, 7);
+    const d = RSTATUS.days[rsDay];
+    $('rsDayLabel').textContent = rsDay;
+    $('rsDayPrev').disabled = rsDay <= RSTATUS.from;
+    $('rsDayNext').disabled = rsDay >= RSTATUS.today;
+    $('rsNote').textContent = `갱신 ${RSTATUS.updated.replace('T', ' ')} · ${RSTATUS.note}`;
+    $('rsDates').textContent = d ? `실행 ${rsDay} · 예약 ${d.reservation_date} · 수집 ${d.metrics_date}` : '이 날짜 자료 없음';
+    const counts = d ? d.counts : {done:0, partial:0, blocked:0, idle:7};
+    let angle = 0;
+    const stops = Object.keys(rsNames).map(k => { const a = angle; angle += counts[k] / 7 * 360; return `${rsColors[k]} ${a}deg ${angle}deg`; });
+    $('rsDonut').style.background = `conic-gradient(${stops.join(',')})`;
+    $('rsDonut').setAttribute('aria-label', Object.keys(rsNames).map(k => `${rsNames[k]} ${counts[k]}곳`).join(', '));
+    $('rsCenter').innerHTML = `<b>7곳 중 ${counts.done}곳</b><span>다 됨</span>`;
+    $('rsLegend').innerHTML = Object.keys(rsNames).map(k => `<span><i style="background:${rsColors[k]}"></i>${rsNames[k]} <b>${counts[k]}</b></span>`).join('');
+    $('rsRows').innerHTML = d ? d.rows.map(r => `<article class="rs-row">
+      <div class="rs-rowhead"><b>${esc(r.name)}</b><span class="rs-tag" data-state="${r.state}">${rsNames[r.state]}</span><span class="num">예약 ${r.reserved}/${r.cap}편</span></div>
+      <div class="rs-slots">${r.slots.map(s => `${s.hour}시 ${esc(s.label)}`).join(' · ') || '회차 없음'}</div>
+      <div class="rs-dots">${[['stats','통계'],['sales','쇼커'],['adpost','애드포스트']].map(([k,label]) => {
+        const p = r.indicators[k], state = {filled:'채움', missing:'빠짐', pending:'같이 반영 예정'}[p.state];
+        return `<span tabindex="0" title="${esc(p.detail)}" aria-label="${label}: ${state}. ${esc(p.detail)}"><i data-fill="${p.state}"></i>${label} ${state}</span>`;
+      }).join('')}</div>
+      ${r.state !== 'done' ? `<p class="rs-reason">${esc(r.reason)}</p>` : ''}
+      <details><summary>회차 원문·수집 기록</summary><div class="rs-detail">${r.slots.map(s => `<p><b>${s.hour}시 ${esc(s.label)}</b><br>${esc(s.result)}</p>`).join('')}
+      <p>예약 확인 ${r.reserved}편 · 자리 장부 ${r.allocated}편 · 일반 ${r.general}/${r.general_cap}, 상품 ${r.shop}/${r.shop_cap}</p>
+      <p>메일 ${r.mail === 'filled' ? '채움 또는 대상 아님' : '빠짐'}</p>
+      ${r.morning.map(m => `<p>아침 일: ${esc(m.did.join(', ') || '없음')} · 남음: ${esc(m.left.join(', ') || '없음')}</p>`).join('')}
+      ${r.login_board ? `<p>${esc(r.login_board)}</p>` : ''}</div></details></article>`).join('') : '<div class="empty">해당 날짜 기록이 없어요.</div>';
+    renderRoutineMonth();
+  }
+  function renderRoutineMonth(){
+    $('rsMonthLabel').textContent = rsMonth;
+    $('rsMonthPrev').disabled = rsMonth <= RSTATUS.from.slice(0, 7);
+    $('rsMonthNext').disabled = rsMonth >= RSTATUS.today.slice(0, 7);
+    const dates = Array.from({length:mDays(rsMonth)}, (_, i) => rsMonth + '-' + String(i + 1).padStart(2, '0'));
+    const head = '<span class="rs-blog">블로그 / 일</span>' + dates.map((d,i) => `<span class="rs-daynum">${i + 1}</span>`).join('');
+    $('rsGrass').style.setProperty('--rs-days', dates.length);
+    $('rsGrass').innerHTML = head + RSTATUS.blogs.map(b => `<b class="rs-blog">${esc(b.name)}</b>` + dates.map(date => {
+      const r = RSTATUS.days[date]?.rows.find(x => x.blog === b.id);
+      const label = r ? `${date}\n${rsSummary(r)}` : `${date} ${b.name} · ${date > RSTATUS.today ? '예정일(아직 집계 전)' : '기록 없음(판정 불가)'}`;
+      return `<button type="button" class="rs-cell" data-state="${r?.state || 'unknown'}" data-date="${date}" data-blog="${b.id}" title="${esc(label)}" aria-label="${esc(label)}"${date > RSTATUS.today ? ' disabled' : ''}></button>`;
+    }).join('')).join('');
+  }
+  $('rsDayPrev').addEventListener('click', () => { rsDay = rsAddDay(rsDay, -1); renderRoutineStatus(); });
+  $('rsDayNext').addEventListener('click', () => { rsDay = rsAddDay(rsDay, 1); renderRoutineStatus(); });
+  $('rsMonthPrev').addEventListener('click', () => { rsMonth = mAdd(rsMonth, -1); renderRoutineMonth(); });
+  $('rsMonthNext').addEventListener('click', () => { rsMonth = mAdd(rsMonth, 1); renderRoutineMonth(); });
+  $('rsGrass').addEventListener('click', e => {
+    const cell = e.target.closest('[data-date]'); if (!cell || !RSTATUS) return;
+    const r = RSTATUS.days[cell.dataset.date]?.rows.find(x => x.blog === cell.dataset.blog);
+    $('rsSelection').textContent = cell.title;
+    if (r) { rsDay = cell.dataset.date; renderRoutineStatus(); }
+  });
   /* 2026-11-16 사용자 "지금 이 그래프랑, 그래프 탭에있는 그래프에.. 쇼핑커넥트에 있는 조회기간 설정과 같이 만들어줘".
      쇼핑커넥트 판매 실적 화면의 '조회 기간 설정'과 같은 모양: [최근 30일][전체 누적][직접 선택] · 기간 [시작일] ~ [끝일] · [조회하기][초기화].
      기간 버튼이나 날짜를 바꾼 뒤 '조회하기'를 눌러야 그래프가 바뀌어요(쇼핑커넥트와 같음). '초기화' = 최근 30일. 고른 기간은 이 브라우저에 기억.
@@ -4078,6 +4184,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   (async () => {
     db = await window.createSitesBoardDb();
     db.collection('pubcount').onSnapshot(s => { pubs = s.docs.map(d => d.data()); renderPub(); renderGoals(); });
+    db.collection('routine_status').onSnapshot(s => { RSTATUS = s.docs.map(d => d.data()).find(d => d && d.days) || null; renderRoutineStatus(); });
     db.collection('wpgsc').onSnapshot(s => { WPG = s.docs.map(d => d.data()).find(d => d && d.sites) || null; renderGoals(); });
     db.collection('goals').onSnapshot(s => { GOALDOCS = {}; s.docs.forEach(d => { const x = d.data(); if (x && x.month) GOALDOCS[x.month] = x; }); renderGoals(); });
     db.collection('cite').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); CITE = x ? x.rows : []; renderGoals(); renderCite(); });
