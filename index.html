@@ -428,7 +428,11 @@ select option,select optgroup{background:var(--solid);color:var(--ink)}
 .kq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .kq b{font-size:16px;font-weight:700}
 .kbi{position:relative;width:26px;height:26px;border-radius:50%;border:0;padding:0;font:inherit;font-size:12px;font-weight:800;cursor:pointer;flex:none;display:grid;place-items:center}
-.kbi.on::after{content:attr(data-kbi);position:absolute;left:0;bottom:calc(100% + 6px);white-space:nowrap;background:var(--ink);color:var(--solid);font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.kbi-wrap{position:relative;display:inline-flex;flex:none}
+.kbi-tip{position:absolute;top:calc(100% + 6px);left:0;z-index:5;display:grid;justify-items:start;gap:5px;min-width:max-content;padding:9px 11px;border:1px solid var(--edge);border-radius:10px;background:var(--solid);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.15);font-size:13px}
+.kbi-tip[hidden]{display:none}
+.kbi-cites{border-radius:var(--r-pill);padding:2px 8px;background:var(--accs);color:var(--acct);font-weight:700}
+.kbi-date{color:var(--muted);font-size:11px}
 .kk p{margin:0;font-size:13.5px;color:var(--muted)}
 .kk small{font-size:12px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kk small b{font-weight:600;color:var(--ink)}
@@ -2637,11 +2641,12 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       : c.st === 'skip' ? `<div class="kc2 skip"><b>–</b><small>안 읽음</small></div>`
       : `<div class="kc2 ${c.st}"><b>${c.st === 'miss' ? '미수집' : '대기'}</b><small></small></div>`;
     /* 2026-11-12 사용자 "메인키워드들 클릭하면 … 게시글로 새창이동": 글 번호(logno)가 있으면 링크 */
-    const row = x => { const v = views[x.r.folder] || {}, [tl, tc] = TAGS[x.L.tag];
+    const row = (x, index) => { const v = views[x.r.folder] || {}, [tl, tc] = TAGS[x.L.tag];
       const kqh = x.r.logno ? `<a href="https://blog.naver.com/${esc((blogs.find(b => b.id === x.r.blog) || {}).addr || x.r.blog)}/${esc(x.r.logno)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>${esc(x.q)}</b> <span class="muted sm">↗</span></a>` : `<b>${esc(x.q)}</b>`;
       /* 2026-11-19 사용자 댓글 "맨앞에 어떤 블로그인지 아이콘으로 표시. 아이콘클릭하면 블로그이름이 툴팁으로" */
       const bb = blogs.find(b => b.id === x.r.blog) || {}, bn = bb.name || x.r.blog || '';
-      const kbi = `<button type="button" class="kbi" data-kbi="${esc(bn)}" aria-label="블로그: ${esc(bn)}" style="background:${bb.tint || 'var(--t5)'};color:${bb.key || 'var(--muted)'}">${esc(bb.ini || bn.slice(0, 1))}</button>`;
+      const tipId = `sc-blog-tip-${index}`;
+      const kbi = `<span class="kbi-wrap"><button type="button" class="kbi" data-blog="${esc(x.r.blog)}" aria-label="${esc(bn)}" aria-expanded="false" aria-controls="${tipId}" style="background:${bb.tint || 'var(--t5)'};color:${bb.key || 'var(--muted)'}">${esc(bb.ini || bn.slice(0, 1))}</button><span class="kbi-tip" id="${tipId}" hidden><strong>${esc(bn)}</strong><span class="kbi-cites num" aria-live="polite"></span><span class="kbi-date"></span></span></span>`;
       return `<article class="krow"><div class="kk"><div class="kq">${kbi}${kqh}${x.r.golden != null ? `<span class="muted num" style="font-size:12px;margin-left:6px">황금지수 ${esc(String(x.r.golden))}</span>` : ''}${/* 2026-11-21 사용자 댓글 "이 태그 클릭하면 메인검색어가 입력된 통합검색 페이지를 보여줘. 정말 노출됐는지 확인하려고": 노출 확인이 읽는 것과 같은 주소 */ x.q && x.q !== '-' ? `<a class="ktag ${tc}" href="https://search.naver.com/search.naver?query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener" title="'${esc(x.q)}' 네이버 통합검색 열기" style="text-decoration:none">${tl} ↗</a>` : `<span class="ktag ${tc}">${tl}</span>`}</div><p>${esc(x.L.say)}</p>
         <small class="muted">${esc(String(x.r.reserved || '').slice(5, 16).replace('-', '/'))} 발행 · ${esc(x.r.title || '')}</small>
         <small class="muted">조회 3일 <b class="num">${kwn(v.d3)}</b> · 누적 <b class="num">${kwn(v.views)}</b>${x.r.daily != null ? ' · 일 검색 ' + kwn(x.r.daily) : ''}${soldBy[x.r.folder] ? ` · <b>주문 ${soldBy[x.r.folder].count}건</b> · 수익 <b class="num">${soldBy[x.r.folder].profit.toLocaleString()}원</b>` : ''}</small>
@@ -2650,6 +2655,16 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
         <div class="kcells">${x.L.cells.map(c => `<div class="kcol"><span class="kh">${c.l}</span>${cell(c)}</div>`).join('')}</div></article>`; };
     const pager = SCP > 1 ? `<nav class="pager" aria-label="키워드 쪽"><button class="tab" type="button" data-scpg="${SC_PG - 1}" ${SC_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${Array.from({length: SCP}, (_, i) => `<button class="tab num" type="button" data-scpg="${i + 1}" aria-selected="${i + 1 === SC_PG}"${i + 1 === SC_PG ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button class="tab" type="button" data-scpg="${SC_PG + 1}" ${SC_PG === SCP ? 'disabled' : ''} aria-label="다음 쪽">›</button></nav>` : '';
     box.innerHTML = list.slice((SC_PG - 1) * PER, SC_PG * PER).map(row).join('') + pager;
+  }
+  function updateScBlogTip(button){
+    const tip = button.nextElementSibling;
+    const today = kst();
+    const cite = CITE.find(r => r.blog === button.dataset.blog && r.date === today && (r.total_txt || r.total != null));
+    const count = cite ? citeTxt(cite.total, cite.total_txt).trim().replace(/\s*건(?=\s|$)/, '') : '';
+    tip.querySelector('.kbi-cites').textContent = count
+      ? `인용 ${count.replace(/\s*(미만)?$/, (_, below) => below ? ' 건 미만' : ' 건')}`
+      : '오늘 미수집';
+    tip.querySelector('.kbi-date').textContent = `AI 브리핑 누적${count ? ` · ${md(today)} 수집` : ''}`;
   }
   /* 리뷰 글(2026-11-13 사용자). SCRV = shocon/all.reviews [{folder, blog, title, kw, kw2, published, logno, url, product,
      checks:[[단계, 발행 뒤 시간, 읽은 때, kw 통검, kw 탭, kw2 통검, kw2 탭]], views:{d3, d7, total, days:[[날짜, 조회수]]}|null}] */
@@ -2912,7 +2927,38 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       return `<tr><td><span class="sw" style="background:${b.key || 'var(--muted)'}"></span></td><td><span class="num muted" style="margin-right:6px">${NO.get(r)}.</span>${esc(r.name)}<div class="muted sm">${esc(r.store || '')}${(() => { /* 2026-10-22 사용자 댓글 '언제 팔렸는지도': sold_dates = 매일 수집에서 판매 개수가 는 날(마지막 날 + 그 전 횟수), sold_before = 첫 수집(10/16) 때 이미 있던 판매 */ const ds = r.sold_dates || [], sd = ds.length ? ds[ds.length - 1] : (r.sold_at || r.first_seen); return ' · 팔린 날 ' + (sd ? esc(ymd(String(sd).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'))) + (ds.length > 1 ? ' (그 전 ' + (ds.length - 1) + '번 더)' : '') + (r.sold_before ? ' · ' + esc(ymd(r.sold_before)) + ' 이전에도' : '') : (r.sold_before ? esc(ymd(r.sold_before)) + ' 이전' : '기록 전')); })()}</div></td><td class="r num">${r.count}</td><td class="r num" style="white-space:nowrap">${won(r.profit)}<div class="muted sm">${won(r.amount)}</div></td><td>${kind}</td><td class="hide-s">${post}${r.direct && m && m.folder ? rankTxt(m.folder) : ''}</td><td class="hide-s">${src}</td></tr>`;
     }).join('') + '</tbody></table>' + pager : '<div class="empty">아직 팔린 상품이 없어요.</div>';
   }
-  $('scList').addEventListener('click', e => { const t = e.target.closest('.kbi'); if (t) { const on = !t.classList.contains('on'); document.querySelectorAll('.kbi.on').forEach(k => k.classList.remove('on')); t.classList.toggle('on', on); return; } const p = e.target.closest('[data-scpg]'); if (!p || p.disabled) return; SC_PG = +p.dataset.scpg; renderShocon(); $('s-sc2').scrollIntoView({block: 'start'}); });
+  function closeScBlogTip(button){
+    button.setAttribute('aria-expanded', 'false');
+    button.removeAttribute('aria-describedby');
+    button.nextElementSibling.hidden = true;
+  }
+  $('scList').addEventListener('click', e => {
+    const button = e.target.closest('.kbi');
+    const open = $('scList').querySelector('.kbi[aria-expanded="true"]');
+    if (button) {
+      if (open) closeScBlogTip(open);
+      if (button !== open) {
+        updateScBlogTip(button);
+        button.nextElementSibling.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        button.setAttribute('aria-describedby', button.getAttribute('aria-controls'));
+      }
+      return;
+    }
+    const p = e.target.closest('[data-scpg]');
+    if (!p || p.disabled) return;
+    SC_PG = +p.dataset.scpg; renderShocon(); $('s-sc2').scrollIntoView({block: 'start'});
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('.kbi-wrap')) return;
+    const open = $('scList').querySelector('.kbi[aria-expanded="true"]');
+    if (open) closeScBlogTip(open);
+  });
+  $('scList').addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = $('scList').querySelector('.kbi[aria-expanded="true"]');
+    if (open) closeScBlogTip(open);
+  });
   $('soldList').addEventListener('click', e => { const p = e.target.closest('[data-soldpg]'); if (!p || p.disabled) return; SOLD_PG = +p.dataset.soldpg; renderSold(); $('s-sold').scrollIntoView({block: 'start'}); });
   $('scBlogSel').addEventListener('change', e => { scBlog = e.target.value; SC_PG = 1; scCard = 'all'; try { localStorage.setItem('board.scblog', scBlog); } catch (er) {} renderShocon(); });
   ['scRange', 'scRange2'].forEach(id => $(id).addEventListener('click', e => { const t = e.target.closest('[data-scr]'); if (t) { scRange = +t.dataset.scr; SC_PG = 1; renderShocon(); } }));
@@ -4187,7 +4233,13 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     db.collection('routine_status').onSnapshot(s => { RSTATUS = s.docs.map(d => d.data()).find(d => d && d.days) || null; renderRoutineStatus(); });
     db.collection('wpgsc').onSnapshot(s => { WPG = s.docs.map(d => d.data()).find(d => d && d.sites) || null; renderGoals(); });
     db.collection('goals').onSnapshot(s => { GOALDOCS = {}; s.docs.forEach(d => { const x = d.data(); if (x && x.month) GOALDOCS[x.month] = x; }); renderGoals(); });
-    db.collection('cite').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); CITE = x ? x.rows : []; renderGoals(); renderCite(); });
+    db.collection('cite').onSnapshot(s => {
+      const x = s.docs.map(d => d.data()).find(d => d && d.rows);
+      CITE = x ? x.rows : [];
+      const open = $('scList').querySelector('.kbi[aria-expanded="true"]');
+      if (open) updateScBlogTip(open);
+      renderGoals(); renderCite();
+    });
     db.collection('adpost').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); ADP = x ? x.rows : []; renderGoals(); });
     db.collection('shopperiod').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); SP = x ? x.rows : []; SPF = x ? (x.first || []) : []; SPU = x ? (x.updated || '') : ''; renderScGraph(); renderExpo(); });
     db.collection('expocorr').onSnapshot(s => { EXCORR = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderExpo(); });
