@@ -2372,7 +2372,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     {id:'nimonimo343', name:'니모', ini:'니', key:'var(--k7)', tint:'var(--t7)', addr:'nimonimo343'},
     {id:'pickdaily82', name:'픽데일리', ini:'픽', key:'var(--k8)', tint:'var(--t8)', addr:'pickdaily82'},
     {id:'post0123380', name:'팅팅', ini:'팅', key:'var(--k9)', tint:'var(--t9)', addr:'post0123380'}];
-  const SC_HIDE = ['findandpick85', 'moapick62', 'bloomdaily68']; /* 2026-11-17: 멈춘 블로그 3곳 모두 */
+  const SC_HIDE = ['findandpick85', 'moapick62', 'bloomdaily68', 'nimonimo343', 'pickdaily82', 'post0123380']; /* 2026-11-17: 멈춘 블로그 3곳 모두. 2026-12-08 수정 요청 '니모,픽데이터,팅팅은 삭제' */
   let scgBlog = (() => { try { return localStorage.getItem('board.scgblog') || 'all'; } catch (e) { return 'all'; } })();
   function renderScGraph(){
     const box = $('scgBox'); if (!box) return;
@@ -2516,7 +2516,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if (scBlog !== 'all' && !blogs.some(b => b.id === scBlog)) scBlog = (SC.slice().sort((a, b) => String(b.reserved || '').localeCompare(String(a.reserved || '')))[0] || {}).blog || (blogs[0] || {}).id || 'all';
     /* 2026-11-16 사용자 댓글 "'전체'도 있었는데 왜 사라졌지? 만들어줘": 고르기 맨 앞에 '전체'(모든 블로그 합친 기록) */
     $('scBlogSel').innerHTML = `<option value="all"${scBlog === 'all' ? ' selected' : ''}>전체</option>` + blogs.map(b => `<option value="${esc(b.id)}"${b.id === scBlog ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
-    const rows = allR.filter(r => scBlog === 'all' || r.blog === scBlog);
+    const rows = allR.filter(r => !SC_HIDE.includes(r.blog) && (scBlog === 'all' || r.blog === scBlog));
     const avg = a => { const v = a.map(r => (views[r.folder] || {}).views).filter(x => x != null); return v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length * 10) / 10 : null; };
     $('scSum').innerHTML = Object.keys(SCG).map(g => { const a = rows.filter(r => scGroup(r) === g); return a.length || g !== 'old' ? `<div class="kwbox"><b>${SCG[g]}</b><div>${a.length}편 · 평균 조회수 ${kwn(avg(a))}</div></div>` : ''; }).join('');
     $('scBlogs').innerHTML = blogs.map(b => { const a = allR.filter(r => r.blog === b.id); return `<div class="kwbox" style="border-left:4px solid ${b.key}"><b>${esc(b.name)}</b><div>모두 ${a.length}편 · 평균 조회수 ${kwn(avg(a))}</div></div>`; }).join('');
@@ -2566,9 +2566,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const soldBy = {}; ((SOLD || {}).rows || []).forEach(s => { const f = s.match && s.match.folder; if (!f) return; const o = soldBy[f] = soldBy[f] || {count: 0, profit: 0}; o.count += s.count || 0; o.profit += s.profit || 0; });
     const TAGS = {uni: ['통합 노출', 'b'], gone: ['통합 이탈', 'r'], tab: ['블로그 탭만', 's'], off: ['권외', 'n'], wait: ['확인 전', 'n']};
     const cut = scRange ? (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - scRange + 1); return d.getTime(); })() : null;
-    const base = SC.filter(r => (scBlog === 'all' || r.blog === scBlog) && (cut == null || (t0(r.reserved) ?? 0) >= cut) && (t0(r.reserved) ?? 0) <= now).map(r => ({r, q: qOf(r), L: life(r)}));
+    const base = SC.filter(r => !SC_HIDE.includes(r.blog) && (scBlog === 'all' || r.blog === scBlog) && (cut == null || (t0(r.reserved) ?? 0) >= cut) && (t0(r.reserved) ?? 0) <= now).map(r => ({r, q: qOf(r), L: life(r)}));
     const n = f => base.filter(f).length;
-    { const allB = SC.filter(r => (cut == null || (t0(r.reserved) ?? 0) >= cut) && (t0(r.reserved) ?? 0) <= now); $('scTot').textContent = `총 ${blogs.length}개 계정 · 통검노출 총 ${allB.filter(r => life(r).tag === 'uni').length}개`; }
+    { const allB = SC.filter(r => !SC_HIDE.includes(r.blog) && (cut == null || (t0(r.reserved) ?? 0) >= cut) && (t0(r.reserved) ?? 0) <= now); $('scTot').textContent = `총 ${blogs.length}개 계정 · 통검노출 총 ${allB.filter(r => life(r).tag === 'uni').length}개`; }
     /* 2026-11-21 사용자 댓글 "38%는 무슨 %야? … 툴팁으로 … 현재통검과 현재쇼커통검 % 디자인 맞춰": 칸마다 (?) 설명, %는 두 칸 모두 숫자 옆 같은 배지 */
     const shopN = n(x => !!x.r.bc), uniN = n(x => x.L.tag === 'uni'), ushopN = n(x => x.L.tag === 'uni' && x.r.bc);
     const pct = (a, b) => b ? Math.round(a / b * 100) : null;
