@@ -1285,15 +1285,17 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
         <div class="seg" id="popD" role="group" aria-label="기간"><button type="button" data-pd="7" aria-pressed="true">최근 7일</button><button type="button" data-pd="30" aria-pressed="false">최근 30일</button></div></div>
       <p class="lead" id="popHint" style="margin:0"></p>
       <div class="tw" id="popBox"><div class="empty">아직 자료가 없어요.</div></div>
-      <p class="foot">조회수 = 그 기간 매일 아침 통계의 글별 조회수 합(기간은 그 블로그 자료 마지막 날 기준) · 하루 최고 = 가장 많이 본 날 하루치 · 상위 20개</p>
+      <p class="foot">조회수 = 그 기간 매일 아침 통계의 글별 조회수 합(기간은 고른 블로그 자료 마지막 날 기준) · 하루 최고 = 가장 많이 본 날 하루치 · 상위 20개</p>
     </section>
     <!-- 2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도": 블로그마다 최근 글 10개를 제목 그대로 블로그 탭에서 검색해 노출/누락. 자료는 missing/all(Claude가 따로 올림), 화면은 renderMiss -->
     <section class="wide" aria-labelledby="s-miss" id="missSec" data-psubp="miss" hidden>
-      <div class="wh"><h2 id="s-miss">게시글 누락 체크</h2><span class="muted" id="missWhen">최근 글 10개</span></div>
-      <div class="row between"><span class="lead num" id="missSum"></span>
+      <div class="wh"><h2 id="s-miss">게시글 누락 체크</h2><span class="muted" id="missWhen"></span></div>
+      <div class="row between"><span class="selw"><select id="missSel" aria-label="블로그 고르기"></select></span>
+        <div class="seg" id="missD" role="group" aria-label="기간"><button type="button" data-md="7" aria-pressed="true">최근 7일</button><button type="button" data-md="30" aria-pressed="false">최근 30일</button></div></div>
+      <div class="row between"><span class="lead num" id="missSum" style="margin:0"></span>
         <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button></div></div>
-      <div class="mlist" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
-      <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출, 없으면 누락 · 발행 6시간이 안 된 글은 '색인 전' · 하루 한 번 확인</p>
+      <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
+      <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출, 없으면 누락 · 발행 6시간이 안 된 글은 '색인 전' · 기간은 발행일 기준 · 최근 7일 글과 누락 글은 매일, 그보다 오래된 노출 글은 8~10일에 한 번 다시 확인 · 누락이었다가 다시 보이면 '재노출'</p>
     </section>
   </div>
 
@@ -3215,37 +3217,47 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const w = $('noticesWhen'); if (w) w.textContent = list.length + '건';
   }
 
-  /* 게시글 누락 체크(2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도"). 블로그마다 최근 글 10개를 제목 그대로 블로그 탭에서 검색해 그 글이 있으면 노출, 없으면 누락.
-     missing/all = {updated:"11/12 16:10", blogs:[{id, name, stopped, at:"11.12 16:02", n, miss, wait, posts:[{d:"11.12", title, url, st:"노출"|"누락"|"색인 전", pos:3|null, since:"2026-11-12"(누락일 때만, 처음 누락으로 잡힌 날)}]}]}
-     문서가 없거나 blogs가 비면 한 줄 안내. 누락이 있는 블로그만 처음에 펼침(손으로 여닫은 것은 화면을 다시 그려도 그대로) */
-  let MISS = null, missF = 'all'; const missOpen = {};
+  /* 게시글 누락 체크(2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도"). 글 제목을 그대로 블로그 탭에서 검색해 그 글이 있으면 노출, 없으면 누락.
+     2026-12-10 사용자 "블로그별 인기글 탭의 ui와 동일하게 맞추고, 추적기간도 최근7일 최근30일로 구분해줘", "'전체'셀렉트옵션도 넣어줘":
+     블로그 고르기(전체 포함) + 기간(최근 7·30일, 발행일 기준) + 표 하나. 자료는 post_missing.py가 30일치 장부에서 만든다.
+     missing/all = {updated:"12/10 16:10", day:"2026-12-10", blogs:[{id, name, at, posts:[{d:"12.09", date:"2026-12-09", title, url, st:"노출"|"누락"|"색인 전"|"같은 제목 중복", chk:"2026-12-10"(마지막으로 검색한 날),
+       since(누락일 때, 처음 누락으로 잡힌 날), missed·back(누락이었다가 다시 보인 글: 누락 잡힌 날·다시 보인 날)}]}]} */
+  let MISS = null, missF = 'all', MISS_B = 'all', MISS_D = 7;
+  try { const v = localStorage.getItem('board.missb'); if (v) MISS_B = v; const n = +localStorage.getItem('board.missd'); if (n === 7 || n === 30) MISS_D = n; } catch (e) {}
   function renderMiss(){
     const box = $('missBox'); if (!box) return;
     const blogs = (MISS && MISS.blogs) || [];
-    $('missWhen').textContent = '최근 글 10개' + (MISS && MISS.updated ? ' · ' + MISS.updated + ' 기준' : '');
+    const sel = $('missSel');
+    const opts = '<option value="all">전체</option>' + blogs.map(b => `<option value="${esc(b.id)}">${esc(b.name || b.id)} (${esc(b.id)})</option>`).join('');
+    if (sel.dataset.o !== opts) { sel.innerHTML = opts; sel.dataset.o = opts; }
+    if (MISS_B !== 'all' && !blogs.some(b => b.id === MISS_B)) MISS_B = 'all';
+    sel.value = MISS_B;
+    document.querySelectorAll('#missD [data-md]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.md === MISS_D));
     document.querySelectorAll('#missF [data-mf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mf === missF));
-    if (!blogs.length) { $('missSum').textContent = ''; box.innerHTML = '<div class="empty">아직 확인한 기록이 없어요.</div>'; return; }
-    const posts = b => b.posts || [], cnt = (b, st) => posts(b).filter(p => p.st === st).length;
-    const nOf = b => b.n ?? posts(b).length, mOf = b => b.miss ?? cnt(b, '누락'), wOf = b => b.wait ?? cnt(b, '색인 전');
-    const sum = f => blogs.reduce((a, b) => a + (f(b) || 0), 0), M = sum(mOf);
-    $('missSum').innerHTML = `블로그 ${blogs.length}곳 · 확인한 글 ${sum(nOf)}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · 색인 전 ${sum(wOf)}편`;
-    /* 블로그 색: 운영판 블로그 표(ALL)와 쇼커 새 블로그 이름표(SC_EXTRA)에 있으면 그 색, 없으면 회색 */
+    if (!blogs.length) { $('missWhen').textContent = ''; $('missSum').textContent = ''; box.innerHTML = '<div class="empty">아직 확인한 기록이 없어요.</div>'; return; }
+    /* 발행일: 새 자료는 date, 옛 자료(d "12.09"만 있음)는 기준일의 해를 붙여 읽는다 */
+    const pad = n => String(n).padStart(2, '0'), iso = t => `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+    const dOf = p => p.date || (/^\d\d\.\d\d$/.test(p.d || '') ? `${(MISS.day || iso(new Date())).slice(0, 4)}-${p.d.replace('.', '-')}` : '');
+    const all = []; blogs.forEach(b => { if (MISS_B === 'all' || b.id === MISS_B) (b.posts || []).forEach(p => all.push({...p, date: dOf(p), bid: b.id, bname: b.name || b.id})); });
+    const last = MISS.day || all.map(p => p.date).sort().pop() || iso(new Date());
+    const t = new Date(last + 'T00:00:00'); t.setDate(t.getDate() - (MISS_D - 1)); const from = iso(t);
+    const inP = all.filter(p => p.date >= from && p.date <= last).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+    const cnt = st => inP.filter(p => p.st === st).length, M = cnt('누락'), R = inP.filter(p => p.st === '노출' && p.missed).length;
+    $('missWhen').textContent = `${ymd(from)} ~ ${ymd(last)} 발행 글` + (MISS.updated ? ' · ' + MISS.updated + ' 기준' : '');
+    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · 재노출 ${R}편 · 색인 전 ${cnt('색인 전')}편`;
     const keyOf = id => (ALL.concat(SC_EXTRA).find(x => x.id === id) || {}).key || 'var(--muted)';
-    const since = s => { const t = String(s || ''); return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(5, 10).replace('-', '.') : t; };
     // 2026-11-19 사용자 댓글 "제목 통째로 검색하면 다 첫번째지.. 순번은 제거" → '노출'만
     /* 2026-12-03 사용자 수정 요청 "12/2누락 12/3재노출 이런식으로 표시": 누락이었다가 다시 보인 글(post_missing.py missed·back) */
     const mdS = s => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? (+m[1]) + '/' + (+m[2]) : ''; };
     const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}`
-      : p.st === '누락' ? `<span class="pill bad">누락${p.since ? ' · ' + esc(since(p.since)) + '부터' : ''}</span>`
+      : p.st === '누락' ? `<span class="pill bad num">누락${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>`
       : `<span class="pill">${esc(p.st || '색인 전')}</span>`;
     const row = p => { const ok = /^https?:\/\//.test(String(p.url || ''));
-      return `<tr><td class="num nw muted">${esc(p.d || '')}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || '')}</a>` : esc(p.title || '')}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent(p.title || '')}" target="_blank" rel="noopener">검색 결과</a></td></tr>`; };
-    const list = blogs.filter(b => missF === 'all' || mOf(b) > 0);
-    box.innerHTML = list.map(b => { const m = mOf(b), n = nOf(b), w = wOf(b), ps = posts(b).filter(p => missF === 'all' || p.st === '누락');
-      const open = missOpen[b.id] != null ? missOpen[b.id] : false; /* 2026-11-13 사용자 댓글 '기본설정 접기': 누락이 있어도 처음엔 모두 접어 둠(손으로 펼친 것만 열림) */
-      return `<details class="acc mblog${b.stopped ? ' stopped' : ''}" data-mb="${esc(b.id)}"${open ? ' open' : ''}><summary><span class="sw" style="background:${keyOf(b.id)}"></span><b>${esc(b.name || b.id)}</b>${b.stopped ? '<span class="pill">멈춤</span>' : ''}${b.at ? `<span class="muted sm num">${esc(b.at)} 확인</span>` : ''}<span class="mright">${w ? `<span class="pill num">색인 전 ${w}</span>` : ''}${!n ? '<span class="pill">확인한 글 없음</span>' : m ? `<span class="pill bad num">누락 ${m} / ${n}</span>` : '<span class="pill ok">모두 노출</span>'}</span></summary>` +
-        (ps.length ? `<div class="tw"><table class="mtbl"><thead><tr><th>발행</th><th>제목</th><th>상태</th><th>확인</th></tr></thead><tbody>${ps.map(row).join('')}</tbody></table></div>` : '<div class="empty">확인한 글이 없어요.</div>') + '</details>'; }).join('')
-      || '<div class="empty">누락된 글이 없어요.</div>';
+      const who = MISS_B === 'all' ? ` <span class="muted sm" style="white-space:nowrap"><span class="sw" style="background:${keyOf(p.bid)};margin:0 4px 0 6px"></span>${esc(p.bname)}</span>` : '';
+      return `<tr><td class="num nw muted">${esc(p.d || '')}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener" title="새 창에서 글 열기">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}${who}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent(p.title || '')}" target="_blank" rel="noopener"${p.chk ? ` title="${esc(mdS(p.chk))} 확인"` : ''}>검색 결과</a></td></tr>`; };
+    const rows = inP.filter(p => missF === 'all' || p.st === '누락');
+    box.innerHTML = rows.length ? `<table class="mtbl"><thead><tr><th>발행</th><th>제목</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`
+      : `<div class="empty">${missF === 'all' ? '그 기간에 확인한 글이 없어요.' : '그 기간에 누락된 글이 없어요.'}</div>`;
   }
   /* 2026-12-10 메뉴 정리: 탭을 3묶음으로(규칙 · 기록 · 자동화 소개). 묶음 줄(#setupGrp) 아래에는 그 묶음의 탭만 보인다 */
   const ST_GRP = {setup: 'rule', guide: 'rule', now: 'rule', chg: 'log', ver: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
@@ -3271,7 +3283,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   $('postsSub').addEventListener('click', e => { const b = e.target.closest('[data-psub]'); if (b) showPsub(b.dataset.psub); });
   try { const k = localStorage.getItem('board.psub'); if (k === 'miss' || k === 'pop') showPsub(k); } catch (e) {}
   $('missF').addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (!b) return; missF = b.dataset.mf; renderMiss(); });
-  $('missBox').addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.mblog')) missOpen[d.dataset.mb] = d.open; }, true);
+  $('missSel').addEventListener('change', e => { MISS_B = e.target.value; try { localStorage.setItem('board.missb', MISS_B); } catch (err) {} renderMiss(); });
+  $('missD').addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (!b) return; MISS_D = +b.dataset.md; try { localStorage.setItem('board.missd', MISS_D); } catch (err) {} renderMiss(); });
   renderMiss();
 
   let KW = [], KWU = '';
@@ -3804,22 +3817,23 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
      '자주 나온 말' = 상위 10개 제목에 3번 이상 나온 낱말(주제·제목 틀을 보는 실마리). 글 종류(카테고리)는 통계 자료에 없어 넣지 않음 */
   const POP_BLOGS = ['aiueoaoa2', 'anmizaaa', 'rokokokuki', 'its_real_no1', 'samjungli', 'security-lee', 'moodzip81'];
   let POP_B = POP_BLOGS[0], POP_D = 7;
-  try { const v = localStorage.getItem('board.popb'); if (POP_BLOGS.includes(v)) POP_B = v; const n = +localStorage.getItem('board.popd'); if (n === 7 || n === 30) POP_D = n; } catch (e) {}
+  try { const v = localStorage.getItem('board.popb'); if (v === 'all' || POP_BLOGS.includes(v)) POP_B = v; const n = +localStorage.getItem('board.popd'); if (n === 7 || n === 30) POP_D = n; } catch (e) {}
   const POP_STOP = new Set(['그리고','하는','있는','없는','이유','정리','방법','총정리','알아보기','후기','추천','가지','어디','언제','얼마','이번','오늘','지금','바로','까지','부터','에서','으로','정보']);
   function renderPopular(){
     const sel = $('popSel'); if (!sel) return;
-    if (!sel.options.length) sel.innerHTML = POP_BLOGS.map(id => { const b = ALL.find(x => x.id === id) || {name:id}; return `<option value="${id}">${esc(b.name)} (${id})</option>`; }).join('');
+    /* 2026-12-10 사용자 "'전체'셀렉트옵션도 넣어줘": 전체 = 7곳 글을 한 표에(제목 옆에 블로그 이름) */
+    if (!sel.options.length) sel.innerHTML = '<option value="all">전체</option>' + POP_BLOGS.map(id => { const b = ALL.find(x => x.id === id) || {name:id}; return `<option value="${id}">${esc(b.name)} (${id})</option>`; }).join('');
     sel.value = POP_B;
     document.querySelectorAll('#popD [data-pd]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pd === POP_D));
-    const mine = daily.filter(d => d.blog === POP_B);
+    const mine = daily.filter(d => POP_B === 'all' ? POP_BLOGS.includes(d.blog) : d.blog === POP_B);
     if (!mine.length) { $('popBox').innerHTML = '<div class="empty">이 블로그의 조회수 자료가 아직 없어요.</div>'; $('popWhen').textContent = ''; $('popHint').textContent = ''; return; }
     const last = mine.map(d => d.date).sort().pop(), t = new Date(last + 'T00:00:00'); t.setDate(t.getDate() - (POP_D - 1));
     const from = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
     const days = new Set(), agg = new Map();
     mine.filter(d => d.date >= from && d.date <= last).forEach(d => { days.add(d.date); (d.posts || []).forEach(p => {
-      const k = String(p.title || '').replace(/\s+/g, ' ').trim(); if (!k) return;
-      const a = agg.get(k) || {title:k, views:0, days:0, best:0, written:p.written || '', logno:''}; if (p.logno && !a.logno) a.logno = String(p.logno);
-      a.views += +p.views || 0; a.days++; a.best = Math.max(a.best, +p.views || 0); if (p.written && (!a.written || p.written < a.written)) a.written = p.written; agg.set(k, a); }); });
+      const k = String(p.title || '').replace(/\s+/g, ' ').trim(); if (!k) return; const kk = d.blog + '\n' + k;
+      const a = agg.get(kk) || {blog:d.blog, title:k, views:0, days:0, best:0, written:p.written || '', logno:''}; if (p.logno && !a.logno) a.logno = String(p.logno);
+      a.views += +p.views || 0; a.days++; a.best = Math.max(a.best, +p.views || 0); if (p.written && (!a.written || p.written < a.written)) a.written = p.written; agg.set(kk, a); }); });
     const rows = [...agg.values()].sort((a, b) => b.views - a.views).slice(0, 20);
     const tot = [...agg.values()].reduce((s, a) => s + a.views, 0);
     $('popWhen').textContent = `${ymd(from)} ~ ${ymd(last)} · 자료 있는 날 ${days.size}일 · 그 기간 조회수 ${tot.toLocaleString()}`;
@@ -3827,7 +3841,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     rows.slice(0, 10).forEach(r => new Set((r.title.match(/[가-힣A-Za-z0-9]{2,}/g) || []).filter(w => !POP_STOP.has(w) && !/^\d+$/.test(w))).forEach(w => cnt.set(w, (cnt.get(w) || 0) + 1)));
     const words = [...cnt.entries()].filter(e => e[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 8);
     $('popHint').innerHTML = words.length ? `상위 10개 제목에 자주 나온 말: ${words.map(([w, n]) => `<span class="ktag b" style="margin:0 4px 4px 0">${esc(w)} ${n}</span>`).join('')}` : '상위 10개 제목에 3번 이상 겹치는 말은 없어요.';
-    $('popBox').innerHTML = rows.length ? `<table><thead><tr><th class="r">#</th><th>제목</th><th class="hide-s">작성일</th><th class="r hide-s">하루 최고</th><th class="r">조회수</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="r num muted">${i + 1}</td><td>${r.logno ? `<a href="https://blog.naver.com/${esc((ALL.find(b => b.id === POP_B) || {}).addr || POP_B)}/${esc(r.logno)}" target="_blank" rel="noopener" title="새 창에서 글 열기" style="color:inherit;text-decoration:none">${esc(r.title)} <span class="muted sm">↗</span></a>` : esc(r.title)}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written || '')}</td><td class="r num muted hide-s">${r.best}</td><td class="r num" style="font-weight:700">${r.views.toLocaleString()}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">그 기간에 조회된 글이 없어요.</div>';
+    $('popBox').innerHTML = rows.length ? `<table><thead><tr><th class="r">#</th><th>제목</th><th class="hide-s">작성일</th><th class="r hide-s">하루 최고</th><th class="r">조회수</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="r num muted">${i + 1}</td><td>${r.logno ? `<a href="https://blog.naver.com/${esc((ALL.find(b => b.id === r.blog) || {}).addr || r.blog)}/${esc(r.logno)}" target="_blank" rel="noopener" title="새 창에서 글 열기" style="color:inherit;text-decoration:none">${esc(r.title)} <span class="muted sm">↗</span></a>` : esc(r.title)}${POP_B === 'all' ? ` <span class="muted sm" style="white-space:nowrap"><span class="sw" style="background:${(ALL.find(b => b.id === r.blog) || {}).key || 'var(--muted)'};margin:0 4px 0 6px"></span>${esc((ALL.find(b => b.id === r.blog) || {}).name || r.blog)}</span>` : ''}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written || '')}</td><td class="r num muted hide-s">${r.best}</td><td class="r num" style="font-weight:700">${r.views.toLocaleString()}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">그 기간에 조회된 글이 없어요.</div>';
   }
   $('popSel').addEventListener('change', e => { POP_B = e.target.value; try { localStorage.setItem('board.popb', POP_B); } catch (err) {} renderPopular(); });
   $('popD').addEventListener('click', e => { const b = e.target.closest('[data-pd]'); if (!b) return; POP_D = +b.dataset.pd; try { localStorage.setItem('board.popd', POP_D); } catch (err) {} renderPopular(); });
