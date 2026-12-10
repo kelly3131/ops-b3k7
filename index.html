@@ -2184,7 +2184,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       return `<article class="gcard2${closed ? ' closed' : ''}${paused ? ' paused' : ''}" style="--tint:${tint};--key:${key}" data-gid="${esc(g.id)}">
         <button type="button" class="gh" data-gtog="${esc(g.id)}" aria-expanded="${!closed}"><span class="ghl"><span class="itile" style="color:${key}">${b ? b.ini : 'W'}</span><span style="display:block"><b>${esc(b ? b.name : g.name)}</b><small>${esc(b ? b.id : (g.sub_name || ''))}</small></span></span><span class="ghr">${paused ? `<span class="pausechip">${esc(paused)}</span>` : ''}<span class="role">${esc(ROLE_FIX[g.id] || g.role || '')}</span></span></button>
         <div class="gmain"><span class="gk">${mLabel(m)} ${GK[topK].replace(/ 수익$/, '')}</span>
-          <div class="gbig num">${gfmt(topK, topV)}<small>/ ${topT == null ? (topK === 'gsc' ? '목표 연결 뒤 정함' : '목표 없음') : '목표 ' + gshort(topK, topT)}</small></div>
+          <div class="gbig num">${gfmt(topK, topV)}<small>/ ${topT == null ? (topK === 'gsc' ? '목표 연결 뒤 정함' : '목표 없음') : '목표 ' + (topK === 'shop' ? Number(topT).toLocaleString() + '(일 ' + (Math.round(topT / 30 / 100) * 100).toLocaleString() + ')' : gshort(topK, topT)) /* 2026-12-10 사용자 수정 요청 '목표 150,000(일5,000) 이렇게' */}</small></div>
           ${topT ? gbar(gpc(topV, topT)) : (topK === 'gsc' && topV == null ? '<span class="muted sm">서치 콘솔을 연결하면 숫자가 들어와요</span>' : '')}</div>
         <div class="gdet">
         <div class="mom ${mm.c}">${esc(mm.t)}</div>
