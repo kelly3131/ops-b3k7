@@ -1058,6 +1058,21 @@ details.chg-stale{border:1px dashed var(--edge);border-radius:var(--r-card);padd
 details.chg-stale>summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 0;cursor:pointer}
 details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .chg-stale-in{display:grid;gap:8px;padding:0 0 14px}
+/* 2026-12-11 수정 요청 "모바일최적화 시켜줘"(답하기 > 답 기다리는 것): 휴대폰에서 번호·종류는 첫 줄, 물음은 아래 한 줄 전체, 버튼은 손가락 크기 */
+@media (max-width:700px){
+  #chgOpen details.varow{padding:10px 12px}
+  #chgOpen details.docrow>summary{flex-wrap:wrap;align-items:center;gap:6px 8px}
+  #chgOpen details.docrow>summary::after{margin-left:auto}
+  #chgOpen details.docrow .dhead{flex:1 1 100%;order:3}
+  #chgOpen .chg-no,#chgOpen .chg-tag{margin-top:0;min-width:0}
+  #chgOpen .vabody{margin-top:10px;padding-top:10px}
+  #chgOpen .chg-p{font-size:var(--fs-base)}
+  #chgOpen textarea{font-size:var(--fs-base)}
+  #chgOpen .chg-ch .sb{flex:1 1 100%;min-height:44px}
+  #chgOpen .chg-ans .row .b,#chgOpen .chg-ans .row .sb{flex:1 1 auto;min-height:44px}
+  #chgOpen .chg-ans .row .saved{flex:1 1 100%}
+  #chgOpenF button{min-height:40px}
+}
 
 /* 2026-11-21 설명 툴팁: (?) 아이콘 .qi + 말풍선 #qtip(한 개, 00-core.js) */
 .qi{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;margin-left:5px;border-radius:50%;border:1px solid var(--faint);color:var(--muted);font-size:var(--fs-xs);font-weight:500;line-height:1;font-style:normal;vertical-align:1px;cursor:help;user-select:none}
@@ -1176,6 +1191,8 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .dr-tw tr.dr-sum td{background:var(--thbg)}
 .dr-tw th:first-child,.dr-tw td:first-child{position:sticky;left:0;z-index:1;background:var(--solid)}.dr-tw thead th:first-child{background:var(--thbg)}.dr-tw tr.dr-sum td:first-child{background:var(--thbg)}
 .dr-tw td.dr-neg{color:var(--bad)}
+/* 2026-12-11 수정 요청 "전체부분 셀은 배경컬러 연하게": 일별 표 '전체' 열(2번째)에 연한 바탕 */
+.dr-tw th:nth-child(2),.dr-tw td:nth-child(2),.dr-tw tr.dr-sum td:nth-child(2){background:var(--accs)}
 </style>
 
 <div class="frame"><div class="shell">
