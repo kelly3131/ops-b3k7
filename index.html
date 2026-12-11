@@ -1127,6 +1127,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .rs-status{min-width:0;display:grid;gap:14px}
 .rs-status h2,.rs-status h3,.rs-status p{margin:0}
 .rs-status .ghead{flex-wrap:wrap;gap:10px}
+.rs-body{display:grid;gap:14px;min-width:0}.rs-body[hidden]{display:none}
 .rs-overview{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:8px 0}
 .rs-donut{width:164px;height:164px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--rs-idle)}
 .rs-center{width:124px;height:124px;border-radius:50%;background:var(--solid);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
@@ -1229,7 +1230,9 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
     <!-- 3.0: 맨 위 숫자 카드 4장. 합계는 돈(쇼핑커넥트·애드포스트)만 -->
     <!-- 2026-11-30 사용자 댓글 '월별로 보게해줘 밑에섹션처럼': 숫자 카드 위 달 넘기기(블로그별 목표와 같은 달) -->
     <section class="wide rs-status" aria-labelledby="rsTitle">
-      <div class="ghead"><h2 id="rsTitle">회차 현황</h2><div class="calnav" role="group" aria-label="실행일 넘기기"><button id="rsDayPrev" type="button" aria-label="전날">‹</button><span id="rsDayLabel" class="num"></span><button id="rsDayNext" type="button" aria-label="다음 날">›</button></div></div>
+      <div class="ghead"><h2 id="rsTitle">회차 현황</h2><div class="calnav" role="group" aria-label="실행일 넘기기"><button id="rsDayPrev" type="button" aria-label="전날">‹</button><span id="rsDayLabel" class="num"></span><button id="rsDayNext" type="button" aria-label="다음 날">›</button></div><button class="sb" id="rsFold" type="button" aria-expanded="false" aria-controls="rsBody">펼치기</button></div>
+      <!-- 2026-12-11 사용자 수정 요청 "접기 만들어주고 기본 접기로해줘": 처음엔 접힘, 펼친 상태는 이 브라우저에만 기억(21-routine-status.js) -->
+      <div id="rsBody" class="rs-body" hidden>
       <p class="muted" id="rsDates"></p>
       <div class="rs-overview"><div id="rsDonut" class="rs-donut" role="img"><div id="rsCenter" class="rs-center"></div></div><div id="rsLegend" class="rs-legend"></div></div>
       <div id="rsRows" class="rs-rows"><div class="empty">회차 현황을 불러오는 중이에요.</div></div>
@@ -1237,6 +1240,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
       <p class="muted">칸에 마우스를 올리거나 누르면 이유가 보여요. 빈 테두리는 기록 없음·집계 전이에요.</p>
       <div class="rs-scroll"><div id="rsGrass" class="rs-grass"></div></div>
       <p id="rsSelection" class="rs-selection" aria-live="polite"></p><p id="rsNote" class="foot"></p>
+      </div>
     </section>
     <!-- 2026-12-11 사용자 "월별수익 말고 일별수익 합계도 볼수있게해줘. 전체, 그리고 각 블로그별로": 월별·일별 단추(22-dayrev.js) -->
     <div class="ghead"><div class="row"><span class="muted" style="font-size:var(--fs-m)">수익 합계</span><div class="seg" role="group" aria-label="수익 보기 방식"><button id="drMonth" type="button" aria-pressed="true">월별</button><button id="drDay" type="button" aria-pressed="false">일별</button></div></div><div class="calnav" role="group" aria-label="숫자 카드 볼 달"><button id="ksPrev" type="button" aria-label="앞 달">‹</button><span id="ksLabel" class="num" style="font-weight:500"></span><button id="ksNext" type="button" aria-label="다음 달">›</button></div></div>
@@ -2416,6 +2420,14 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     $('rsSelection').textContent = cell.title;
     if (r) { rsDay = cell.dataset.date; renderRoutineStatus(); }
   });
+  /* 2026-12-11 사용자 수정 요청 "접기 만들어주고 기본 접기로해줘": 회차 현황은 처음엔 접힘. 펼치면 이 브라우저에만 기억 */
+  (function(){
+    const b = $('rsFold'), body = $('rsBody'); if (!b || !body) return;
+    function set(open){ body.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '접기' : '펼치기'; }
+    let open = false; try { open = localStorage.getItem('board3.rsOpen') === '1'; } catch (e) {}
+    set(open);
+    b.addEventListener('click', () => { const o = body.hidden; set(o); try { localStorage.setItem('board3.rsOpen', o ? '1' : '0'); } catch (e) {} });
+  })();
   /* 2026-12-11 사용자 "수익합계섹션 - 월별수익 말고 일별수익 합계도 볼수있게해줘. 전체, 그리고 각 블로그별로":
      수익 합계 머리의 [월별 | 일별] 단추. 일별 = 위 달 넘기기와 같은 달의 날짜별 쇼핑커넥트 + 애드포스트.
      쇼핑커넥트 하루 값 = 월별 카드와 같은 sales 누적(shopDocs, 블로그 자기 쇼커 계정, 무드집 옛 이름 peoplenbook 포함)의 앞 수집일과의 차이. 취소·반품으로 줄면 빼기(−) 그대로.
