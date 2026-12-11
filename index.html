@@ -1006,6 +1006,7 @@ details.chg-it>summary::after{margin-top:8px}
 .chg-ti small{font-size:var(--fs-s);color:var(--muted)}
 .chg-ln{margin-right:3px}
 .chg-all{font-size:var(--fs-s);padding:0 7px;border-radius:var(--r-pill);background:var(--pill);color:var(--pill-fg)}
+.chg-no{flex:none;font-size:var(--fs-s);font-weight:700;margin-top:3px;min-width:3em;white-space:nowrap}
 .chg-tag{flex:none;font-size:var(--fs-s);font-weight:500;padding:2px 9px;border-radius:var(--r-pill);white-space:nowrap;background:var(--pill);color:var(--pill-fg);margin-top:2px}
 .chg-t-trial{background:color-mix(in srgb,var(--warn) 14%,var(--solid));color:var(--warn)}
 .chg-t-ended,.chg-t-until{background:var(--soft);color:var(--muted)}
@@ -3393,8 +3394,11 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     // 2026-11-19 사용자 댓글 "제목 통째로 검색하면 다 첫번째지.. 순번은 제거" → '노출'만
     /* 2026-12-03 사용자 수정 요청 "12/2누락 12/3재노출 이런식으로 표시": 누락이었다가 다시 보인 글(post_missing.py missed·back) */
     const mdS = s => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? (+m[1]) + '/' + (+m[2]) : ''; };
-    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}`
-      : p.st === '누락' ? `<span class="pill bad num">누락${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>`
+    /* 2026-12-11 사용자 "누락이유 분석한걸 … 해당 글들에 메모해줘", "누락12/10부터<-이 부분에 클릭하면 이유나오게 해줘. 물음아이콘 넣고":
+       p.why(data/missing_board/why.json → board_sites_export.py)가 있으면 상태 옆 (?) — 누르면 공용 말풍선(00-core.js qi) */
+    const whyQ = p => p.why ? qi(p.why) : '';
+    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}${whyQ(p)}`
+      : p.st === '누락' ? `<span class="pill bad num">누락${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>${whyQ(p)}`
       : `<span class="pill">${esc(p.st || '색인 전')}</span>`;
     const row = p => { const ok = /^https?:\/\//.test(String(p.url || ''));
       const who = MISS_B === 'all' ? ` <span class="muted sm" style="white-space:nowrap"><span class="sw" style="background:${keyOf(p.bid)};margin:0 4px 0 6px"></span>${esc(p.bname)}</span>` : '';
@@ -3564,7 +3568,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       const ch = String(o.choices || '').split(/\s*\|\s*|\s+\/\s+/).map(s => s.trim()).filter(Boolean);
       const val = CHG_DRAFT[o.id] != null ? CHG_DRAFT[o.id] : (a && a.kind !== 'close' ? a.answer || '' : '');
       const state = a ? `<span class="chg-tag chg-t-sent">${a.status === 'done' ? '기록됨' : a.kind === 'close' ? '닫기 제출됨' : '제출됨(반영 대기)'}</span>` : '';
-      return `<details class="acc ancard varow docrow" data-gopen="${esc(k)}"${GOPEN.has(k) ? ' open' : ''}><summary><span class="chg-tag chg-o-${esc(o.type)}">${esc(CHG_OT[o.type] || o.type)}</span><span class="dhead"><b class="dtitle">${esc(o.q)}</b><small>${chgSw(o.blogs)}${o.type !== 'todo' && days >= 7 ? ` <span class="chg-warn">${days}일째</span>` : ''}</small></span>${state}<time class="num">${chgMd(o.asked)}</time></summary>
+      return `<details class="acc ancard varow docrow" data-gopen="${esc(k)}"${GOPEN.has(k) ? ' open' : ''}><summary>${o.no ? `<b class="chg-no num" title="이 번호로 Claude에게 물어보세요(예: 12번 무슨 뜻이야?)">${o.no}번</b>` : ''}<span class="chg-tag chg-o-${esc(o.type)}">${esc(CHG_OT[o.type] || o.type)}</span><span class="dhead"><b class="dtitle">${esc(o.q)}</b><small>${chgSw(o.blogs)}${o.type !== 'todo' && days >= 7 ? ` <span class="chg-warn">${days}일째</span>` : ''}</small></span>${state}<time class="num">${chgMd(o.asked)}</time></summary>
         <div class="vabody">${o.stale ? `<p class="chg-p chg-q"><b>정리 후보인 까닭</b> ${esc(o.stale)}</p>` : ''}${o.now ? `<p class="chg-p"><b>지금은</b> ${esc(o.now)}</p>` : ''}${o.src ? `<p class="gsrc">적힌 곳 <span class="path">${esc(o.src)}</span></p>` : ''}
         <div class="chg-ans" data-chgans="${esc(o.id)}">
           ${a ? `<p class="chg-p chg-sent"><b>${a.kind === 'close' ? '이제 필요 없음으로 닫았어요' : '제출한 답'}</b>${a.kind === 'close' ? '' : ' ' + esc(a.answer || '')}<small>${esc(ymd(String(a.at || '').slice(0, 10)))} · ${a.status === 'done' ? '변경 기록에 적었어요. 다음 화면 갱신 때 목록에서 빠져요.' : 'Claude가 다음 확인 때(보통 몇 시간 안) 기록해요. 그 전에는 고쳐서 다시 제출할 수 있어요.'}</small></p>` : ''}
