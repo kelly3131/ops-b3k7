@@ -121,6 +121,12 @@ button{font:inherit;color:inherit}
 .nview{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-left:1px solid var(--line);padding-left:18px}
 .nview>*{min-width:0}.nview h3{margin:0;font-size:var(--fs-h);line-height:1.35}
 .nback{display:none;justify-self:start}
+/* 2026-12-11 배우기 > 고니카페 파일 목록(js/72-goni.js) */
+.gch{margin:8px 0 0;font-size:var(--fs-l);font-weight:500}
+.gcfiles{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.gcfiles li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-m)}
+.gcfiles b{font-weight:500;overflow-wrap:anywhere}.gcfiles .num{color:var(--muted);font-size:var(--fs-s)}
+.gcfiles small{grid-column:1/-1;color:var(--faint);font-size:var(--fs-s);overflow-wrap:anywhere}
 @media (max-width:700px){.study{grid-template-columns:minmax(0,1fr)}.nview{border-left:0;padding-left:0}
   .study.open .nlist{display:none}.study:not(.open) .nview{display:none}.nback{display:inline-flex}}
 /* 2026-10-10 사용자 댓글: 분석 의견의 표가 휴대폰에서 영역을 넘지 않게(카드 안에서만 옆으로 밀림, 글자는 줄바꿈) */
@@ -1167,6 +1173,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .dr-tw td,.dr-tw th{white-space:nowrap;font-size:var(--fs-m)}.dr-tw th .sw{width:8px;height:8px}
 .dr-tw tr.dr-sum td{background:var(--thbg)}
 .dr-tw th:first-child,.dr-tw td:first-child{position:sticky;left:0;z-index:1;background:var(--solid)}.dr-tw thead th:first-child{background:var(--thbg)}.dr-tw tr.dr-sum td:first-child{background:var(--thbg)}
+.dr-tw td.dr-neg{color:var(--bad)}
 </style>
 
 <div class="frame"><div class="shell">
@@ -1242,7 +1249,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
       <div class="fnote" id="goalFoot"><p class="foot">쇼핑커넥트·애드포스트 = 그달 1일부터 쌓인 수익 · 방문자 = 최근 7일 평균(전월 대비는 월 평균끼리) <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="쇼핑 클릭 목표 = 블로그마다 하루 200회(최근 7일 평균)
 쇼핑 클릭률 = 그달 쇼핑 클릭 ÷ 그달 조회수
 전환률 = 주문 건수 ÷ 쇼핑 클릭(네이버와 같은 기준)
-신규 7곳 쇼핑커넥트 = security-lee 공간 수익을 팔린 상품이 든 글의 블로그대로 나눈 어림값(못 맞춘 몫은 7곳에 똑같이)
+쇼핑커넥트 = 블로그마다 자기 쇼커 계정 수익 그대로(무드집은 옛 이름 peoplenbook 기록도 합침)
 자료가 10월부터라 전월 대비는 11월부터 보여요">?</span></p></div>
     </section>
     <!-- 2026-10-16 사용자 댓글: "요약 탭이 너무 길어져" → '바꾼 방향과 다시 볼 날' 카드는 '방향' 탭으로. 3.0에서는 맨 위 숫자 카드 4번째 칸 -->
@@ -1580,6 +1587,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   <div class="tabs" data-panel="study" data-subbar="study" role="tablist" aria-label="배우기 보기" hidden>
     <button class="tab" role="tab" type="button" aria-selected="true" data-subgo="study:notes">공부 노트</button>
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:bench">벤치마킹</button>
+    <!-- 2026-12-11 사용자 "배우기탭에 - '고니카페'라는 탭 만들어서": js/72-goni.js, 자료 gonicafe/all(goni_cafe_export.py) -->
+    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:goni">고니카페</button>
     <!-- 2026-12-05 사용자: 유튜브 학습 노트를 로그인 뒤 새 창으로(Firestore pages/youtube) -->
     <button class="tab" type="button" data-ytnote title="유튜브 학습 노트(프롬프트·제작 가이드)를 새 창으로 열어요">유튜브 노트 ↗</button>
   </div>
@@ -1609,6 +1618,13 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <div class="wh sep"><h2 id="s-clipbench">클립 벤치마킹</h2><span class="muted" id="clipBenchCount"></span></div>
       <p class="lead">참고할 네이버 클립을 모아 두는 곳이에요.</p>
       <div class="bgrid" id="clipBenchList"></div>
+    </section>
+
+    <section class="wide" aria-labelledby="s-goni" data-panel="study" data-sub="study:goni" hidden>
+      <div class="wh"><h2 id="s-goni">고니카페</h2><span class="muted" id="goniCount"></span></div>
+      <p class="lead">고니 드림 챌린지 카페 글을 카페 메뉴·제목 그대로 모았어요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="글을 누르면 Claude·제미나이가 학습해 정리한 파일과, 카페에서 받아 둔 원본(글·첨부·풀린 압축·영상 자막·캡처) 파일 이름이 나와요. 파일은 옵시디언 업무용 저장소에 있어요.">?</span></p>
+      <div class="tabs" id="goniMenus" role="tablist" aria-label="카페 메뉴"></div>
+      <div class="study" id="goniBox"><div class="nlist" id="goniList"><div class="empty">불러오는 중이에요.</div></div><div class="nview" id="goniView"></div></div>
     </section>
 
   <!-- 2026-11-03 사용자: 블로그마다 카테고리·포스팅 규칙·벤치마킹을 보는 대메뉴. 내용은 db docs/blog-setup -->
@@ -2096,21 +2112,29 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   const mAdd = (m, n) => { const [y, mo] = m.split('-').map(Number); const d = new Date(Date.UTC(y, mo - 1 + n, 1)); return d.toISOString().slice(0, 7); };
   const mLabel = m => (+m.slice(5)) + '월';
   const mDays = m => { const [y, mo] = m.split('-').map(Number); return new Date(Date.UTC(y, mo, 0)).getUTCDate(); };
+  /* 2026-12-11 사용자 "무드집 큐블로그 둘다 쇼커계정 따로잖아": 블로그마다 자기 쇼커 계정 누적값 그대로 센다.
+     무드집 계정은 12/02까지 'peoplenbook' 이름으로 쌓이다가 'moodzip81'로 이름만 바뀜(겹친 날 숫자 같음) → 둘을 합치되 같은 날은 moodzip81 하나만 */
+  const SHOP_ALIAS = {moodzip81: ['moodzip81', 'peoplenbook']};
+  function shopDocs(b){
+    const names = SHOP_ALIAS[b] || [b], by = {};
+    sales.filter(s => names.includes(s.blog) && s.all).forEach(s => { const o = by[s.date]; if (!o || names.indexOf(s.blog) < names.indexOf(o.blog)) by[s.date] = s; });
+    return Object.values(by).sort((x, y) => x.date.localeCompare(y.date));
+  }
   function shopMonth(b, m){
-    const docs = sales.filter(s => s.blog === b && s.all).sort((x, y) => x.date.localeCompare(y.date));
+    const docs = shopDocs(b);
     const inM = docs.filter(s => s.date.slice(0, 7) === m); if (!inM.length) return null;
     const before = docs.filter(s => s.date < m + '-01').pop();
     return Math.max(0, (inM[inM.length - 1].all.profit || 0) - (before ? (before.all.profit || 0) : 0));
   }
   /* 쇼핑커넥트 클릭률·전환률(2026-10-16 사용자 댓글 "클릭률, 전환률도 넣자"): 클릭률 = 그달 쇼핑 클릭 ÷ 그달 블로그 조회수(아침 통계 글별 조회수 합), 전환률 = 그달 주문 ÷ 그달 쇼핑 클릭 */
   function shopCnt(b, m){
-    const docs = sales.filter(s => s.blog === b && s.all).sort((x, y) => x.date.localeCompare(y.date));
+    const docs = shopDocs(b);
     const inM = docs.filter(s => s.date.slice(0, 7) === m); if (!inM.length) return null;
     const before = docs.filter(s => s.date < m + '-01').pop(), last = inM[inM.length - 1].all, b0 = before ? before.all : {};
     return {clicks: Math.max(0, (last.clicks || 0) - (b0.clicks || 0)), orders: Math.max(0, (last.orders || 0) - (b0.orders || 0)), items: Math.max(0, (last.items || 0) - (b0.items || 0)), amount: Math.max(0, (last.amount || 0) - (b0.amount || 0))}; /* 10/16 사용자 '다시 확인해봐': 라이프로그는 상품주문 건수 0인데 판매 개수 13·판매 금액 78만 원이라, 전환은 판매 개수로 센다 */
   }
   function clicksDay(b){
-    const docs = sales.filter(s => s.blog === b && s.all).sort((x, y) => x.date.localeCompare(y.date)); if (docs.length < 2) return null;
+    const docs = shopDocs(b); if (docs.length < 2) return null;
     const last = docs[docs.length - 1], lim = new Date(new Date(last.date + 'T00:00:00Z') - 7 * 864e5).toISOString().slice(0, 10);
     const first = docs.filter(d => d.date <= lim).pop() || docs[0];
     const days = Math.round((new Date(last.date + 'T00:00:00Z') - new Date(first.date + 'T00:00:00Z')) / 864e5); if (!days) return null;
@@ -2126,7 +2150,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   /* 2026-11-01 사용자 댓글 "12월 생기면 전월 어떻게 보라고": 이번 달/지난 달 두 칸 대신 ‹ 달 › 넘기기. GOFF = 이번 달에서 몇 달 앞(0 = 이번 달), DATA_FROM 달까지 */
   let GOFF = 0, GPAST = false;
   function clicksDayM(b, m){
-    const docs = sales.filter(s => s.blog === b && s.all).sort((x, y) => x.date.localeCompare(y.date));
+    const docs = shopDocs(b);
     const inM = docs.filter(s => s.date.slice(0, 7) === m); if (!inM.length) return null;
     const before = docs.filter(s => s.date < m + '-01').pop(), a = before || inM[0], z = inM[inM.length - 1];
     const days = Math.round((new Date(z.date + 'T00:00:00Z') - new Date(a.date + 'T00:00:00Z')) / 864e5); if (!days) return null;
@@ -2153,7 +2177,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const tot = sum(rows); if (!tot) return 1 / NEWB.length;
     return (sum(rows.filter(r => r.post_blog === b)) + sum(rows.filter(r => !NEWB.includes(r.post_blog))) / NEWB.length) / tot;
   }
-  function gval(k, b, m, cur){ if (k === 'shop' && NEWB.includes(b)) { const v = shopMonth('security-lee', m); return v == null ? null : Math.round(v * newShare(b)); } return k === 'shop' ? shopMonth(b, m) : k === 'adpost' ? adpMonth(b, m) : k === 'uv' ? (cur ? uv7(b) : uvMonth(b, m)) : k === 'gsc' ? gscOf(b) : null; }
+  function gval(k, b, m, cur){ return k === 'shop' ? shopMonth(b, m) : k === 'adpost' ? adpMonth(b, m) : k === 'uv' ? (cur ? uv7(b) : uvMonth(b, m)) : k === 'gsc' ? gscOf(b) : null; }
   const GK = {shop:'쇼핑커넥트 수익', adpost:'애드포스트 수입', uv:'하루 방문자', gsc:'구글 검색 클릭(28일)'};
   const gfmt = (k, v) => v == null ? '–' : (k === 'shop' || k === 'adpost') ? Number(v).toLocaleString() : k === 'uv' ? v.toLocaleString() : v.toLocaleString() + '번';
   const gshort = (k, v) => v == null ? (k === 'adpost' ? '목표 미정' : '연결 뒤 정함') : /* 2026-11-03 사용자: 하늘아래·아몽·곰이 애드포스트 승인 → goals 문서에 adpost 줄(목표 금액은 아직 없음) */ (k === 'shop' || k === 'adpost') ? (v >= 10000 ? (v / 10000).toLocaleString() + '만' : v.toLocaleString()) : k === 'uv' ? v.toLocaleString() : v.toLocaleString() + '번';
@@ -2190,7 +2214,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     m = m || kst().slice(0, 7); let vals = [];
     if (k === 'shop') {
       const ds = [...new Set(sales.filter(s => s.date.slice(0, 7) === m).map(s => s.date))].sort();
-      vals = ds.map(d => ALL.reduce((a, b) => { const r = sales.filter(s => s.blog === b.id && s.date <= d && s.all).sort((x, y) => x.date.localeCompare(y.date)); const bef = sales.filter(s => s.blog === b.id && s.date < m + '-01' && s.all).sort((x, y) => x.date.localeCompare(y.date)).pop(); const last = r.pop(); return a + (last ? Math.max(0, (last.all.profit || 0) - (bef ? bef.all.profit || 0 : 0)) : 0); }, 0));
+      vals = ds.map(d => ALL.reduce((a, b) => { const r = shopDocs(b.id).filter(s => s.date <= d); const bef = shopDocs(b.id).filter(s => s.date < m + '-01').pop(); const last = r.pop(); return a + (last ? Math.max(0, (last.all.profit || 0) - (bef ? bef.all.profit || 0 : 0)) : 0); }, 0));
     } else {
       const ds = [...new Set(ADP.filter(x => x.date.slice(0, 7) === m).map(x => x.date))].sort();
       vals = ds.map(d => ADP.filter(x => x.date === d).reduce((a, x) => a + (x.won || 0), 0));
@@ -2232,7 +2256,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     /* 2026-11-04 사용자 댓글 '전일 금액도 넣어줘. 전일:10,000 이런식': 위 돈 카드에 하루 금액. 쇼핑 = 블로그(신규 7곳은 security-lee 한 번)마다 마지막 수집일 누적 − 그 전 수집일, 애드포스트 = 가장 늦은 날짜의 합 */
     const ydFmt = (v, d) => `<div class="muted num" style="font-size:var(--fs-s);margin-top:2px">전일: ${v.toLocaleString()}원 <small style="display:inline">(${+d.slice(5, 7)}/${+d.slice(8, 10)})</small></div>`;
     const ydVal = k => {
-      if (k === 'shop') { let v = 0, d = null, n = 0; [...new Set(ALL.map(b => NEWB.includes(b.id) ? 'security-lee' : b.id))].forEach(s => { const sd = sales.filter(x => x.blog === s && x.all).sort((x, y) => x.date.localeCompare(y.date)); if (sd.length > 1) { const a = sd[sd.length - 2], z = sd[sd.length - 1]; v += Math.max(0, (z.all.profit || 0) - (a.all.profit || 0)); n++; if (!d || z.date > d) d = z.date; } }); return n ? {v, d} : null; }
+      if (k === 'shop') { let v = 0, d = null, n = 0; ALL.map(b => b.id).forEach(s => { const sd = shopDocs(s); if (sd.length > 1) { const a = sd[sd.length - 2], z = sd[sd.length - 1]; v += Math.max(0, (z.all.profit || 0) - (a.all.profit || 0)); n++; if (!d || z.date > d) d = z.date; } }); return n ? {v, d} : null; }
       const dm = ADP.map(x => x.date).sort().pop(); return dm ? {v: ADP.filter(x => x.date === dm).reduce((a, x) => a + (x.won || 0), 0), d: dm} : null; };
     /* 2026-12-01 사용자 댓글 "왜 집계안됐어?": 수익은 전날 치를 다음 날 아침(쇼커 6시·애드포스트 8시)에 모아 그날 날짜가 아니라 전날 날짜로 쌓인다 → 달 첫날에는 이번 달 값이 아직 없어 '–'만 보였다. 까닭을 한 줄로 */
     const firstNote = () => `<div class="muted" style="font-size:var(--fs-s);margin-top:2px">전날 수익을 다음 날 아침에 모아요 · 첫 집계 ${mLabel(m)} 2일 아침</div>`;
@@ -2257,8 +2281,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       const closed = GCLOSED.has(g.id), paused = GPAUSED[g.id];
       /* 2026-11-04 사용자 댓글 '전일 수치도 보여줘': 이번 달 보기에서 카드마다 최근 하루 쇼핑커넥트 수익(마지막 수집일 누적 − 그 전 수집일), 애드포스트, 방문자 */
       const ydRow = (() => { if (!b || !cur) return '';
-        const src = NEWB.includes(g.id) ? 'security-lee' : g.id, sd = sales.filter(s => s.blog === src && s.all).sort((x, y) => x.date.localeCompare(y.date));
-        let shopV = null, shopD = null; if (sd.length > 1) { const a = sd[sd.length - 2], z = sd[sd.length - 1]; shopV = Math.max(0, (z.all.profit || 0) - (a.all.profit || 0)); if (NEWB.includes(g.id)) shopV = Math.round(shopV * newShare(g.id)); shopD = z.date; }
+        const sd = shopDocs(g.id);
+        let shopV = null, shopD = null; if (sd.length > 1) { const a = sd[sd.length - 2], z = sd[sd.length - 1]; shopV = Math.max(0, (z.all.profit || 0) - (a.all.profit || 0)); shopD = z.date; }
         const ad = ADP.filter(x => x.blog === g.id).sort((x, y) => x.date.localeCompare(y.date)).pop();
         const uv = UV.filter(x => x.blog === g.id).sort((x, y) => x.date.localeCompare(y.date)).pop();
         /* 2026-11-04 사용자 댓글 '날짜왜이래 수집안됨?': 전날보다 오래된 숫자는 빨간 날짜 + '수집 안 됨'. 애드포스트는 네이버가 하루 늦게 확정해 이틀 전까지는 정상 */
@@ -2394,14 +2418,13 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   });
   /* 2026-12-11 사용자 "수익합계섹션 - 월별수익 말고 일별수익 합계도 볼수있게해줘. 전체, 그리고 각 블로그별로":
      수익 합계 머리의 [월별 | 일별] 단추. 일별 = 위 달 넘기기와 같은 달의 날짜별 쇼핑커넥트 + 애드포스트.
-     쇼핑커넥트 하루 값 = shopperiod(SP, shop_period_export.py: 공간마다 앞 수집일 누적과의 차이, 수익이 난 날짜로 쌓임). 공간 = 블로그(peoplenbook = 무드집).
+     쇼핑커넥트 하루 값 = 월별 카드와 같은 sales 누적(shopDocs, 블로그 자기 쇼커 계정, 무드집 옛 이름 peoplenbook 포함)의 앞 수집일과의 차이. 취소·반품으로 줄면 빼기(−) 그대로.
        아침 수집을 건너뛴 다음 날은 며칠 치가 한 날에 합쳐진다(span) → 칸에 '2일 치'로 표시.
      애드포스트 하루 값 = adpost(ADP) 그날 won. 큐·무드집은 다른 창에서 읽지만 블로그 이름으로 쌓여 그대로 쓴다. */
   let DRMODE = 'month', DRBLOG = 'all';
   try { DRMODE = localStorage.getItem('board3.drmode') === 'day' ? 'day' : 'month'; } catch (e) {}
   const DR_SHORT = {aiueoaoa2: '투데잇슈', its_real_no1: '라이프로그', rokokokuki: '곰이', anmizaaa: '하늘아래', samjungli: '머니포켓', 'security-lee': '큐', moodzip81: '무드집'};
   const drName = id => DR_SHORT[id] || ((ALL.find(b => b.id === id) || {}).name || id);
-  const drSpace = s => s === 'peoplenbook' ? 'moodzip81' : s;
   function drDays(m){
     const last = m === kst().slice(0, 7) ? kst(-1) : m + '-' + String(mDays(m)).padStart(2, '0');
     const out = []; for (let d = 1; d <= mDays(m); d++) { const ds = m + '-' + String(d).padStart(2, '0'); if (ds > last) break; out.push(ds); }
@@ -2410,8 +2433,11 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   /* {날짜: {블로그: {s: 쇼커, a: 애포, span}}} */
   function drTable(m){
     const T = {}, cell = (d, b) => { T[d] = T[d] || {}; return T[d][b] = T[d][b] || {s: null, a: null, span: 1}; };
-    let sp = []; try { sp = SP || []; } catch (e) {}
-    sp.forEach(r => { if ((r.date || '').slice(0, 7) !== m) return; const b = drSpace(r.blog); if (!ALL.some(x => x.id === b)) return; const c = cell(r.date, b); c.s = (c.s || 0) + (r.profit || 0); c.span = Math.max(c.span, r.span || 1); });
+    /* 쇼커 하루 값 = 월별 카드와 같은 원본(sales 누적, shopDocs: 블로그 자기 계정 + 무드집 옛 이름)에서 앞 수집일과의 차이. 취소·반품으로 줄면 빼기 그대로 */
+    ALL.forEach(bl => { const docs = shopDocs(bl.id);
+      for (let i = 1; i < docs.length; i++) { const d = docs[i].date; if (d.slice(0, 7) !== m) continue;
+        const c = cell(d, bl.id); c.s = (c.s || 0) + (docs[i].all.profit || 0) - (docs[i - 1].all.profit || 0);
+        c.span = Math.max(c.span, Math.round((Date.parse(d) - Date.parse(docs[i - 1].date)) / 864e5)); } });
     ADP.forEach(r => { if ((r.date || '').slice(0, 7) !== m || !ALL.some(x => x.id === r.blog)) return; const c = cell(r.date, r.blog); c.a = (c.a || 0) + (r.won || 0); });
     return T;
   }
@@ -2440,12 +2466,12 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     let chart = '<div class="empty">이 달에 모은 수익이 아직 없어요.</div>';
     if (days.length && got.length) {
       const W = Math.max(300, Math.round(box.clientWidth || 600)), H = W < 600 ? 190 : 220, L = 48, R = 8, Tp = 10, B = 26;
-      const mx = Math.max(1000, ...per.map(p => p.t || 0)), step = mx <= 5000 ? 1000 : mx <= 20000 ? 5000 : mx <= 50000 ? 10000 : mx <= 200000 ? 50000 : 100000, top = Math.ceil(mx / step) * step;
+      const mx = Math.max(1000, ...per.map(p => Math.max(0, p.s || 0) + (p.a || 0))), step = mx <= 5000 ? 1000 : mx <= 20000 ? 5000 : mx <= 50000 ? 10000 : mx <= 200000 ? 50000 : 100000, top = Math.ceil(mx / step) * step;
       const y = v => Tp + (H - Tp - B) * (1 - v / top), bw = (W - L - R) / mDays(m), x = i => L + i * bw;
       const ticks = []; for (let v = 0; v <= top; v += step) ticks.push(v);
       const grid = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="dr-grid"/><text x="${L - 6}" y="${y(v) + 4}" class="dr-ax" text-anchor="end">${v >= 10000 ? v / 10000 + '만' : v.toLocaleString()}</text>`).join('');
       const w = Math.max(3, Math.min(18, bw - 4));
-      const bars = per.map((p, i) => { const cx = x(i) + bw / 2, s = p.s || 0, a = p.a || 0; let g = '';
+      const bars = per.map((p, i) => { const cx = x(i) + bw / 2, s = Math.max(0, p.s || 0), a = p.a || 0; let g = '';
         if (s > 0) g += `<rect x="${cx - w / 2}" y="${y(s)}" width="${w}" height="${Math.max(1, y(0) - y(s))}" rx="2" class="dr-s"/>`;
         if (a > 0) g += `<rect x="${cx - w / 2}" y="${y(s + a)}" width="${w}" height="${Math.max(1, y(s) - y(s + a) - (s > 0 ? 2 : 0))}" rx="2" class="dr-a"/>`;
         if (p.t == null) g += `<circle cx="${cx}" cy="${y(0) - 3}" r="1.5" class="dr-none"/>`;
@@ -2456,12 +2482,12 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     /* 표: 날짜 × (전체 + 7곳). 최근 날짜가 위. 칸에 마우스를 올리면 쇼커·애포 나눔 */
     const cellTd = (c, strong, noSpan) => { if (c && noSpan) c = {...c, span: 1}; if (!c || c.t == null) return `<td class="r num muted">–</td>`;
       const tip = `쇼핑커넥트 ${drW(c.s)} · 애드포스트 ${drW(c.a)}` + (c.span > 1 ? ` · 쇼커는 ${c.span}일 치가 합쳐짐` : '');
-      return `<td class="r num" title="${tip}">${strong ? `<b>${drW(c.t)}</b>` : drW(c.t)}${c.span > 1 ? `<small class="muted"> ${c.span}일</small>` : ''}</td>`; };
+      return `<td class="r num${c.t < 0 ? ' dr-neg' : ''}" title="${tip}">${strong ? `<b>${drW(c.t)}</b>` : drW(c.t)}${c.span > 1 ? `<small class="muted"> ${c.span}일</small>` : ''}</td>`; };
     const rows = [...days].reverse().map(d => { const all = drSum(blogs.map(b => (T[d] || {})[b]));
       return `<tr><td class="num">${md(d)}</td>${cellTd(all, true)}${blogs.map(b => cellTd(drSum([(T[d] || {})[b]]))).join('')}</tr>`; }).join('');
     const sumRow = `<tr class="dr-sum"><td><b>합계</b></td>${cellTd(drSum(days.map(d => drSum(blogs.map(b => (T[d] || {})[b])))), true, true)}${blogs.map(b => cellTd(drSum(days.map(d => (T[d] || {})[b])), true, true)).join('')}</tr>`;
     const table = `<div class="tw dr-tw"><table><thead><tr><th>날짜</th><th class="r">전체</th>${blogs.map(b => `<th class="r"><span class="sw" style="background:${(ALL.find(x => x.id === b) || {}).key}"></span> ${esc(drName(b))}</th>`).join('')}</tr></thead><tbody>${sumRow}${rows}</tbody></table></div>`;
-    box.innerHTML = `<div class="dr-head">${pick}</div>${tiles}${chart}${table}<p class="foot">하루 수익 = 쇼핑커넥트 예상수익 + 애드포스트 수입(원). 전날 수익을 다음 날 아침에 모아 수익이 난 날짜에 적어요 · 칸에 마우스를 올리면 둘로 나눠 보여요 · 'N일' = 아침 수집을 건너뛰어 쇼커 며칠 치가 그날에 합쳐짐 · 쇼커는 블로그마다 자기 공간 링크 기준이라 위 월별 카드(큐·무드집은 팔린 글로 나눈 어림값)와 조금 다를 수 있어요</p>`;
+    box.innerHTML = `<div class="dr-head">${pick}</div>${tiles}${chart}${table}<p class="foot">하루 수익 = 쇼핑커넥트 예상수익 + 애드포스트 수입(원). 전날 수익을 다음 날 아침에 모아 수익이 난 날짜에 적어요 · 칸에 마우스를 올리면 둘로 나눠 보여요 · 'N일' = 아침 수집을 건너뛰어 쇼커 며칠 치가 그날에 합쳐짐 · 빼기(−) = 취소·반품으로 쇼커 예상수익이 줄어든 날</p>`;
     /* 막대 위 말풍선 */
     const plot = box.querySelector('.dr-plot'); if (!plot) return; const tip = plot.querySelector('.dr-tip');
     const show = el => { const p = per[+el.dataset.i]; if (!p) return;
@@ -4406,6 +4432,53 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   }
 
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { renderChart(); placeGoal(); renderCite(); fitMore(); }, 150); });
+  /* 2026-12-11 사용자 "배우기탭에 - '고니카페'라는 탭 만들어서, 네이버 메뉴랑 같은 이름의 탭을 만들고 거기에 네이버 게시글과 같은 이름들로 리스트를 만들어.
+     누르면 네가 학습한것들 파일명과 저장한 파일명들 나열해줘": 자료 gonicafe/all(goni_cafe_export.py, 자료 저장소 고니_드림챌린지를 읽기만).
+     메뉴 탭 → 글 목록(카페 제목 그대로) → 학습한 파일·저장한 파일. 경로는 옵시디언 업무용 저장소 기준 */
+  let GONI = null, goniMenu = 0, goniCur = null;
+  function goniFileList(lst, empty){
+    if (!lst || !lst.length) return `<p class="muted">${empty}</p>`;
+    return `<ul class="gcfiles">${lst.map(x => {
+      const meta = x.imgs ? `그림 ${x.imgs}장` : x.files ? `파일 ${x.files}개` : x.kb ? `${x.kb}KB` : '';
+      return `<li><b>${esc(x.name)}</b>${meta ? `<span class="num">${esc(meta)}</span>` : ''}<small>${esc(x.path)}</small></li>`;
+    }).join('')}</ul>`;
+  }
+  function renderGoni(){
+    const box = $('goniBox'); if (!box) return;
+    const menus = (GONI && GONI.menus) || [];
+    if (!menus.length) { $('goniMenus').innerHTML = ''; $('goniList').innerHTML = '<div class="empty">아직 올라온 카페 자료가 없어요.</div>'; $('goniView').innerHTML = ''; return; }
+    if (goniMenu >= menus.length) goniMenu = 0;
+    const total = menus.reduce((s, m) => s + m.articles.length, 0), done = menus.reduce((s, m) => s + m.articles.filter(a => (a.learned || []).length).length, 0);
+    $('goniCount').innerHTML = `글 <span class="num">${total}</span> · 학습 <span class="num">${done}</span>${GONI.updated ? ` · <span class="num">${esc(GONI.updated)}</span>` : ''}`;
+    $('goniMenus').innerHTML = menus.map((m, i) => `<button class="tab" role="tab" type="button" data-gmenu="${i}" aria-selected="${i === goniMenu}">${esc(m.name)} <span class="num">${m.articles.length}</span></button>`).join('');
+    const arts = menus[goniMenu].articles;
+    if (goniCur && !arts.find(a => a.id === goniCur)) goniCur = null;
+    $('goniList').innerHTML = arts.map(a => {
+      const L = (a.learned || []).length, S = (a.saved || []).length;
+      return `<button class="nitem" type="button" data-gart="${esc(a.id)}" aria-current="${a.id === goniCur}">
+        <span class="nk"><b class="num">${esc(a.id)}</b><i class="${L ? '' : 'tip'}">${L ? '학습함' : S ? '저장만' : '아직'}</i>${a.date ? `<span class="num">${esc(a.date)}</span>` : ''}</span>
+        <b>${esc(a.title)}</b>${a.lead ? `<small>${esc(a.lead)}</small>` : ''}</button>`;
+    }).join('') || '<div class="empty">이 메뉴 글 목록을 아직 못 받았어요.</div>';
+    const wide = !matchMedia('(max-width:700px)').matches;
+    const a = arts.find(x => x.id === goniCur) || (wide ? arts[0] : null);
+    box.classList.toggle('open', !!(goniCur && a));
+    if (!a) { $('goniView').innerHTML = ''; return; }
+    if (wide && !goniCur) $('goniList').querySelector('.nitem')?.setAttribute('aria-current', 'true');
+    const url = GONI.cafe ? `${GONI.cafe}/articles/${encodeURIComponent(a.id)}` : '';
+    $('goniView').innerHTML = `<button class="sb nback" type="button" data-gback>← 목록</button>
+      <h3>${esc(a.title)}</h3>
+      <div class="docmeta"><span>${esc(menus[goniMenu].name)}</span><span class="num">글 ${esc(a.id)}</span>${a.date ? `<span class="num">${esc(a.date)}</span>` : ''}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">카페 원문 ↗</a>` : ''}</div>
+      ${a.lead ? `<p>${esc(a.lead)}</p>` : ''}
+      <h4 class="gch">학습한 파일 <span class="num">${(a.learned || []).length}</span></h4>${goniFileList(a.learned, '아직 학습 정리가 없어요.')}
+      <h4 class="gch">저장한 파일 <span class="num">${(a.saved || []).length}</span></h4>${goniFileList(a.saved, '아직 저장한 파일이 없어요.')}`;
+  }
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-gmenu]');
+    if (m) { goniMenu = +m.dataset.gmenu; goniCur = null; renderGoni(); return; }
+    const a = e.target.closest('[data-gart]');
+    if (a) { goniCur = a.dataset.gart; renderGoni(); if (matchMedia('(max-width:700px)').matches) $('goniBox').scrollIntoView({block: 'start'}); return; }
+    if (e.target.closest('[data-gback]')) { goniCur = null; renderGoni(); }
+  });
   document.addEventListener('click', async (e) => {
     /* 더 보기/접기(2026-11-12): 아래 저장 버튼 처리보다 먼저 받아 끝낸다. 다른 누름(탭 바꾸기 등) 뒤에는 새로 보이게 된 상자를 다시 잰다 */
     const mt = e.target.closest('[data-moretog]');
@@ -4554,6 +4627,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     db.collection('guides').onSnapshot(s => { GUIDES = s.docs.map(d => ({id:d.id, ...d.data()})); renderGuides(); });
     db.collection('notices').onSnapshot(s => { NOTICES = s.docs.map(d => ({id:d.id, ...d.data()})); renderNotices(); });
     db.collection('missing').onSnapshot(s => { MISS = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderMiss(); });
+    /* 2026-12-11 배우기 > 고니카페(goni_cafe_export.py) */
+    db.collection('gonicafe').onSnapshot(s => { GONI = s.docs.map(d => d.data()).find(d => d && d.menus) || null; renderGoni(); });
     db.collection('kwspot').onSnapshot(s => { KWS = s.docs.map(d => d.data()).filter(d => d && d.picks); renderKwspot(); });
   })();
 })();
