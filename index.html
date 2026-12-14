@@ -1193,6 +1193,25 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .dr-tw td.dr-neg{color:var(--bad)}
 /* 2026-12-11 수정 요청 "전체부분 셀은 배경컬러 연하게": 일별 표 '전체' 열(2번째)에 연한 바탕 */
 .dr-tw th:nth-child(2),.dr-tw td:nth-child(2),.dr-tw tr.dr-sum td:nth-child(2){background:var(--accs)}
+/* 2026-12-14 오늘 > 사용량 탭(23-usage.js) */
+.us-list{display:grid;gap:10px;min-width:0}
+.us-card{--us-c:var(--acc);border:1px solid var(--edge);border-radius:var(--r-card);background:var(--solid);padding:14px 16px;display:grid;gap:8px;min-width:0}
+.us-card[data-tone=warn]{--us-c:var(--warn)}
+.us-card[data-tone=bad]{--us-c:var(--bad)}
+.us-card[data-tone=stale]{--us-c:var(--muted)}
+.us-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;min-width:0}
+.us-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.us-name b{font-size:var(--fs-base);font-weight:500;color:var(--ink)}
+.us-sub{font-size:var(--fs-m);color:var(--muted)}
+.us-badge{font-size:var(--fs-s);font-weight:700;padding:2px 8px;border-radius:var(--r-s);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--solid));white-space:nowrap}
+.us-pct{font-size:var(--fs-d);font-weight:700;line-height:1.2;color:var(--us-c);white-space:nowrap}
+.us-pct.us-none{font-size:var(--fs-l);font-weight:500;color:var(--muted)}
+.us-bar{height:10px;border-radius:var(--r-s);background:var(--soft);border:1px solid var(--edge);overflow:hidden}
+.us-bar>span{display:block;height:100%;border-radius:var(--r-s);background:var(--us-c)}
+.us-meta{font-size:var(--fs-m);color:var(--ink2);line-height:1.5}
+.us-five{font-size:var(--fs-s);color:var(--muted);line-height:1.5}
+.us-err{font-size:var(--fs-s);color:var(--warn);line-height:1.5}
+@media (max-width:540px){.us-card{padding:12px 14px}}
 </style>
 
 <div class="frame"><div class="shell">
@@ -1239,6 +1258,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
   <div class="tabs" data-panel="home" data-subbar="home" role="tablist" aria-label="오늘 보기">
     <button class="tab" role="tab" type="button" aria-selected="true" data-subgo="home:main">현황판</button>
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:rsv">예약<span class="cnt num" id="navNb" hidden></span></button>
+    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:usage">사용량</button>
   </div>
   <button type="button" class="askbar" id="homeAsk" data-panel="home" data-sub="home:main" data-go="reply" hidden></button>
   <div data-panel="home" data-sub="home:main" style="display:grid;gap:18px">
@@ -1315,6 +1335,12 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 시각만 잡음 = 예약 시각은 정했는데 예약 완료 기록이 아직 없는 글
 로그인 필요 = 로그인이 풀려 예약을 못 하고 기다리는 글
 예약을 마치면 그 회차가 자동으로 이 화면을 고쳐요">?</span></p></div>
+  </section>
+
+  <section class="wide" aria-labelledby="s-usage" data-panel="home" data-sub="home:usage" hidden>
+    <div class="wh"><h2 id="s-usage">주간 사용량</h2></div>
+    <div id="usageBox" class="us-list"><div class="empty">사용량을 불러오는 중이에요.</div></div>
+    <p class="foot num" id="usageFoot"></p>
   </section>
 
   <!-- 2026-11-13 사용자 댓글 "'글별조회'메뉴 안에 탭으로 넣어": 게시글 누락 체크를 요약에서 글별 조회 메뉴의 두 번째 탭으로 옮김 -->
@@ -2532,6 +2558,82 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   $('drDay').addEventListener('click', () => drModeSet('day'));
   $('daySum').addEventListener('click', e => { const b = e.target.closest('[data-drb]'); if (!b) return; DRBLOG = b.dataset.drb; renderDayRev(); });
   drModeSet(DRMODE, false); /* 처음엔 단추만 맞춤: kst 같은 뒤 조각의 함수가 아직 없고, 자료가 오면 renderGoals가 그린다 */
+  /* 2026-12-14 오늘 > 사용량 탭: GPT(코덱스)·제미나이·클로드 주간/5시간 사용량(usage/all, usage_board.py). */
+  let USAGE = null;
+  function usParseKst(s){
+    const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    return {
+      iso: `${m[1]}-${m[2]}-${m[3]}`,
+      md: `${mo}/${d}`,
+      hm: `${m[4]}:${m[5]}`,
+      dow: '일월화수목금토'[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()],
+      ms: Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`),
+    };
+  }
+  function usCard(r, nowMs, todayKst){
+    const w = r && r.week && r.week.used != null ? r.week : null;
+    const f = r && r.five && r.five.used != null ? r.five : null;
+    const wp = w ? usParseKst(w.reset) : null;
+    const wExp = !!(wp && wp.ms <= nowMs);
+    const wUsed = w ? Math.max(0, Math.min(100, Math.round(Number(w.used)))) : null;
+    const tone = !w || wExp ? 'stale' : wUsed >= 90 ? 'bad' : wUsed >= 70 ? 'warn' : 'acc';
+    const warnBadge = w && !wExp && wUsed >= 90 ? '<span class="us-badge">거의 다 씀</span>' : '';
+    const pctHtml = !w ? '<span class="us-pct us-none">–</span>'
+      : wExp ? '<span class="us-pct us-none">초기화됨</span>'
+      : `<strong class="us-pct num">${wUsed}% 씀</strong>`;
+    const barW = w && !wExp ? wUsed : 0;
+    const barLabel = w && !wExp ? `${r.name || ''} 주간 사용량 ${wUsed}%` : `${r.name || ''} 주간 사용량`;
+    let meta = '아직 읽지 못했어요';
+    if (w) {
+      if (wExp) meta = '다시 채워졌어요 · 새 숫자를 기다리는 중';
+      else meta = `${100 - wUsed}% 남음` + (wp ? ` · ${wp.md}(${wp.dow}) ${wp.hm}에 다시 채워짐` : '');
+    }
+    let fiveHtml = '';
+    if (f) {
+      const fp = usParseKst(f.reset);
+      const fExp = !!(fp && fp.ms <= nowMs);
+      const fUsed = Math.max(0, Math.min(100, Math.round(Number(f.used))));
+      const fTxt = fExp ? '5시간 한도 · 다시 채워졌어요 · 새 숫자를 기다리는 중'
+        : `5시간 한도 ${fUsed}% 씀` + (fp ? ` · ${fp.iso === todayKst ? fp.hm : fp.md + ' ' + fp.hm}에 다시 채워짐` : '');
+      fiveHtml = `<div class="us-five num">${esc(fTxt)}</div>`;
+    }
+    let errHtml = '';
+    if (r && r.error) {
+      const ap = usParseKst(r.at);
+      const eTxt = ap ? `지난번에 읽은 숫자예요(${ap.hm})` : `읽지 못했어요 · ${r.error}`;
+      errHtml = `<div class="us-err num" title="${esc(r.error)}">${esc(eTxt)}</div>`;
+    }
+    return `<article class="us-card" data-tone="${tone}">
+      <div class="us-head">
+        <div class="us-name"><b>${esc(r.name || r.id || '')}</b>${r.sub ? `<span class="us-sub">${esc(r.sub)}</span>` : ''}${warnBadge}</div>
+        ${pctHtml}
+      </div>
+      <div class="us-bar" role="progressbar" aria-valuenow="${barW}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(barLabel)}"><span style="width:${barW}%"></span></div>
+      <div class="us-meta num">${esc(meta)}</div>
+      ${fiveHtml}${errHtml}
+    </article>`;
+  }
+  function renderUsage(){
+    const box = $('usageBox'), foot = $('usageFoot');
+    if (!box) return;
+    const rows = (USAGE && Array.isArray(USAGE.rows)) ? USAGE.rows : [];
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">아직 사용량 자료가 없어요.</div>';
+      if (foot) foot.textContent = '';
+      return;
+    }
+    const nowMs = Date.now();
+    const todayKst = new Date(nowMs + 9 * 3600e3).toISOString().slice(0, 10);
+    box.innerHTML = rows.map(r => usCard(r, nowMs, todayKst)).join('');
+    if (foot) {
+      const up = usParseKst(USAGE.updated);
+      const uTxt = up ? `${up.md} ${up.hm}` : String(USAGE.updated || '');
+      foot.textContent = (uTxt ? `갱신 ${uTxt} · ` : '') + '30분마다 맥이 켜져 있을 때 새로 읽어요';
+    }
+  }
+  document.querySelector('[data-subgo="home:usage"]')?.addEventListener('click', () => renderUsage());
   /* 2026-11-16 사용자 "지금 이 그래프랑, 그래프 탭에있는 그래프에.. 쇼핑커넥트에 있는 조회기간 설정과 같이 만들어줘".
      쇼핑커넥트 판매 실적 화면의 '조회 기간 설정'과 같은 모양: [최근 30일][전체 누적][직접 선택] · 기간 [시작일] ~ [끝일] · [조회하기][초기화].
      기간 버튼이나 날짜를 바꾼 뒤 '조회하기'를 눌러야 그래프가 바뀌어요(쇼핑커넥트와 같음). '초기화' = 최근 30일. 고른 기간은 이 브라우저에 기억.
@@ -4616,6 +4718,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     db = await window.createSitesBoardDb();
     db.collection('pubcount').onSnapshot(s => { pubs = s.docs.map(d => d.data()); renderPub(); renderGoals(); });
     db.collection('routine_status').onSnapshot(s => { RSTATUS = s.docs.map(d => d.data()).find(d => d && d.days) || null; renderRoutineStatus(); });
+    db.collection('usage').onSnapshot(s => { USAGE = s.docs.map(d => d.data()).find(d => d && d.rows) || null; renderUsage(); });
     db.collection('wpgsc').onSnapshot(s => { WPG = s.docs.map(d => d.data()).find(d => d && d.sites) || null; renderGoals(); });
     db.collection('goals').onSnapshot(s => { GOALDOCS = {}; s.docs.forEach(d => { const x = d.data(); if (x && x.month) GOALDOCS[x.month] = x; }); renderGoals(); });
     db.collection('cite').onSnapshot(s => {
