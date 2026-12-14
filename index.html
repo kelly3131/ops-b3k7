@@ -1219,7 +1219,6 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
   <aside class="side" aria-label="보드 메뉴(왼쪽)">
     <div class="brand2"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<button type="button" class="sidetog" id="sideTog" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button></div>
     <button type="button" data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button>
-    <button type="button" data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button>
     <button type="button" data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>키워드 분석<span class="badge" data-insbadge hidden></span></button>
     <button type="button" data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button>
     <button type="button" data-go="newb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>예약<span class="badge" data-nbbadge hidden></span></button>
@@ -1237,7 +1236,6 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
            옛 메뉴: 예약 → 오늘 > 예약 / 고민 → 답하기 > 고민 메모 / 탐색 > 벤치마킹 → 배우기, 문서 → 분석 / 유튜브 ↗ → 배우기. 옛 주소(#newb·#memo·#docs·#bench)는 js/42 go()가 새 자리로 넘긴다 -->
       <button class="nav" data-go="home">오늘</button>
       <button class="nav" data-go="reply">답하기<span class="cnt num" data-replycnt hidden></span></button>
-      <button class="nav" data-go="posts">글 성과</button>
       <button class="nav" data-go="shocon">쇼핑 수익</button>
       <button class="nav" data-go="ins">분석<span class="cnt num" id="navIns" hidden></span></button>
       <button class="nav" data-go="study">배우기</button>
@@ -1343,38 +1341,6 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
     <p class="foot num" id="usageFoot"></p>
   </section>
 
-  <!-- 2026-11-13 사용자 댓글 "'글별조회'메뉴 안에 탭으로 넣어": 게시글 누락 체크를 요약에서 글별 조회 메뉴의 두 번째 탭으로 옮김 -->
-  <div data-panel="posts" hidden style="display:grid;gap:18px">
-    <div class="tabs" id="postsSub" role="tablist" aria-label="글별 조회 보기">
-      <button class="tab" role="tab" type="button" aria-selected="true" data-psub="views">글별 조회수</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-psub="miss">게시글 누락 체크</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-psub="pop">블로그별 인기 글</button>
-    </div>
-    <section class="wide" aria-labelledby="s-posts" data-psubp="views">
-      <div class="wh"><h2 id="s-posts">글별 조회수</h2><span class="muted" id="postsDate"></span></div>
-      <div class="tw" id="posts"><div class="empty">아직 자료가 없어요.</div></div>
-    </section>
-    <!-- 2026-12-02 사용자 "블로그마다 어떤 글이 인기가 많은지 보고싶어. 그런 글 또 써야하니까": 52-popular.js -->
-    <section class="wide" aria-labelledby="s-pop" data-psubp="pop" hidden>
-      <div class="wh"><h2 id="s-pop">블로그별 인기 글</h2><span class="muted" id="popWhen"></span></div>
-      <div class="row between"><span class="selw"><select id="popSel" aria-label="블로그 고르기"></select></span>
-        <div class="seg" id="popD" role="group" aria-label="기간"><button type="button" data-pd="7" aria-pressed="true">최근 7일</button><button type="button" data-pd="30" aria-pressed="false">최근 30일</button></div></div>
-      <p class="lead" id="popHint" style="margin:0"></p>
-      <div class="tw" id="popBox"><div class="empty">아직 자료가 없어요.</div></div>
-      <p class="foot">조회수 = 그 기간 매일 아침 통계의 글별 조회수 합(기간은 고른 블로그 자료 마지막 날 기준) · 하루 최고 = 가장 많이 본 날 하루치 · 상위 20개</p>
-    </section>
-    <!-- 2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도": 블로그마다 최근 글 10개를 제목 그대로 블로그 탭에서 검색해 노출/누락. 자료는 missing/all(Claude가 따로 올림), 화면은 renderMiss -->
-    <section class="wide" aria-labelledby="s-miss" id="missSec" data-psubp="miss" hidden>
-      <div class="wh"><h2 id="s-miss">게시글 누락 체크</h2><span class="muted" id="missWhen"></span></div>
-      <div class="row between"><span class="selw"><select id="missSel" aria-label="블로그 고르기"></select></span>
-        <div class="seg" id="missD" role="group" aria-label="기간"><button type="button" data-md="7" aria-pressed="true">최근 7일</button><button type="button" data-md="30" aria-pressed="false">최근 30일</button></div></div>
-      <div class="row between"><span class="lead num" id="missSum" style="margin:0"></span>
-        <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button></div></div>
-      <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
-      <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출, 없으면 누락 · 발행 6시간이 안 된 글은 '색인 전' · 기간은 발행일 기준 · 최근 7일 글과 누락 글은 매일, 그보다 오래된 노출 글은 8~10일에 한 번 다시 확인 · 누락이었다가 다시 보이면 '재노출'</p>
-    </section>
-  </div>
-
   <div data-panel="ins" hidden style="display:grid;gap:18px">
     <div class="tabs" id="insSub" role="tablist" aria-label="분석 종류">
       <!-- 2026-12-05 사용자 "주간 보고라고 탭을 만들어서 … 요청 분석 옆에 … 언제 네가 이걸 올리는지도 적어놓고": 탐색 > 이웃(이름 실수)에 있던 주간 글 두 개를 여기로 -->
@@ -1382,6 +1348,10 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
       <button class="tab" role="tab" aria-selected="true" data-isub="kw">키워드</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="ours">정기분석</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="visit">요청분석</button>
+      <!-- 2026-12-14: 옛 글 성과 메뉴 탭 3개 -->
+      <button class="tab" role="tab" aria-selected="false" data-isub="views">글별 조회수</button>
+      <button class="tab" role="tab" aria-selected="false" data-isub="pop">블로그별 인기 글</button>
+      <button class="tab" role="tab" aria-selected="false" data-isub="miss">게시글 누락 체크</button>
       <!-- 2026-12-10 메뉴 정리: 옛 탐색 > 문서를 여기로 -->
       <button class="tab" role="tab" aria-selected="false" data-isub="docs">문서</button>
     </div>
@@ -1431,6 +1401,30 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
       <div class="ins" id="insights"><div class="empty">아직 올라온 제안이 없어요.</div></div>
     </section>
     </div>
+    <!-- 2026-12-14 사용자 "운영판 '글성과'탭 안에 내용들을 '분석'탭에 합쳐줘": 옛 글 성과 메뉴(posts)의 세 탭을 분석 안 탭으로. 옛 주소 #posts는 PANEL_OLD가 분석 > 글별 조회수로 넘긴다 -->
+    <section class="wide" aria-labelledby="s-posts" data-isubp="views" hidden>
+      <div class="wh"><h2 id="s-posts">글별 조회수</h2><span class="muted" id="postsDate"></span></div>
+      <div class="tw" id="posts"><div class="empty">아직 자료가 없어요.</div></div>
+    </section>
+    <!-- 2026-12-02 사용자 "블로그마다 어떤 글이 인기가 많은지 보고싶어. 그런 글 또 써야하니까": 52-popular.js -->
+    <section class="wide" aria-labelledby="s-pop" data-isubp="pop" hidden>
+      <div class="wh"><h2 id="s-pop">블로그별 인기 글</h2><span class="muted" id="popWhen"></span></div>
+      <div class="row between"><span class="selw"><select id="popSel" aria-label="블로그 고르기"></select></span>
+        <div class="seg" id="popD" role="group" aria-label="기간"><button type="button" data-pd="7" aria-pressed="true">최근 7일</button><button type="button" data-pd="30" aria-pressed="false">최근 30일</button></div></div>
+      <p class="lead" id="popHint" style="margin:0"></p>
+      <div class="tw" id="popBox"><div class="empty">아직 자료가 없어요.</div></div>
+      <p class="foot">조회수 = 그 기간 매일 아침 통계의 글별 조회수 합(기간은 고른 블로그 자료 마지막 날 기준) · 하루 최고 = 가장 많이 본 날 하루치 · 상위 20개</p>
+    </section>
+    <!-- 2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도": 블로그마다 최근 글 10개를 제목 그대로 블로그 탭에서 검색해 노출/누락. 자료는 missing/all(Claude가 따로 올림), 화면은 renderMiss -->
+    <section class="wide" aria-labelledby="s-miss" id="missSec" data-isubp="miss" hidden>
+      <div class="wh"><h2 id="s-miss">게시글 누락 체크</h2><span class="muted" id="missWhen"></span></div>
+      <div class="row between"><span class="selw"><select id="missSel" aria-label="블로그 고르기"></select></span>
+        <div class="seg" id="missD" role="group" aria-label="기간"><button type="button" data-md="7" aria-pressed="true">최근 7일</button><button type="button" data-md="30" aria-pressed="false">최근 30일</button></div></div>
+      <div class="row between"><span class="lead num" id="missSum" style="margin:0"></span>
+        <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button></div></div>
+      <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
+      <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출, 없으면 누락 · 발행 6시간이 안 된 글은 '색인 전' · 기간은 발행일 기준 · 최근 7일 글과 누락 글은 매일, 그보다 오래된 노출 글은 8~10일에 한 번 다시 확인 · 누락이었다가 다시 보이면 '재노출'</p>
+    </section>
     <div data-isubp="docs" hidden style="display:grid;gap:18px">
     <section class="wide" aria-labelledby="s-docs">
       <div class="wh"><h2 id="s-docs">문서</h2></div>
@@ -1794,8 +1788,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
 <!-- 2026-10-16 사용자: "모바일에서는 탭이 많아지니까 위로 올리면 탭 전부가 나타나게" → 아래 막대는 4개 + 전체, 막대를 위로 밀거나 손잡이·전체를 누르면 탭 전부 -->
 <nav class="tabbar" id="tabbar" aria-label="보드 메뉴(휴대폰)">
   <button type="button" class="tb-handle" data-tbmore aria-label="탭 전부 보기"><span></span></button>
-  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>배우기</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</button><button type="button" data-ytnote><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>유튜브 ↗</button></div>
-  <ul class="tb-main"><li><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button></li><li><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button></li><li><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button></li><li><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button></li><li><button type="button" data-tbmore aria-expanded="false" aria-controls="tbAll"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>전체</button></li></ul>
+  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>배우기</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</button><button type="button" data-ytnote><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>유튜브 ↗</button></div>
+  <ul class="tb-main"><li><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button></li><li><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button></li><li><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button></li><li><button type="button" data-tbmore aria-expanded="false" aria-controls="tbAll"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>전체</button></li></ul>
 </nav>
 
 <!-- 2026-11-16 사용자: "맨위로가기 고정버튼 만들어줘" → 조금 내려가면 오른쪽 아래에 나타나고, 누르면 맨 위로 -->
@@ -3542,13 +3536,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   $('setupGrp').addEventListener('click', e => { const b = e.target.closest('[data-stgrp]'); if (!b) return; const g = b.dataset.stgrp;
     const t = document.querySelector('[data-stsub="' + (stLast[g] || Object.keys(ST_GRP).find(k => ST_GRP[k] === g)) + '"]'); if (t) t.click(); });
   { let k = null; try { k = localStorage.getItem('board.stsub'); } catch (e) {} showStsub(k && document.querySelector('[data-stsubp="' + k + '"]') ? k : 'setup'); }
-  function showPsub(k){
-    document.querySelectorAll('[data-psub]').forEach(b => b.setAttribute('aria-selected', b.dataset.psub === k));
-    document.querySelectorAll('[data-psubp]').forEach(d => { d.hidden = d.dataset.psubp !== k; });
-    try { localStorage.setItem('board.psub', k); } catch (e) {}
-  }
-  $('postsSub').addEventListener('click', e => { const b = e.target.closest('[data-psub]'); if (b) showPsub(b.dataset.psub); });
-  try { const k = localStorage.getItem('board.psub'); if (k === 'miss' || k === 'pop') showPsub(k); } catch (e) {}
+  /* 2026-12-14 글 성과 메뉴를 분석 안 탭으로 합침: 옛 showPsub는 분석 안 탭(showIsub)으로 */
+  function showPsub(k){ showIsub(k); }
   $('missF').addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (!b) return; missF = b.dataset.mf; renderMiss(); });
   $('missSel').addEventListener('change', e => { MISS_B = e.target.value; try { localStorage.setItem('board.missb', MISS_B); } catch (err) {} renderMiss(); });
   $('missD').addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (!b) return; MISS_D = +b.dataset.md; try { localStorage.setItem('board.missd', MISS_D); } catch (err) {} renderMiss(); });
@@ -3558,10 +3547,10 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   const kwn = v => (v === null || v === undefined) ? '-' : Number(v).toLocaleString('ko-KR');
   const kwavg = (rows, k) => { const a = rows.map(r => r[k]).filter(v => v !== null && v !== undefined); return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : null; };
   /* 2026-12-10 메뉴 정리(사용자 "성격비슷한것들 모아서 메뉴정리좀해줘", 시안에 "응"): 큰 메뉴 10개 → 7개.
-     오늘(home) · 답하기(reply) · 글 성과(posts) · 쇼핑 수익(shocon) · 분석(ins) · 배우기(study) · 설정·기록(setup)
+     오늘(home) · 답하기(reply) · 쇼핑 수익(shocon) · 분석(ins) · 배우기(study) · 설정·기록(setup)
      옛 메뉴 이름·주소는 PANEL_OLD가 새 자리로 넘긴다: [새 메뉴, 안쪽 탭(data-sub), 분석 안 탭(data-isub)] */
-  const PANELS = ['home','reply','posts','shocon','ins','study','setup'];
-  const PANEL_OLD = {newb: ['home', 'rsv'], memo: ['reply', 'memo'], docs: ['ins', null, 'docs'], bench: ['study', 'bench'], kwtest: ['shocon']};
+  const PANELS = ['home','reply','shocon','ins','study','setup'];
+  const PANEL_OLD = {newb: ['home', 'rsv'], memo: ['reply', 'memo'], docs: ['ins', null, 'docs'], bench: ['study', 'bench'], kwtest: ['shocon'], posts: ['ins', null, 'views']};
   /* 메뉴 안쪽 탭: 버튼 data-subgo="<메뉴>:<탭>" ↔ 내용 data-sub="<메뉴>:<탭>"(data-panel도 같이 단다). 고른 탭은 이 브라우저에 기억 */
   const SUB_DEF = {home: 'main', reply: 'ask', study: 'notes'}, SUB_CUR = {};
   let curPanel = 'home';
@@ -3947,7 +3936,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   }
   $('insSub').addEventListener('click', e => { const b = e.target.closest('[data-isub]'); if (b) showIsub(b.dataset.isub); });
   /* 2026-12-10 메뉴 정리: 주간 보고가 맨 앞·기본, 문서(옛 탐색 > 문서) 탭 추가 */
-  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['kw', 'ours', 'visit', 'weekly', 'docs'].includes(k0) ? k0 : 'weekly'); }
+  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['kw', 'ours', 'visit', 'weekly', 'docs', 'views', 'pop', 'miss'].includes(k0) ? k0 : 'weekly'); }
 
   /* 일 방문자 수(2026-10-10 사용자: 운영판에 넣어). visits/all = {updated, rows:[{date, blog, uv}]}, visits_export.py가 만든다 */
   /* 평균 사용 시간(2026-10-17 사용자): 같은 visits/all 문서의 dur = [{date, blog, sec}](네이버 통계 '평균 사용 시간'의 전체 칸, 초). 버튼으로 방문자 수와 바꿔 본다 */
@@ -4032,7 +4021,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const hl = t => { const s = esc(t); if (!ql) return s; const q2 = esc(ql), i = s.toLowerCase().indexOf(q2); return i < 0 ? s : s.slice(0,i) + '<mark>' + s.slice(i, i+q2.length) + '</mark>' + s.slice(i+q2.length); };
     $('posts').innerHTML = rows.length ? `<table><thead><tr><th>블로그</th><th>제목</th><th class="hide-s">작성일</th><th class="r">조회수</th></tr></thead><tbody>${rows.map(r => `<tr><td><span class="sw" style="background:${colorOf(r.blog)}"></span></td><td>${rvKey.has(r.blog + '|' + rvN(r.title)) ? '<span class="ktag b" style="margin-right:6px">리뷰</span>' : ''}${r.logno ? `<a href="https://blog.naver.com/${esc((ALL.find(b => b.id === r.blog) || {}).addr || r.blog)}/${esc(r.logno)}" target="_blank" rel="noopener" title="새 창에서 글 열기" style="color:inherit;text-decoration:none">${hl(r.title)} <span class="muted sm">↗</span></a>` : hl(r.title)}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written||'')}</td><td class="r num" style="font-weight:700">${r.views}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">${query ? '찾는 제목이 그날 조회된 글에 없어요.' : '그날 조회된 글이 없어요.'}</div>`;
   }
-  $('q').addEventListener('input', e => { query = e.target.value.trim(); if (query) { go('posts', false); showPsub('views'); } renderPosts(); });
+  $('q').addEventListener('input', e => { query = e.target.value.trim(); if (query) { go('ins', false); showIsub('views'); } renderPosts(); });
 
   const INS_TABS = [['all','전체'],['pending','판단 대기'],['adopt','채택'],['hold','보류'],['reject','기각']], INS_PER = 10;
   let INS_PG = 1, INS_F = 'all'; try { const v = localStorage.getItem('board.insf'); if (INS_TABS.some(t => t[0] === v)) INS_F = v; } catch (err) {}
