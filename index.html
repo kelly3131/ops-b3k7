@@ -1106,6 +1106,19 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .vlmeta span:not(.num){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .vltags{display:flex;flex-wrap:wrap;gap:4px}
 .vltags i{font-style:normal;font-size:var(--fs-s);background:var(--soft);border:1px solid var(--line);border-radius:var(--r-s);padding:0 6px;color:var(--muted)}
+/* 2026-12-14 공부 탭 쓰는 곳 고르기·태그 칩(블로그·유튜브·릴스·AI·자동화) */
+.useg{margin:0}
+.uchips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.uchips-d{margin-top:-2px}
+.uchip{display:inline-flex;align-items:center;font-style:normal;font-size:var(--fs-s);font-weight:500;line-height:1.4;padding:1px 7px;border-radius:var(--r-s);white-space:nowrap;border:1px solid var(--edge);background:var(--soft);color:var(--ink2)}
+.uchip.u-blog{background:var(--accs);color:var(--acct);border-color:color-mix(in srgb,var(--acc) 28%,transparent)}
+.uchip.u-yt{background:var(--t4);color:var(--k4);border-color:color-mix(in srgb,var(--k4) 24%,transparent)}
+.uchip.u-reels{background:var(--t3);color:var(--k3);border-color:color-mix(in srgb,var(--k3) 24%,transparent)}
+.uchip.u-ai{background:var(--t2);color:var(--k2);border-color:color-mix(in srgb,var(--k2) 24%,transparent)}
+.nwchs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.nwch{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-m);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.nwch input{margin:0;accent-color:var(--acc)}
+@media (max-width:700px){.useg{width:100%}.uchip{font-size:var(--fs-xs)}}
 .vlview{display:grid;gap:10px;min-width:0}
 .vlview h3{margin:0;font-size:var(--fs-h);line-height:1.35}
 .vlview h3 .vlno{font-size:var(--fs-m);vertical-align:2px}
@@ -1649,10 +1662,12 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     <p class="lead">들은 강의와 카톡방 꿀팁을 Claude가 정리해 둔 곳이에요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="목록을 누르면 정리한 내용이 열려요. '글쓰기'로 직접 쓴 글(사진도 붙일 수 있어요)은 옵시디언(참고자료/내 글)에 md로 저장돼요. 강의·꿀팁 글 아래 '내 메모'는 원본 md에도 들어가요.">?</span></p>
     <form class="nwrite" id="nwBox" hidden>
       <div class="nwrow"><input id="nwTitle" type="text" placeholder="제목" maxlength="120" required aria-label="제목"><input id="nwCat" type="text" placeholder="분류 (비우면 '내 글')" maxlength="30" aria-label="분류" list="nwCats"><datalist id="nwCats"></datalist></div>
+      <div class="nwchs" id="nwChs" role="group" aria-label="쓰는 곳"><span class="muted sm">쓰는 곳</span><label class="nwch"><input type="checkbox" value="블로그"><span>블로그</span></label><label class="nwch"><input type="checkbox" value="유튜브"><span>유튜브</span></label><label class="nwch"><input type="checkbox" value="릴스"><span>릴스</span></label><label class="nwch"><input type="checkbox" value="AI·자동화"><span>AI·자동화</span></label></div>
       <textarea id="nwBody" placeholder="내용을 쓰세요. ## 소제목, - 목록, **굵게** 같은 마크다운을 쓸 수 있어요." aria-label="내용"></textarea>
       <div class="row"><button class="sb dark" type="submit" id="nwSave">저장</button><button class="sb" type="button" id="nwCancel">취소</button><label class="sb" id="nwPicL" hidden>사진 붙이기<input type="file" id="nwPic" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden></label><span class="saved" id="nwMsg" role="status"></span></div>
     </form>
     <div class="ncrow"><div class="tabs" id="noteCats" role="tablist" aria-label="카테고리"></div><select class="nsearch" id="noteBy" aria-label="누구 자료인지 거르기" style="max-width:150px"><option value="">전체 출처</option><option value="AI 자동화 공장장">AI 자동화 공장장</option><option value="자갈">자갈</option><option value="알파남">알파남</option></select><input type="search" class="nsearch" id="noteQ" placeholder="제목·내용·메모 검색" aria-label="공부 글 검색"></div>
+    <div class="seg vlseg useg" id="noteUse" role="group" aria-label="쓰는 곳" hidden></div>
     <!-- 2026-11-01 사용자: "공부탭 어딘가에 '사이트'라고 탭 넣어줘. 내가 봐야할 사이트들 저장해두게" → 목록은 SITES에 Claude가 더한다 -->
     <div id="siteList" class="bgrid" hidden></div>
     <!-- 2026-12-03 사용자 "유튜브 학습노트 … 공부탭에 넣어줘 … 썸네일도": 영상 학습 카드 격자·상세(js/70-study.js renderVlearn, 자료 vlearn) -->
@@ -3430,7 +3445,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   const pal = id => 'var(--p' + (ALL.findIndex(b => b.id === id) + 1) + ')';
   const brk = id => 'var(--b' + (ALL.findIndex(b => b.id === id) + 1) + ')'; /* 벽돌색 = 아이콘 배경색 계열(2026-10-17 사용자) */ /* 파스텔 색(2026-10-17 사용자): 발행 벽돌·조회수 추이 */
   const HOT = '네이버 메인_모바일_홈판';
-  let kws = [], todos = [], sales = [], daily = [], insights = [], memos = [], docs = [], allNotes = [], vlearn = [], curVl = null, noteCat = 'all', curNote = null, noteQ = '', noteBy = '', dlCap = null, assetsCap = null, pubs = [], curDoc = null, db = null, canWrite = true, calYM = null, query = '';
+  let kws = [], todos = [], sales = [], daily = [], insights = [], memos = [], docs = [], allNotes = [], vlearn = [], curVl = null, noteCat = 'all', noteUse = 'all', curNote = null, noteQ = '', noteBy = '', dlCap = null, assetsCap = null, pubs = [], curDoc = null, db = null, canWrite = true, calYM = null, query = '';
   try { curDoc = localStorage.getItem('board.doc'); } catch (e) {}
   const kst = (off=0) => new Date(Date.now() + 9*3600e3 + off*86400e3).toISOString().slice(0,10);
   const md = ds => { const d = new Date(ds + 'T00:00:00Z'); return (d.getUTCMonth()+1) + '월 ' + d.getUTCDate() + '일'; };
@@ -4290,6 +4305,21 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <article class="md">${mdToHtml(d.md)}</article></div></details>`).join('');
   }
 
+  /* 2026-12-14 공부 탭 쓰는 곳 고르기·태그(블로그·유튜브·릴스·AI·자동화) */
+  const STUDY_CHS = ['블로그', '유튜브', '릴스', 'AI·자동화'];
+  const chTone = c => c === '블로그' ? 'blog' : c === '유튜브' ? 'yt' : c === '릴스' ? 'reels' : 'ai';
+  const hasUse = (x, u) => u === 'all' || (Array.isArray(x.channels) && x.channels.includes(u));
+  const useTagsHtml = (chs, cls) => (Array.isArray(chs) && chs.length)
+    ? `<span class="${cls || 'uchips'}">${chs.map(c => `<i class="uchip u-${chTone(c)}">${esc(c)}</i>`).join('')}</span>`
+    : '';
+  function renderUseBar(base){
+    const bar = $('noteUse'); if (!bar) return;
+    if (noteUse !== 'all' && !STUDY_CHS.includes(noteUse)) noteUse = 'all';
+    const rows = [['all', '전체', base.length]].concat(STUDY_CHS.map(c => [c, c, base.filter(x => hasUse(x, c)).length]));
+    bar.hidden = false;
+    bar.innerHTML = rows.map(([k, l, n]) => `<button type="button" data-nuse="${esc(k)}" aria-pressed="${noteUse === k}">${esc(l)} <span class="num">${n}</span></button>`).join('');
+  }
+
   function renderNotes(){
     const notes = allNotes.filter(n => !n.deleted);
     $('nLec').textContent = notes.filter(n => n.kind === 'lecture').length;
@@ -4305,22 +4335,25 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     $('noteCats').innerHTML = tabs.map(([k, l]) => `<button class="tab${k==='sites'?' sitetab':''}" role="tab" aria-selected="${k===noteCat}" data-ncat="${esc(k)}">${esc(l)}</button>`).join('');
     const onSites = noteCat === 'sites', onVid = noteCat === 'video';
     $('siteList').hidden = !onSites; $('vlBox').hidden = !onVid; $('studyBox').hidden = onSites || onVid; $('noteQ').hidden = onSites; if ($('noteBy')) $('noteBy').hidden = onSites || onVid;
+    if ($('noteUse')) $('noteUse').hidden = onSites;
     $('noteQ').placeholder = onVid ? '번호(영상 12)·제목·내용 검색' : '제목·내용·메모 검색';
     if (onSites) { $('siteList').innerHTML = SITES.map(benchCard).join('') || '<div class="empty">아직 저장한 사이트가 없어요.</div>'; return; }
     if (onVid) { renderVlearn(); return; }
     /* 2026-11-13 검색: 제목·요약·본문·내 메모에서 찾는다. 띄어 쓴 말은 모두 들어 있어야 나온다 */
     const qs = noteQ.toLowerCase().split(/\s+/).filter(Boolean);
-    const hit = n => { if (!qs.length) return true; const t = [n.title, n.lead, n.md, n.myMemo, n.cat, n.src].join('\n').toLowerCase(); return qs.every(q => t.includes(q)); };
+    const hit = n => { if (!qs.length) return true; const t = [n.title, n.lead, n.md, n.myMemo, n.cat, n.src, (n.channels || []).join(' ')].join('\n').toLowerCase(); return qs.every(q => t.includes(q)); };
     /* 2026-11-21 사용자 "공부탭에 AI 자동화 공장장꺼 따로 보고싶은데 select … '자갈', '알파남'것도": 글의 by 칸으로 거른다. by가 비면 출처·제목·분류에 이름이 든 글을 그 사람 것으로 본다 */
     const byOf = n => n.by || ['AI 자동화 공장장', '자갈', '알파남'].find(w => [n.src, n.title, n.cat].join(' ').includes(w)) || '';
-    const list = notes.filter(n => !noteBy || byOf(n) === noteBy).filter(n => noteCat === 'all' || (noteCat === 'lecture' ? n.kind === 'lecture' : noteCat === 'mine' ? n.kind === 'mine' : n.kind === 'tip' && 'c:' + n.cat === noteCat)).filter(hit)
+    const base = notes.filter(n => !noteBy || byOf(n) === noteBy).filter(n => noteCat === 'all' || (noteCat === 'lecture' ? n.kind === 'lecture' : noteCat === 'mine' ? n.kind === 'mine' : n.kind === 'tip' && 'c:' + n.cat === noteCat)).filter(hit);
+    renderUseBar(base);
+    const list = base.filter(n => hasUse(n, noteUse))
       /* 2026-10-11 사용자: 새로 올린 글이 맨 아래라 안 보임 → 종류와 상관없이 새 글이 위로. 2026-11-13 번호 없는 '내 글'도 섞이므로 날짜 먼저, 같은 날은 번호·쓴 시각 순 */
       .sort((a, b) => String(b.date).slice(0, 10).localeCompare(String(a.date).slice(0, 10)) || (b.no ?? 0) - (a.no ?? 0) || String(b.at || '').localeCompare(String(a.at || '')));
     if (!notes.length) { $('noteList').innerHTML = '<div class="empty">아직 올라온 정리가 없어요.</div>'; $('noteView').innerHTML = ''; return; }
     if (!curNote || !notes.find(n => n.id === curNote)) curNote = null;
     $('noteList').innerHTML = list.map(n => `<button class="nitem" data-note="${esc(n.id)}" aria-current="${n.id===curNote}">
       <span class="nk">${n.no?`<b class="num" style="font-size:var(--fs-m);margin-right:2px">${n.no}</b>`:''}<i class="${n.kind==='tip'?'tip':n.kind==='mine'?'mine':''}">${n.kind==='tip'?'꿀팁':n.kind==='mine'?'내 글':'강의'}</i>${esc(n.kind==='tip'?n.cat:n.kind==='mine'?(n.cat||'내 글'):n.src)}<span class="num">${esc(ymd(n.date))}</span></span>
-      <b>${esc(n.title)}</b>${n.lead?`<small>${esc(n.lead)}</small>`:''}</button>`).join('') || `<div class="empty">${qs.length ? '찾는 말이 든 글이 없어요.' : '이 카테고리에는 아직 없어요.'}</div>`;
+      <b>${esc(n.title)}</b>${n.lead?`<small>${esc(n.lead)}</small>`:''}${useTagsHtml(n.channels)}</button>`).join('') || `<div class="empty">${qs.length || noteUse !== 'all' ? '조건에 맞는 글이 없어요.' : '이 카테고리에는 아직 없어요.'}</div>`;
     const wide = !matchMedia('(max-width:700px)').matches;
     const n = notes.find(x => x.id === curNote) || (wide ? list[0] : null);
     $('studyBox').classList.toggle('open', !!(curNote && n));
@@ -4333,6 +4366,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     $('noteView').innerHTML = `<button class="sb nback" data-nback>← 목록</button>
       <div class="docmeta">${n.no?`<span class="num"><b>${n.no}</b></span>`:''}<span>${n.kind==='tip'?'꿀팁 · '+esc(n.cat):n.kind==='mine'?'내 글 · '+esc(n.cat||'내 글'):'강의 정리'}</span><span>${esc(n.src||'')}</span><span class="num">${esc(ymd(n.date))}</span>${n.edited?`<span class="num">고친 날 ${esc(ymd(n.edited))}</span>`:''}</div>
       <h3>${esc(n.title)}</h3>
+      ${useTagsHtml(n.channels, 'uchips uchips-d')}
       <div class="row">${n.kind==='mine' && canWrite ? `<button class="sb" type="button" data-nedit="${esc(n.id)}">편집</button><button class="sb danger" type="button" data-ndel="${esc(n.id)}">삭제</button>` : ''}${dlCap ? `<button class="sb" type="button" data-ndl="${esc(n.id)}">md로 내려받기</button>` : ''}${ttsOk ? `<button class="sb" type="button" data-tts="${esc(n.id)}">듣기</button><button class="sb" type="button" data-ttsstop hidden>끝내기</button><select class="nsearch" data-ttsrate aria-label="읽는 빠르기" style="width:auto;padding:5px 10px">${[1, 1.3, 1.5, 2].map(r => `<option value="${r}"${r === ttsRate() ? ' selected' : ''}>${r}배</option>`).join('')}</select><select class="nsearch" data-ttsvoice aria-label="목소리" style="width:auto;max-width:190px;padding:5px 10px" hidden></select><span class="saved" id="ttsMsg" role="status"></span>` : ''}<span class="saved" id="ndMsg" role="status"></span></div>
       ${n.audio ? `<audio controls preload="none" data-audio="${esc(n.id)}" src="${esc(n.audio)}" style="width:100%"></audio>` : ''}
       <article class="md">${mdToHtml(n.md)}</article>
@@ -4357,7 +4391,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const exact = vlNoQuery(raw);
     if (exact !== null) return Number(n.no) === exact;
     const qs = raw.toLowerCase().split(/\s+/).filter(Boolean);
-    const t = [n.title, n.sub, n.source, n.summary, (n.points || []).join(' '), (n.tags || []).join(' '), (n.inside || []).join(' ')].join('\n').toLowerCase();
+    const t = [n.title, n.sub, n.source, n.summary, (n.points || []).join(' '), (n.tags || []).join(' '), (n.channels || []).join(' '), (n.inside || []).join(' ')].join('\n').toLowerCase();
     return qs.every(q => (/^\d+$/.test(q) && Number(n.no) === +q) || t.includes(q));
   }
   function vlThumb(n){
@@ -4366,30 +4400,34 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   }
   function renderVlearn(){
     const box = $('vlBox');
+    /* 2026-12-04 사용자 "영상학습 탭에 알파남 거 따로 탭 만들어주라": 채널(첫 태그)별 탭. 카드가 3개 이상인 채널만 탭이 되고 나머지는 '그 밖' */
+    const chOf = x => (x.tags || [])[0] || '';
+    const cntAll = {}; vlearn.forEach(x => { const c = chOf(x); if (c) cntAll[c] = (cntAll[c] || 0) + 1; });
+    /* 2026-12-04 사용자 "필터는 '애드버코더'로 걸러서 분류해줘 알파남처럼": VL_PIN 채널은 카드가 1개여도 탭이 된다 */
+    const VL_PIN = ['애드버코더'];
+    const chs = Object.keys(cntAll).filter(c => cntAll[c] >= 3 || VL_PIN.includes(c)).sort((a, b) => cntAll[b] - cntAll[a]);
+    if (vlCh !== 'all' && vlCh !== '_etc' && !chs.includes(vlCh)) vlCh = 'all';
+    const inCh = x => vlCh === 'all' || (vlCh === '_etc' ? !chs.includes(chOf(x)) : chOf(x) === vlCh);
+    const vlBase = vlearn.filter(inCh).filter(vlHit);
+    renderUseBar(vlBase);
     const n = curVl && vlearn.find(x => x.id === curVl);
     if (!n) {
       curVl = null; box.dataset.cur = '';
-      /* 2026-12-04 사용자 "영상학습 탭에 알파남 거 따로 탭 만들어주라": 채널(첫 태그)별 탭. 카드가 3개 이상인 채널만 탭이 되고 나머지는 '그 밖' */
-      const chOf = x => (x.tags || [])[0] || '';
-      const cnt = {}; vlearn.forEach(x => { const c = chOf(x); if (c) cnt[c] = (cnt[c] || 0) + 1; });
-      /* 2026-12-04 사용자 "필터는 '애드버코더'로 걸러서 분류해줘 알파남처럼": VL_PIN 채널은 카드가 1개여도 탭이 된다 */
-      const VL_PIN = ['애드버코더'];
-      const chs = Object.keys(cnt).filter(c => cnt[c] >= 3 || VL_PIN.includes(c)).sort((a, b) => cnt[b] - cnt[a]);
-      if (vlCh !== 'all' && vlCh !== '_etc' && !chs.includes(vlCh)) vlCh = 'all';
-      const inCh = x => vlCh === 'all' || (vlCh === '_etc' ? !chs.includes(chOf(x)) : chOf(x) === vlCh);
-      const etc = vlearn.filter(x => !chs.includes(chOf(x))).length;
-      const seg = chs.length ? `<div class="seg vlseg" role="group" aria-label="채널">${[['all', '전체', vlearn.length]].concat(chs.map(c => [c, c, cnt[c]]), etc ? [['_etc', '그 밖', etc]] : [])
+      const scoped = vlearn.filter(x => hasUse(x, noteUse)).filter(vlHit);
+      const cnt = {}; scoped.forEach(x => { const c = chOf(x); if (c) cnt[c] = (cnt[c] || 0) + 1; });
+      const etc = scoped.filter(x => !chs.includes(chOf(x))).length;
+      const seg = chs.length ? `<div class="seg vlseg" role="group" aria-label="채널">${[['all', '전체', scoped.length]].concat(chs.map(c => [c, c, cnt[c] || 0]), etc ? [['_etc', '그 밖', etc]] : [])
         .map(([k, l, n]) => `<button type="button" data-vch="${esc(k)}" aria-pressed="${vlCh === k}">${esc(l)} <span class="num">${n}</span></button>`).join('')}</div>` : '';
       const rawQ = noteQ.trim(), pinNo = /^\d+$/.test(rawQ) ? +rawQ : null;
-      const list = vlearn.filter(inCh).filter(vlHit).sort((a, b) => (pinNo ? (Number(b.no) === pinNo) - (Number(a.no) === pinNo) : 0) || (vlCh === 'all' ? 0 : String(b.date).localeCompare(String(a.date))));
+      const list = vlBase.filter(x => hasUse(x, noteUse)).sort((a, b) => (pinNo ? (Number(b.no) === pinNo) - (Number(a.no) === pinNo) : 0) || (vlCh === 'all' ? 0 : String(b.date).localeCompare(String(a.date))));
       /* 2026-12-03 사용자 "/yt-study @채널아이디 1달 <- 이거 영상학습탭 ui에 툴팁아이콘 만들어서 넣어줘": 요청 방법 (?) */
       const how = `<p class="vlhow muted">채널 영상을 넣으려면 Claude에게 <code>/yt-study @채널아이디 1달</code> ${qi('Claude에게 이렇게 보내면 그 채널 영상을 유튜브 제미나이 요약으로 여기에 카드로 넣어요. · 기간: 1달·2주·60일(안 쓰면 60일) · "1mo"라고 쓰면 유튜브에 "1개월 전"으로 뜨는 영상만 · 쇼츠도 넣으려면 끝에 "쇼츠 포함" · /를 빼고 "알파남 채널 1달치 영상학습에 넣어줘"라고 해도 돼요 · 15편이 넘으면 몇 편까지 할지 먼저 물어요')}<br>요약 + 대본까지 받아 Claude가 학습하게 하려면 <code>/yt-learn @채널아이디 1달</code> ${qi('2026-12-04 사용자 "대본 받는 것도 적어놔줘": Claude에게 이렇게 보내면 ① 대본(자막)을 받아 Claude가 원문으로 학습하고 ② 인사이트를 공부 탭 글(플레이북)로 올리고 ③ 유튜브 제미나이 요약 카드를 여기에 넣고 카드에 "대본 학습함" 표시를 붙여요. · 기간: 1달·2주·60일(안 쓰면 1달) · /를 빼고 "이 채널 스크립트 따서 학습해"라고 해도 돼요 · 대본은 운영판에 올리지 않고 Claude만 가지고 있어요 · 읽을 양이 아주 많으면(50만 토큰 넘게) 시작 전에 한 번 물어요')}<br>새 영상이 올라올 때마다 매일 학습하게 하려면 <code>/yt-watch @채널아이디</code> ${qi('2026-12-10 사용자 "이 명령어가 있다는거 공부탭에 다른 명령어 옆에 넣어줘": Claude에게 이렇게 보내면 그 채널을 하루 한 번 확인해서, 새 영상이 있으면 ① 대본을 받아 Claude가 학습하고 ② 플레이북에 새로 나온 것을 한 줄 더하고 ③ 요약 카드를 여기에 넣고 ④ Slack으로 알려요. · 지금 추적 중: 알파남(15시)·이상한마케팅(17시) · /를 빼고 "이 채널도 알파남처럼 매일 추적해줘"라고 해도 돼요 · 처음이면 /yt-learn으로 최근 영상을 먼저 몰아 학습해요 · 새 영상이 없는 날은 Claude를 부르지 않아요')}</p>`;
       box.innerHTML = how + seg + (list.length ? `<div class="vlgrid">${list.map(x => `<button class="vlcard" type="button" data-vl="${esc(x.id)}">
         <span class="vlthumb">${vlThumb(x)}${x.length ? `<span class="vllen num">${esc(x.length)}</span>` : ''}</span>
         <span class="vlbody"><b>${x.no ? `<span class="vlno num" title="이 번호로 Claude에게 말하세요 (예: 영상 ${x.no})">영상 ${x.no}</span>` : ''}${esc(x.title)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}
         <span class="vlmeta"><span class="num">${esc(ymd(x.date))}</span>${x.source ? `<span>${esc(x.source)}</span>` : ''}</span>
-        ${(x.tags || []).length ? `<span class="vltags">${x.tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}</span></button>`).join('')}</div>`
-        : `<div class="empty">${noteQ ? '찾는 말이 든 영상 학습이 없어요.' : '아직 올라온 영상 학습이 없어요.'}</div>`);
+        ${useTagsHtml(x.channels)}${(x.tags || []).length ? `<span class="vltags">${x.tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}</span></button>`).join('')}</div>`
+        : `<div class="empty">${noteQ || noteUse !== 'all' || vlCh !== 'all' ? '조건에 맞는 영상 학습이 없어요.' : '아직 올라온 영상 학습이 없어요.'}</div>`);
       return;
     }
     if (box.dataset.cur === n.id && box.querySelector('iframe')) return;   // 보던 화면은 다시 그리지 않는다(스크롤·입력 유지)
@@ -4397,6 +4435,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     box.innerHTML = `<div class="vlview"><div class="row"><button class="sb" type="button" data-vlback>← 영상 목록</button>${n.video ? `<a class="sb" href="${esc(n.video)}" target="_blank" rel="noopener">원본 영상 보기</a>` : ''}</div>
       <div class="docmeta"><span>영상 학습</span>${n.source ? `<span>${esc(n.source)}</span>` : ''}<span class="num">${esc(ymd(n.date))}</span>${n.length ? `<span class="num">${esc(n.length)}</span>` : ''}</div>
       <h3>${n.no ? `<span class="vlno num">영상 ${n.no}</span>` : ''}${esc(n.title)}</h3>
+      ${useTagsHtml(n.channels, 'uchips uchips-d')}
       <iframe class="vlframe" title="${esc((n.no ? `영상 ${n.no} ` : '') + (n.title || ''))}" loading="eager" scrolling="no"></iframe></div>`;
     const fr = box.querySelector('iframe');
     /* 2026-12-04 수정 요청 "안에 스크롤 없애. 브라우저스크롤이 있으니까": 학습 화면 안쪽 스크롤을 막고, 높이를 내용(가로 넘침·여백 포함)보다 조금 넉넉히 맞춘다 */
@@ -4548,20 +4587,24 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   function nwOpen(n){
     nwEdit = n ? n.id : null;
     $('nwTitle').value = n ? n.title || '' : ''; $('nwCat').value = n ? (n.cat && n.cat !== '내 글' ? n.cat : '') : '';
+    const chs = Array.isArray(n && n.channels) ? n.channels : [];
+    document.querySelectorAll('#nwChs input[type="checkbox"]').forEach(cb => { cb.checked = chs.includes(cb.value); });
     $('nwBody').value = n ? n.md || '' : ''; $('nwMsg').textContent = ''; $('nwSave').textContent = n ? '고친 내용 저장' : '저장';
     $('nwBox').hidden = false; $('nwOpen').hidden = true; $('nwTitle').focus(); $('nwBox').scrollIntoView({block:'nearest'});
   }
   function nwClose(){ nwEdit = null; $('nwBox').hidden = true; $('nwOpen').hidden = !canWrite; }
   async function nwSave(){
     const title = $('nwTitle').value.trim(), body = $('nwBody').value.replace(/\s+$/, ''), cat = $('nwCat').value.trim() || '내 글';
+    const picked = [...document.querySelectorAll('#nwChs input[type="checkbox"]:checked')].map(cb => cb.value);
+    const channels = picked.length ? picked : ['블로그'];
     if (!title) { $('nwMsg').textContent = '제목을 쓰세요'; $('nwTitle').focus(); return; }
     if (!db) { $('nwMsg').textContent = '로그인한 상태에서만 저장돼요'; return; }
     const now = new Date(), iso = now.toISOString(), day = new Date(now.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
     const lead = body.replace(/[#>*`_\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
     $('nwSave').disabled = true; $('nwMsg').textContent = '저장하는 중이에요';
     try {
-      if (nwEdit) { await db.doc('notes/' + nwEdit).update({title, cat, md: body, lead, edited: day, editedAt: iso, sync: 'pending'}); curNote = nwEdit; }
-      else { const r = await db.collection('notes').add({kind: 'mine', cat, title, md: body, lead, date: day, at: iso, src: '직접 쓴 글', sync: 'pending'}); curNote = r && r.id || null; }
+      if (nwEdit) { await db.doc('notes/' + nwEdit).update({title, cat, channels, md: body, lead, edited: day, editedAt: iso, sync: 'pending'}); curNote = nwEdit; }
+      else { const r = await db.collection('notes').add({kind: 'mine', cat, channels, title, md: body, lead, date: day, at: iso, src: '직접 쓴 글', sync: 'pending'}); curNote = r && r.id || null; }
       noteCat = 'mine'; nwClose(); renderNotes();
     } catch (err) { $('nwMsg').textContent = '저장하지 못했어요 (' + (err.code || '오류') + ')'; }
     finally { $('nwSave').disabled = false; }
@@ -4656,6 +4699,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if (bt) { benchTag = bt.dataset.btag; renderBench(); return; }
     const nc = e.target.closest('[data-ncat]');
     if (nc) { noteCat = nc.dataset.ncat; curNote = null; curVl = null; renderNotes(); return; }
+    const nu = e.target.closest('[data-nuse]');
+    if (nu) { noteUse = nu.dataset.nuse; curNote = null; curVl = null; renderNotes(); return; }
     /* 2026-12-03 공부 > 영상 학습 카드 열기·목록으로 */
     const vch = e.target.closest('[data-vch]');
     if (vch) { setVlCh(vch.dataset.vch); renderNotes(); return; }
