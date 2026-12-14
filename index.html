@@ -2630,7 +2630,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if (foot) {
       const up = usParseKst(USAGE.updated);
       const uTxt = up ? `${up.md} ${up.hm}` : String(USAGE.updated || '');
-      foot.textContent = (uTxt ? `갱신 ${uTxt} · ` : '') + '30분마다 맥이 켜져 있을 때 새로 읽어요';
+      foot.textContent = (uTxt ? `갱신 ${uTxt} · ` : '') + '1시간마다 맥이 켜져 있을 때 새로 읽어요';
     }
   }
   document.querySelector('[data-subgo="home:usage"]')?.addEventListener('click', () => renderUsage());
