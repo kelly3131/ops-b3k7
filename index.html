@@ -132,7 +132,17 @@ button{font:inherit;color:inherit}
 /* 배우기 > 바코드랩 SNS 자료 */
 .vacode-index,.vacode-view{display:grid;gap:16px;min-width:0}
 #vacodeFilters{justify-content:flex-start}
-.vacode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.vacode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,365px),1fr));gap:10px}
+.vacode-list .nitem{display:flex;align-items:center;gap:12px;padding:10px}
+.vacode-thumb{flex:none;width:120px;aspect-ratio:8/5;object-fit:cover;border-radius:var(--r-s);background:var(--soft)}
+.vacode-caption{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.vacode-caption b{font-size:var(--fs-l);word-break:keep-all}
+.vacode-caption small{-webkit-line-clamp:1}
+@media(max-width:520px){
+  .vacode-list .nitem{gap:9px;padding:8px}
+  .vacode-thumb{width:min(88px,30%)}
+  .vacode-caption small{display:none}
+}
 .vacode-list .empty{grid-column:1/-1}
 .vacode-view{scroll-margin-top:82px}
 .vacode-view>[data-vacode-back]{justify-self:start}
@@ -4796,8 +4806,10 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       $('vacodeCount').textContent = `${visible.length.toLocaleString('ko-KR')}개${visible.length !== items.length ? ` / 전체 ${items.length.toLocaleString('ko-KR')}개` : ''}`;
       const empty = items.length ? '검색 조건에 맞는 자료가 없어요.' : '아직 저장한 SNS 자료가 없어요.';
       list.innerHTML = visible.map((item, index) => `<button class="nitem" type="button" data-vacode-index="${index}">
+          ${item.thumbnail?.startsWith('data:image/webp;base64,') ? `<img class="vacode-thumb" src="${esc(item.thumbnail)}" width="120" loading="lazy" decoding="async" alt="">` : ''}
+          <span class="vacode-caption">
           <span class="nk">${esc([item.creator, ...(item.platforms || [])].filter(Boolean).join(' · '))}</span>
-          <b>${esc(item.title)}</b>${item.summary ? `<small>${esc(item.summary)}</small>` : ''}</button>`).join('') || `<div class="empty">${empty}</div>`;
+          <b>${esc(item.title)}</b>${item.summary ? `<small>${esc(item.summary)}</small>` : ''}</span></button>`).join('') || `<div class="empty">${empty}</div>`;
     }
 
     function showIndex(){
