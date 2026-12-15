@@ -127,11 +127,39 @@ button{font:inherit;color:inherit}
 .gcfiles li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-m)}
 .gcfiles b{font-weight:500;overflow-wrap:anywhere}.gcfiles .num{color:var(--muted);font-size:var(--fs-s)}
 .gcfiles small{grid-column:1/-1;color:var(--faint);font-size:var(--fs-s);overflow-wrap:anywhere}
-#vacodeFilters{justify-content:flex-start}
-#vacodeView p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-#vacodeView section{display:grid;gap:6px}
 @media (max-width:700px){.study{grid-template-columns:minmax(0,1fr)}.nview{border-left:0;padding-left:0}
   .study.open .nlist{display:none}.study:not(.open) .nview{display:none}.nback{display:inline-flex}}
+/* 배우기 > 바코드랩 SNS 자료 */
+.vacode-index,.vacode-view{display:grid;gap:16px;min-width:0}
+#vacodeFilters{justify-content:flex-start}
+.vacode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.vacode-list .empty{grid-column:1/-1}
+.vacode-view{scroll-margin-top:82px}
+.vacode-view>[data-vacode-back]{justify-self:start}
+.vacode-layout{display:grid;grid-template-columns:minmax(0,72ch);grid-template-areas:"header" "reader";justify-content:center;align-items:start;gap:22px}
+.vacode-layout:has(.vacode-outline){grid-template-columns:minmax(140px,200px) minmax(0,72ch);grid-template-areas:"outline header" "outline reader"}
+.vacode-outline{grid-area:outline;display:grid;gap:8px;position:sticky;top:72px;padding:12px;border-left:2px solid var(--acc);background:var(--soft);max-height:calc(100dvh - 90px);overflow:auto}
+.vacode-outline ul{display:grid;gap:4px;padding:0;margin:0;list-style:none}
+.vacode-outline b,.vacode-outline button{font-size:var(--fs-m)}
+.vacode-outline button{width:100%;min-height:32px;padding:5px 8px;border:0;border-radius:var(--r-s);background:none;color:var(--acct);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.vacode-outline button:hover{background:var(--accs)}
+.vacode-reader{grid-area:reader;display:grid;gap:18px;min-width:0}
+.vacode-reader-head{grid-area:header}
+.vacode-reader-head,.vacode-reader section{display:grid;gap:8px;min-width:0}
+.vacode-reader-head :is(h3,p),.vacode-reader :is(h4,p){margin:0;overflow-wrap:anywhere}
+.vacode-reader-head h3{font-size:var(--fs-d);line-height:1.35}
+.vacode-reader h4{font-size:var(--fs-base);font-weight:700}
+.vacode-reader h4{scroll-margin-top:82px}
+.vacode-reader-head p,.vacode-reader p{line-height:1.65;white-space:pre-wrap}
+.vacode-reader section,.vacode-reader footer{border-top:1px solid var(--line);padding-top:14px}
+.vacode-copy{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--soft)}
+.vacode-copy .row{justify-content:space-between}
+.vacode-attachments{margin:0;padding-inline-start:20px;overflow-wrap:anywhere}
+@media (max-width:700px){
+  .vacode-layout:has(.vacode-outline){grid-template-columns:minmax(0,1fr);grid-template-areas:"header" "outline" "reader"}
+  .vacode-outline{position:static;max-height:none}
+  .vacode-reader-head h3{font-size:var(--fs-h)}
+}
 /* 2026-10-10 사용자 댓글: 분석 의견의 표가 휴대폰에서 영역을 넘지 않게(카드 안에서만 옆으로 밀림, 글자는 줄바꿈) */
 #anList{grid-template-columns:minmax(0,1fr)}#anList>article{min-width:0;max-width:100%;overflow:hidden}#anList .md{max-width:100%;min-width:0}#anList .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}#anList .md table{display:table;width:100%}#anList .md th,#anList .md td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;vertical-align:top}
 @media (max-width:700px){#anList>article{padding:14px 12px!important}#anList .md table{min-width:430px;font-size:var(--fs-m)}#anList .md th,#anList .md td{padding:6px 6px}}
@@ -1697,18 +1725,18 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <div class="study" id="goniBox"><div class="nlist" id="goniList"><div class="empty">불러오는 중이에요.</div></div><div class="nview" id="goniView"></div></div>
     </section>
 
-    <section class="wide" aria-labelledby="s-vacode" data-panel="study" data-sub="study:vacode" hidden>
-      <div class="wh"><h2 id="s-vacode">바코드랩 SNS 학습자료</h2><span class="muted" id="vacodeCaptured"></span></div>
-      <div class="ncrow" id="vacodeFilters" role="search" aria-label="바코드랩 자료 찾기">
-        <input class="nsearch" type="search" id="vacodeQuery" aria-label="바코드랩 자료 검색" placeholder="제목·제작자·내용 검색">
-        <select class="nsearch" id="vacodePlatform" aria-label="플랫폼"><option value="">전체 플랫폼</option></select>
-        <select class="nsearch" id="vacodeCategory" aria-label="카테고리"><option value="">전체 카테고리</option></select>
+    <section class="wide" id="vacodeCatalog" aria-label="바코드랩 SNS 학습자료" data-panel="study" data-sub="study:vacode" hidden>
+      <div class="vacode-index" id="vacodeIndex">
+        <div class="wh"><h2>바코드랩 SNS 학습자료</h2><span class="muted" id="vacodeCaptured"></span></div>
+        <div class="ncrow" id="vacodeFilters" role="search" aria-label="바코드랩 자료 찾기">
+          <input class="nsearch" type="search" id="vacodeQuery" aria-label="바코드랩 자료 검색" placeholder="제목·제작자·내용 검색">
+          <select class="nsearch" id="vacodePlatform" aria-label="플랫폼"><option value="">전체 플랫폼</option></select>
+          <select class="nsearch" id="vacodeCategory" aria-label="카테고리"><option value="">전체 카테고리</option></select>
+        </div>
+        <p class="lead" id="vacodeCount" role="status"></p>
+        <div class="vacode-list" id="vacodeList" aria-label="저장한 SNS 자료"><div class="empty">저장한 자료를 불러오는 중이에요.</div></div>
       </div>
-      <p class="lead" id="vacodeCount" role="status"></p>
-      <div class="study" id="vacodeBox">
-        <div class="nlist" id="vacodeList" aria-label="저장한 SNS 자료"><div class="empty">저장한 자료를 불러오는 중이에요.</div></div>
-        <div class="nview" id="vacodeView"></div>
-      </div>
+      <article class="vacode-view" id="vacodeView" aria-labelledby="vacodeTitle" hidden></article>
     </section>
 
   <!-- 2026-11-03 사용자: 블로그마다 카테고리·포스팅 규칙·벤치마킹을 보는 대메뉴. 내용은 db docs/blog-setup -->
@@ -4693,11 +4721,10 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     const query = $('vacodeQuery');
     const platform = $('vacodePlatform');
     const category = $('vacodeCategory');
-    const box = $('vacodeBox');
+    const index = $('vacodeIndex');
     const list = $('vacodeList');
     const view = $('vacodeView');
-    const narrow = matchMedia('(max-width:700px)');
-    let items = [], visible = [], selected = null;
+    let items = [], visible = [], selected = null, listScrollY = 0;
 
     function updateOptions(select, key, label){
       const value = select.value;
@@ -4706,25 +4733,54 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       select.value = labels.includes(value) ? value : '';
     }
 
-    function renderDetail(){
-      const item = selected || (narrow.matches ? null : visible[0]);
-      box.classList.toggle('open', Boolean(selected));
-      list.querySelectorAll('[data-vacode-index]').forEach((button, index) => {
-        if (visible[index] === item) button.setAttribute('aria-current', 'true');
-        else button.removeAttribute('aria-current');
-      });
-      if (!item) { view.innerHTML = ''; return; }
+    function sourceUrl(value){
+      const url = URL.canParse(value) ? new URL(value) : null;
+      if (url?.origin !== 'https://vacode.kr' || url.username || url.password || !url.pathname.startsWith('/learn/')) return '';
+      return url.origin + url.pathname;
+    }
 
+    function noteUrl(value){
+      const url = URL.canParse(value) ? new URL(value) : null;
+      if (url?.protocol !== 'obsidian:' || url.host !== 'open' || url.username || url.password || url.pathname || url.hash) return '';
+      if ([...url.searchParams].length !== 2 || url.searchParams.get('vault')?.normalize('NFC') !== '업무용') return '';
+      const file = url.searchParams.get('file')?.normalize('NFC') || '';
+      const [path, section, extra] = file.split('#');
+      if (extra !== undefined || (section !== undefined && section !== '다운로드')) return '';
+      const prefix = 'Naver_Blog_Astra/참고자료/바코드랩_SNS/자료/';
+      if (!path.startsWith(prefix) || !/^[^/\\\s][^/\\\r\n]*\.md$/.test(path.slice(prefix.length))) return '';
+      return url.href;
+    }
+
+    function renderDetail(item){
       const blocks = (item.details || []).filter(block => block.text);
+      const attachments = (item.attachments || []).filter(file => file.label).map(file => ({label: file.label, url: noteUrl(file.noteUrl)}));
       const metadata = [item.creator, ...(item.platforms || []), ...(item.categories || []), item.access].filter(Boolean);
-      const source = String(item.url || '').startsWith('https://vacode.kr/learn/') ? item.url : '';
-      view.innerHTML = `<button class="sb nback" type="button" data-vacode-back>← 목록</button>
-        <h3 id="vacodeTitle" tabindex="-1">${esc(item.title)}</h3>
-        <div class="docmeta">${metadata.map(text => `<span>${esc(text)}</span>`).join('')}${source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>` : ''}</div>
-        ${(item.tags || []).length ? `<div class="nchips">${item.tags.map(tag => `<span class="pill">${esc(tag)}</span>`).join('')}</div>` : ''}
-        ${item.summary ? `<p>${esc(item.summary)}</p>` : ''}
-        ${blocks.map(block => `<section>${block.heading ? `<h4 class="gch">${esc(block.heading)}</h4>` : ''}<p>${esc(block.text)}</p></section>`).join('')}
-        ${!item.summary && !blocks.length ? '<p class="muted">저장된 상세 내용이 없어요.</p>' : ''}`;
+      const source = sourceUrl(item.url);
+      const note = noteUrl(item.localNoteUrl);
+      const commonAttachment = attachments.length > 1 && attachments.every(file => file.url === attachments[0].url) ? attachments[0].url : '';
+      const outline = blocks.flatMap((block, position) => block.heading ? [{id: `vacodeHeading${position}`, label: block.heading}] : []);
+      if (attachments.length) outline.push({id: 'vacodeAttachments', label: '첨부 자료'});
+      view.innerHTML = `<button class="sb" type="button" data-vacode-back>← 목록으로</button>
+        <div class="vacode-layout">
+          <header class="vacode-reader-head">
+            <h3 id="vacodeTitle" tabindex="-1">${esc(item.title)}</h3>
+            <div class="docmeta">${metadata.map(text => `<span>${esc(text)}</span>`).join('')}${note ? `<a href="${esc(note)}">Obsidian 노트 열기</a>` : ''}</div>
+            ${(item.tags || []).length ? `<div class="nchips">${item.tags.map(tag => `<span class="pill">${esc(tag)}</span>`).join('')}</div>` : ''}
+            ${item.summary ? `<p>${esc(item.summary)}</p>` : ''}
+          </header>
+          ${outline.length ? `<nav class="vacode-outline" aria-label="자료 목차"><b>목차</b><ul>${outline.map(entry =>
+            `<li><button type="button" data-vacode-jump="${entry.id}">${esc(entry.label)}</button></li>`).join('')}</ul></nav>` : ''}
+          <div class="vacode-reader">
+            ${blocks.map((block, position) => `<section>${block.heading ? `<h4 id="vacodeHeading${position}" tabindex="-1">${esc(block.heading)}</h4>` : ''}
+              ${block.copyable === true ? `<div class="vacode-copy"><div class="row"><button class="sb" type="button" data-vacode-copy aria-label="${esc(block.heading ? `${block.heading} 복사` : '텍스트 복사')}">복사</button><span class="saved" role="status"></span></div><p>${esc(block.text)}</p></div>` : `<p>${esc(block.text)}</p>`}</section>`).join('')}
+            ${attachments.length ? `<section><h4 id="vacodeAttachments" tabindex="-1">첨부 자료</h4><ul class="vacode-attachments">${attachments.map(file =>
+              `<li>${file.url && !commonAttachment ? `<a href="${esc(file.url)}">${esc(file.label)}</a>` : esc(file.label)}</li>`).join('')}</ul>${commonAttachment ? `<p><a href="${esc(commonAttachment)}">Obsidian에서 첨부 열기</a></p>` : ''}</section>` : ''}
+            ${!item.summary && !blocks.length && !attachments.length ? '<p class="muted">저장된 상세 내용이 없어요.</p>' : ''}
+            ${source ? `<footer class="docmeta"><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">출처 ↗</a></footer>` : ''}
+          </div>
+        </div>`;
+      index.hidden = true;
+      view.hidden = false;
     }
 
     function renderList(){
@@ -4733,34 +4789,70 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
         if (platform.value && !item.platforms?.includes(platform.value)) return false;
         if (category.value && !item.categories?.includes(category.value)) return false;
         if (!terms.length) return true;
-        const text = [item.title, item.creator, item.summary, ...(item.tags || []),
+        const text = [item.title, item.creator, item.summary, ...(item.tags || []), ...(item.attachments || []).map(file => file.label),
           ...(item.details || []).flatMap(block => [block.heading, block.text])].join(' ').normalize('NFC').toLocaleLowerCase();
         return terms.every(term => text.includes(term));
       });
-      if (!visible.includes(selected)) selected = null;
       $('vacodeCount').textContent = `${visible.length.toLocaleString('ko-KR')}개${visible.length !== items.length ? ` / 전체 ${items.length.toLocaleString('ko-KR')}개` : ''}`;
       const empty = items.length ? '검색 조건에 맞는 자료가 없어요.' : '아직 저장한 SNS 자료가 없어요.';
       list.innerHTML = visible.map((item, index) => `<button class="nitem" type="button" data-vacode-index="${index}">
           <span class="nk">${esc([item.creator, ...(item.platforms || [])].filter(Boolean).join(' · '))}</span>
           <b>${esc(item.title)}</b>${item.summary ? `<small>${esc(item.summary)}</small>` : ''}</button>`).join('') || `<div class="empty">${empty}</div>`;
-      renderDetail();
     }
 
-    const applyFilters = () => { selected = null; renderList(); };
-    filters.addEventListener('input', applyFilters);
-    narrow.addEventListener('change', renderDetail);
-    box.addEventListener('click', e => {
+    function showIndex(){
+      selected = null;
+      view.hidden = true;
+      view.replaceChildren();
+      index.hidden = false;
+    }
+
+    async function copyBlock(button){
+      const block = button.closest('.vacode-copy');
+      const text = block.querySelector('p');
+      const status = block.querySelector('[role="status"]');
+      try {
+        await navigator.clipboard.writeText(text.textContent);
+        status.textContent = '복사했어요.';
+      } catch (err) {
+        const selection = window.getSelection();
+        if (!selection) { status.textContent = '텍스트를 선택해 복사하세요.'; return; }
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = '텍스트를 선택했어요. 키보드로 복사하세요.';
+      }
+    }
+
+    query.addEventListener('input', renderList);
+    filters.addEventListener('change', e => { if (e.target !== query) renderList(); });
+    $('vacodeCatalog').addEventListener('click', e => {
       const button = e.target.closest('[data-vacode-index]');
       if (button) {
+        listScrollY = window.scrollY;
         selected = visible[Number(button.dataset.vacodeIndex)];
-        renderDetail();
-        $('vacodeTitle')?.focus();
-      } else if (e.target.closest('[data-vacode-back]')) {
-        const index = visible.indexOf(selected);
-        selected = null;
-        renderDetail();
-        list.querySelector(`[data-vacode-index="${index}"]`)?.focus();
+        renderDetail(selected);
+        view.scrollIntoView({block: 'start'});
+        $('vacodeTitle').focus({preventScroll: true});
+        return;
       }
+      if (e.target.closest('[data-vacode-back]')) {
+        const position = visible.indexOf(selected);
+        showIndex();
+        window.scrollTo(0, listScrollY);
+        (list.querySelector(`[data-vacode-index="${position}"]`) || query).focus({preventScroll: true});
+        return;
+      }
+      const jump = e.target.closest('[data-vacode-jump]');
+      if (jump) {
+        const heading = $(jump.dataset.vacodeJump);
+        heading.scrollIntoView({block: 'start'});
+        heading.focus({preventScroll: true});
+        return;
+      }
+      const copy = e.target.closest('[data-vacode-copy]');
+      if (copy) copyBlock(copy);
     });
 
     return {
@@ -4772,6 +4864,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
         updateOptions(platform, 'platforms', '전체 플랫폼');
         updateOptions(category, 'categories', '전체 카테고리');
         renderList();
+        if (visible.includes(selected)) renderDetail(selected);
+        else showIndex();
       },
     };
   })();
