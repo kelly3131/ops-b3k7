@@ -1081,6 +1081,7 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 /* 2026-12-10 메뉴 정리: 묶음 아래 둘째 줄 탭(.sub2) · '오늘' 맨 위 답할 것 띠 · 탭·폰 막대 안 숫자 */
 .tabs.sub2{margin-top:-8px}
 .tabs.sub2 .tab{font-size:var(--fs-s);padding:5px 12px;font-weight:500;background:transparent}
+.tabs.sub2 .tab[aria-selected="true"]{background:var(--accs);color:var(--acct);border-color:transparent}
 .tab .cnt{font-size:var(--fs-chip);font-weight:700;background:var(--btn);color:var(--btn-fg);padding:0 7px;border-radius:var(--r-s);line-height:18px;margin-left:6px;display:inline-block}
 .tabbar .cnt{position:absolute;top:3px;left:calc(50% + 8px);font-size:var(--fs-xs);font-weight:700;background:var(--btn);color:var(--btn-fg);padding:0 6px;border-radius:var(--r-s);line-height:16px}
 .askbar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:var(--fs-l);color:var(--ink);padding:12px 16px;border-radius:var(--r-card);border:1px solid var(--edge);background:var(--soft);cursor:pointer}
@@ -1156,10 +1157,14 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .uchip.u-yt{background:var(--t4);color:var(--k4);border-color:color-mix(in srgb,var(--k4) 24%,transparent)}
 .uchip.u-reels{background:var(--t3);color:var(--k3);border-color:color-mix(in srgb,var(--k3) 24%,transparent)}
 .uchip.u-ai{background:var(--t2);color:var(--k2);border-color:color-mix(in srgb,var(--k2) 24%,transparent)}
+.uchip.u-threads{background:var(--t5);color:var(--k5);border-color:color-mix(in srgb,var(--k5) 24%,transparent)}
+.uchip.u-ig{background:var(--t7);color:var(--k7);border-color:color-mix(in srgb,var(--k7) 24%,transparent)}
+.uchip.u-tt{background:var(--t8);color:var(--k8);border-color:color-mix(in srgb,var(--k8) 24%,transparent)}
+.uchip.u-daum{background:var(--t6);color:var(--k6);border-color:color-mix(in srgb,var(--k6) 24%,transparent)}
 .nwchs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .nwch{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-m);color:var(--ink2);cursor:pointer;white-space:nowrap}
 .nwch input{margin:0;accent-color:var(--acc)}
-@media (max-width:700px){.useg{width:100%}.uchip{font-size:var(--fs-xs)}}
+@media (max-width:700px){.useg{width:100%}.uchip{font-size:var(--fs-xs)}#benchTags{flex-wrap:nowrap;overflow-x:auto;margin-inline:0;padding-inline:0;max-width:100%}}
 .vlview{display:grid;gap:10px;min-width:0}
 .vlview h3{margin:0;font-size:var(--fs-h);line-height:1.35}
 .vlview h3 .vlno{font-size:var(--fs-m);vertical-align:2px}
@@ -1728,8 +1733,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
 
     <section class="wide" aria-labelledby="s-bench" data-panel="study" data-sub="study:bench" hidden>
       <div class="wh"><h2 id="s-bench">벤치마킹</h2><span class="muted" id="benchCount"></span></div>
-      <p class="lead">참고할 블로그를 모아 두는 곳이에요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="태그로 골라 보고, 우리 규칙에 가져온 것은 '가져온 것'에 적어요.">?</span></p>
-      <div class="tabs" id="benchTags" role="group" aria-label="태그 고르기"></div>
+      <p class="lead">참고할 블로그·유튜브 쇼츠·스레드 등 여러 SNS 채널을 모아 두는 곳이에요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="위 줄에서 SNS·채널을 고르고, 아래 세부 태그로 주제를 좁혀 볼 수 있어요. 우리 규칙에 가져온 것은 '가져온 것'에 적어요.">?</span></p>
+      <div class="seg vlseg useg" id="benchSns" role="group" aria-label="SNS 고르기"></div>
+      <div class="tabs sub2" id="benchTags" role="group" aria-label="세부 태그 고르기"></div>
       <div class="bgrid" id="benchList"></div>
       <!-- 2026-10-31 사용자: 벤치마킹 탭 안에 '클립 벤치마킹'란. 목록은 아래 CLIP_BENCH에 Claude가 더한다(블로그 BENCH와 따로) -->
       <div class="wh sep"><h2 id="s-clipbench">클립 벤치마킹</h2><span class="muted" id="clipBenchCount"></span></div>
@@ -1955,8 +1961,15 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     /* 2026-12-04 사용자 "파인드앤픽, 에브리데이킷, 모아픽, 블룸데일리, 원데이아이템, 삭제해 어차피 못써. 요약탭에서도 삭제해": 멈춘 새 블로그 5곳을 운영판 목록에서 뺌(data/newblogs.json 기록은 그대로) */
     {id:'moodzip81', name:'무드집', ini:'무', key:'var(--k12)', tint:'var(--t12)', goal:1, kinds:{home:0, kw:0, search:1}, addr:'moodzip81', clip:'', bc:'', sales:false, test:['신규 블로그(u8): 집·인테리어·월동 정보글 하루 1편, 임시저장까지만 (11/02부터)']},
   ];
-  /* 벤치마킹(2026-10-23 사용자). tags: 쇼핑커넥트 · 검색용 · 홈판용(없으면 '미정'). took = 우리 규칙에 가져온 것, notes = 본 것 */
+  /* 벤치마킹(2026-10-23 사용자, 2026-12-15 SNS·세부 태그 필터 추가). sns: 네이버 블로그·유튜브 쇼츠·유튜브·스레드·인스타·틱톡·네이버 프리미엄·다음 콘텐츠뷰·워드프레스 등(생략 시 주소·태그로 자동 분류). took = 우리 규칙에 가져온 것, notes = 본 것 */
   const BENCH = [
+    /* 2026-12-15 사용자: "https://www.youtube.com/@staybrokr/shorts 이거 운영판 벤치마킹에 넣어줘. 유튜브 쇼츠 벤치마킹이야." */
+    {name:'스테이브로 | 숙소추천 (유튜브 쇼츠 @staybrokr)', url:'https://www.youtube.com/@staybrokr/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','여행','숙소'], since:'2026-12-15',
+     notes:["사용자 12/15: 유튜브 쇼츠 벤치마킹. 구독자 약 2,710명(2.71천명), 쇼츠 187개(2026-06-24 가입). 채널 소개 '📍저장하고 여행갈 때 꺼내보기 / 🏨 호텔 · 풀빌라 · 오션뷰 / ✨ 가고 싶은 숙소만 모았습니다'",
+            "업로드·길이: 하루 1~2편 꼴(12/11~12/15 5일간 8편), 길이 15~21초의 짧은 숙소·찜질방·료칸·글램핑 소개 쇼츠. 최근 8편 조회수 491~7,348회(후쿠오카 4인 가성비 숙소 7,348회 · 국내 료칸 4,884회 · 일본 크루즈 4,691회)",
+            "제목 꼴: 이모지 1개(♨️·🔥·🌊·🏨·🇯🇵) + 계절·상황 감성 한 줄('추운 겨울엔 이런 곳이 최고!', '장 볼 필요 없이 몸만 가면 되는 국내 료칸!', '70m 온수풀에 사우나까지 있는 역대급 겨울 글램핑!') + 해시태그 5개. 제목에 숙소 이름은 안 씀",
+            "설명란·댓글 꼴: 첫 줄 가격·핵심 후킹('♨️ 5만원대로 즐기는 프라이빗 히노끼탕 호텔!') → 짧은 감성 2줄 → ✔️ 체크리스트 5~6개(가격대·시설·특징) → 📌 주의 2줄 → 해시태그 5개 → 맨 아래 '📍 프로필 링크 N번에서도 확인 가능합니다.' 댓글에도 숙소명 대신 체크리스트 + '📍 숙소 정보는 프로필'",
+            "수익 동선: 숙소 이름을 영상 제목·설명·댓글에서 숨겨 궁금증을 만들고, 채널 프로필 링크(moneying.biz/link/staybro)의 번호별 링크로 넘기는 꼴. 무엇을 가져올지는 아직 안 정함"], took:[]},
     /* 2026-12-10 사용자: "https://blog.naver.com/handstand100/224475629042 이 사람꺼 벤치마킹 탭에 추가해. 투데잇슈랑 무드집 벤치마킹 블로그야. 연예인패션 포스팅." + 같은 주제 우리 글 aiueoaoa2/224508315841과 비교 */
     {name:'나무 위클리 : 연예·스타일 (handstand100)', url:'https://blog.naver.com/handstand100/224475629042', tags:['투데잇슈','무드집','연예인패션'], since:'2026-12-10',
      notes:["사용자 12/10: 투데잇슈(aiueoaoa2)·무드집(moodzip81) 벤치마킹, 연예인 패션 글. 닉네임 '물구나무로세계일주', 소개 '드라마·무대·공항에서 화제가 된 연예 소식과 셀럽 스타일 … 따라 하기 좋은 코디 팁'. 방문자 위젯은 숨김(값 못 읽음)",
@@ -2172,10 +2185,48 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     {name:"'먼작귀 굿즈 구매 후기' 클립", url:'https://naver.me/xy7ROYU8', tags:['네이버 추천검색어'], since:'2026-10-31',
      notes:['네이버 추천검색어 "먼작귀 굿즈 구매 후기"에 뜬 클립', '같은 검색어의 다른 클립은 조회수 50 이하인데 이 클립만 5.2만(사용자가 10/31 본 숫자)'], took:[]},
   ];
-  const benchCard = b => `<article class="bcard"><div class="bt">${b.tags.length ? b.tags.map(t => `<span class="btag">${esc(t)}</span>`).join('') : '<span class="btag none">태그 미정</span>'}<span class="muted" style="font-size:var(--fs-s);margin-left:auto">${esc(ymd(b.since))} 저장</span></div>
+  const benchCard = b => benchCardHtml(b, false);
+  const BENCH_SNS_ORDER = ['네이버 블로그', '유튜브 쇼츠', '유튜브', '스레드', '인스타', '틱톡', '네이버 프리미엄', '다음 콘텐츠뷰', '워드프레스', 'X', '기타'];
+  const benchSnsOf = b => {
+    if (b.sns) return b.sns;
+    const u = String(b.url || '').toLowerCase();
+    const t = Array.isArray(b.tags) ? b.tags : [];
+    if (/youtube\.com\/[^?#]*\/shorts\b|youtube\.com\/shorts\//.test(u) || t.includes('유튜브 쇼츠')) return '유튜브 쇼츠';
+    if (/youtube\.com|youtu\.be/.test(u) || t.includes('유튜브')) return '유튜브';
+    if (/threads\.(com|net)/.test(u) || t.includes('스레드')) return '스레드';
+    if (/instagram\.com/.test(u) || t.includes('인스타') || t.includes('릴스')) return '인스타';
+    if (/tiktok\.com/.test(u) || t.includes('틱톡')) return '틱톡';
+    if (/x\.com|twitter\.com/.test(u) || t.includes('X')) return 'X';
+    if (/contents\.premium\.naver\.com/.test(u) || t.includes('네이버 프리미엄')) return '네이버 프리미엄';
+    if (/v\.daum\.net/.test(u) || t.includes('다음 콘텐츠뷰')) return '다음 콘텐츠뷰';
+    if (/blog\.naver\.com/.test(u)) return '네이버 블로그';
+    if (t.includes('워드프레스')) return '워드프레스';
+    return '기타';
+  };
+  const benchSnsCls = s => s === '네이버 블로그' ? 'u-blog'
+    : (s === '유튜브 쇼츠' || s === '유튜브') ? 'u-yt'
+    : s === '스레드' ? 'u-threads'
+    : s === '인스타' ? 'u-ig'
+    : s === '틱톡' ? 'u-tt'
+    : s === '네이버 프리미엄' ? 'u-ai'
+    : s === '다음 콘텐츠뷰' ? 'u-daum'
+    : s === '워드프레스' ? 'u-reels' : '';
+  const benchSubTags = b => {
+    const sns = benchSnsOf(b);
+    const t = Array.isArray(b.tags) ? b.tags : [];
+    return t.length ? t.filter(x => x !== sns) : ['미정'];
+  };
+  const benchCardHtml = (b, showSns) => {
+    const sns = showSns ? benchSnsOf(b) : '';
+    const rawTags = Array.isArray(b.tags) ? b.tags : [];
+    const sub = showSns ? rawTags.filter(t => t !== sns) : rawTags;
+    const chips = (showSns ? `<span class="uchip ${benchSnsCls(sns)}">${esc(sns)}</span>` : '')
+      + (sub.length ? sub.map(t => `<span class="btag">${esc(t)}</span>`).join('') : (!rawTags.length ? '<span class="btag none">태그 미정</span>' : ''));
+    return `<article class="bcard"><div class="bt">${chips}<span class="muted" style="font-size:var(--fs-s);margin-left:auto">${esc(ymd(b.since))} 저장</span></div>
       <h3>${esc(b.name)}</h3><a class="u" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https:\/\//, ''))}</a>
       ${b.notes.length || b.took.length ? moreBox(`<div class="mgrid">${b.notes.length ? `<div><div class="lbl">본 것</div><ul>${b.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
       ${b.took.length ? `<div><div class="lbl">가져온 것</div><ul>${b.took.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}</div>`, '7.4em') : ''}</article>`;
+  };
   function renderClipBench(){
     const box = $('clipBenchList'); if (!box) return;
     $('clipBenchCount').textContent = CLIP_BENCH.length + '개';
@@ -2190,15 +2241,36 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     {name:'애드버코더 (유튜브)', url:'https://www.youtube.com/@AdverCoder/videos', tags:['유튜브'], since:'2026-11-01', notes:[], took:[]},
     {name:'애드버코더 쇼핑커넥트 클럽', url:'https://advercoder.com/shopping-connect/club', tags:['애드버코더'], since:'2026-11-01', notes:[], took:[]},
   ];
+  let benchSns = 'all';
   let benchTag = 'all';
   function renderBench(){
     const box = $('benchList'); if (!box) return;
-    const tags = [...new Set(BENCH.flatMap(b => b.tags.length ? b.tags : ['미정']))];
+    const snsCounts = new Map();
+    BENCH.forEach(b => { const s = benchSnsOf(b); snsCounts.set(s, (snsCounts.get(s) || 0) + 1); });
+    const snsOrder = BENCH_SNS_ORDER.filter(s => snsCounts.has(s))
+      .concat([...snsCounts.keys()].filter(s => !BENCH_SNS_ORDER.includes(s)));
+    if (benchSns !== 'all' && !snsCounts.has(benchSns)) benchSns = 'all';
+    const snsBar = $('benchSns');
+    if (snsBar) {
+      const snsRows = [['all', '전체', BENCH.length]].concat(snsOrder.map(s => [s, s, snsCounts.get(s)]));
+      snsBar.innerHTML = snsRows.map(([k, l, n]) => `<button type="button" data-bsns="${esc(k)}" aria-pressed="${k === benchSns}">${esc(l)} <span class="num">${n}</span></button>`).join('');
+    }
+    const base = BENCH.filter(b => benchSns === 'all' || benchSnsOf(b) === benchSns)
+      .sort((a, b) => String(b.since || '').localeCompare(String(a.since || '')));
+    const tags = [...new Set(base.flatMap(benchSubTags))];
     if (benchTag !== 'all' && !tags.includes(benchTag)) benchTag = 'all';
-    $('benchTags').innerHTML = [['all', '전체']].concat(tags.map(t => [t, t])).map(([k, l]) => `<button class="tab" type="button" data-btag="${esc(k)}" aria-selected="${k === benchTag}">${esc(l)}</button>`).join('');
-    const list = BENCH.filter(b => benchTag === 'all' || (b.tags.length ? b.tags : ['미정']).includes(benchTag));
-    $('benchCount').textContent = BENCH.length + '곳';
-    box.innerHTML = list.map(benchCard).join('') || '<div class="empty">이 태그에는 아직 없어요.</div>';
+    const tagBar = $('benchTags');
+    if (tagBar) {
+      tagBar.hidden = !tags.length;
+      tagBar.innerHTML = tags.length
+        ? [['all', '전체']].concat(tags.map(t => [t, t])).map(([k, l]) => `<button class="tab" type="button" data-btag="${esc(k)}" aria-selected="${k === benchTag}">${esc(l)}</button>`).join('')
+        : '';
+    }
+    const list = base.filter(b => benchTag === 'all' || benchSubTags(b).includes(benchTag));
+    $('benchCount').textContent = (benchSns !== 'all' || benchTag !== 'all')
+      ? `${list.length}곳 / 전체 ${BENCH.length}곳`
+      : `${BENCH.length}곳`;
+    box.innerHTML = list.map(b => benchCardHtml(b, true)).join('') || '<div class="empty">이 조건에 맞는 벤치마킹이 아직 없어요.</div>';
     renderClipBench(); fitSoon();
   }
   /* 주제별 벤치마킹(2026-12-04, 사용자 12/03 "우리가 쓰는 주제를 벤치마킹할 것이 필요하다"). bench_blogs.py로 방문자 수를 읽어 고른 곳.
@@ -5049,6 +5121,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       } catch (err) { w.document.body.innerHTML = '<p style="font:15px sans-serif;padding:24px">불러오지 못했어요: ' + esc(err.code || err.message || String(err)) + '</p>'; }
       return;
     }
+    const bs = e.target.closest('[data-bsns]');
+    if (bs) { benchSns = bs.dataset.bsns; benchTag = 'all'; renderBench(); return; }
     const bt = e.target.closest('[data-btag]');
     if (bt) { benchTag = bt.dataset.btag; renderBench(); return; }
     const nc = e.target.closest('[data-ncat]');
