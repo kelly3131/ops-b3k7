@@ -127,6 +127,9 @@ button{font:inherit;color:inherit}
 .gcfiles li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-m)}
 .gcfiles b{font-weight:500;overflow-wrap:anywhere}.gcfiles .num{color:var(--muted);font-size:var(--fs-s)}
 .gcfiles small{grid-column:1/-1;color:var(--faint);font-size:var(--fs-s);overflow-wrap:anywhere}
+#vacodeFilters{justify-content:flex-start}
+#vacodeView p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#vacodeView section{display:grid;gap:6px}
 @media (max-width:700px){.study{grid-template-columns:minmax(0,1fr)}.nview{border-left:0;padding-left:0}
   .study.open .nlist{display:none}.study:not(.open) .nview{display:none}.nback{display:inline-flex}}
 /* 2026-10-10 사용자 댓글: 분석 의견의 표가 휴대폰에서 영역을 넘지 않게(카드 안에서만 옆으로 밀림, 글자는 줄바꿈) */
@@ -1653,6 +1656,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:bench">벤치마킹</button>
     <!-- 2026-12-11 사용자 "배우기탭에 - '고니카페'라는 탭 만들어서": js/72-goni.js, 자료 gonicafe/all(goni_cafe_export.py) -->
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:goni">고니카페</button>
+    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:vacode">바코드랩 · SNS</button>
     <!-- 2026-12-05 사용자: 유튜브 학습 노트를 로그인 뒤 새 창으로(Firestore pages/youtube) -->
     <button class="tab" type="button" data-ytnote title="유튜브 학습 노트(프롬프트·제작 가이드)를 새 창으로 열어요">유튜브 노트 ↗</button>
   </div>
@@ -1691,6 +1695,20 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <p class="lead">고니 드림 챌린지 카페 글을 카페 메뉴·제목 그대로 모았어요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="글을 누르면 Claude·제미나이가 학습해 정리한 파일과, 카페에서 받아 둔 원본(글·첨부·풀린 압축·영상 자막·캡처) 파일 이름이 나와요. 파일은 옵시디언 업무용 저장소에 있어요.">?</span></p>
       <div class="tabs" id="goniMenus" role="tablist" aria-label="카페 메뉴"></div>
       <div class="study" id="goniBox"><div class="nlist" id="goniList"><div class="empty">불러오는 중이에요.</div></div><div class="nview" id="goniView"></div></div>
+    </section>
+
+    <section class="wide" aria-labelledby="s-vacode" data-panel="study" data-sub="study:vacode" hidden>
+      <div class="wh"><h2 id="s-vacode">바코드랩 SNS 학습자료</h2><span class="muted" id="vacodeCaptured"></span></div>
+      <div class="ncrow" id="vacodeFilters" role="search" aria-label="바코드랩 자료 찾기">
+        <input class="nsearch" type="search" id="vacodeQuery" aria-label="바코드랩 자료 검색" placeholder="제목·제작자·내용 검색">
+        <select class="nsearch" id="vacodePlatform" aria-label="플랫폼"><option value="">전체 플랫폼</option></select>
+        <select class="nsearch" id="vacodeCategory" aria-label="카테고리"><option value="">전체 카테고리</option></select>
+      </div>
+      <p class="lead" id="vacodeCount" role="status"></p>
+      <div class="study" id="vacodeBox">
+        <div class="nlist" id="vacodeList" aria-label="저장한 SNS 자료"><div class="empty">저장한 자료를 불러오는 중이에요.</div></div>
+        <div class="nview" id="vacodeView"></div>
+      </div>
     </section>
 
   <!-- 2026-11-03 사용자: 블로그마다 카테고리·포스팅 규칙·벤치마킹을 보는 대메뉴. 내용은 db docs/blog-setup -->
@@ -4670,6 +4688,94 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     if (a) { goniCur = a.dataset.gart; renderGoni(); if (matchMedia('(max-width:700px)').matches) $('goniBox').scrollIntoView({block: 'start'}); return; }
     if (e.target.closest('[data-gback]')) { goniCur = null; renderGoni(); }
   });
+  const vacodeCatalog = (() => {
+    const filters = $('vacodeFilters');
+    const query = $('vacodeQuery');
+    const platform = $('vacodePlatform');
+    const category = $('vacodeCategory');
+    const box = $('vacodeBox');
+    const list = $('vacodeList');
+    const view = $('vacodeView');
+    const narrow = matchMedia('(max-width:700px)');
+    let items = [], visible = [], selected = null;
+
+    function updateOptions(select, key, label){
+      const value = select.value;
+      const labels = [...new Set(items.flatMap(item => item[key] || []))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ko'));
+      select.replaceChildren(new Option(label, ''), ...labels.map(text => new Option(text, text)));
+      select.value = labels.includes(value) ? value : '';
+    }
+
+    function renderDetail(){
+      const item = selected || (narrow.matches ? null : visible[0]);
+      box.classList.toggle('open', Boolean(selected));
+      list.querySelectorAll('[data-vacode-index]').forEach((button, index) => {
+        if (visible[index] === item) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      if (!item) { view.innerHTML = ''; return; }
+
+      const blocks = (item.details || []).filter(block => block.text);
+      const metadata = [item.creator, ...(item.platforms || []), ...(item.categories || []), item.access].filter(Boolean);
+      const source = String(item.url || '').startsWith('https://vacode.kr/learn/') ? item.url : '';
+      view.innerHTML = `<button class="sb nback" type="button" data-vacode-back>← 목록</button>
+        <h3 id="vacodeTitle" tabindex="-1">${esc(item.title)}</h3>
+        <div class="docmeta">${metadata.map(text => `<span>${esc(text)}</span>`).join('')}${source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>` : ''}</div>
+        ${(item.tags || []).length ? `<div class="nchips">${item.tags.map(tag => `<span class="pill">${esc(tag)}</span>`).join('')}</div>` : ''}
+        ${item.summary ? `<p>${esc(item.summary)}</p>` : ''}
+        ${blocks.map(block => `<section>${block.heading ? `<h4 class="gch">${esc(block.heading)}</h4>` : ''}<p>${esc(block.text)}</p></section>`).join('')}
+        ${!item.summary && !blocks.length ? '<p class="muted">저장된 상세 내용이 없어요.</p>' : ''}`;
+    }
+
+    function renderList(){
+      const terms = query.value.normalize('NFC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      visible = items.filter(item => {
+        if (platform.value && !item.platforms?.includes(platform.value)) return false;
+        if (category.value && !item.categories?.includes(category.value)) return false;
+        if (!terms.length) return true;
+        const text = [item.title, item.creator, item.summary, ...(item.tags || []),
+          ...(item.details || []).flatMap(block => [block.heading, block.text])].join(' ').normalize('NFC').toLocaleLowerCase();
+        return terms.every(term => text.includes(term));
+      });
+      if (!visible.includes(selected)) selected = null;
+      $('vacodeCount').textContent = `${visible.length.toLocaleString('ko-KR')}개${visible.length !== items.length ? ` / 전체 ${items.length.toLocaleString('ko-KR')}개` : ''}`;
+      const empty = items.length ? '검색 조건에 맞는 자료가 없어요.' : '아직 저장한 SNS 자료가 없어요.';
+      list.innerHTML = visible.map((item, index) => `<button class="nitem" type="button" data-vacode-index="${index}">
+          <span class="nk">${esc([item.creator, ...(item.platforms || [])].filter(Boolean).join(' · '))}</span>
+          <b>${esc(item.title)}</b>${item.summary ? `<small>${esc(item.summary)}</small>` : ''}</button>`).join('') || `<div class="empty">${empty}</div>`;
+      renderDetail();
+    }
+
+    const applyFilters = () => { selected = null; renderList(); };
+    filters.addEventListener('input', applyFilters);
+    narrow.addEventListener('change', renderDetail);
+    box.addEventListener('click', e => {
+      const button = e.target.closest('[data-vacode-index]');
+      if (button) {
+        selected = visible[Number(button.dataset.vacodeIndex)];
+        renderDetail();
+        $('vacodeTitle')?.focus();
+      } else if (e.target.closest('[data-vacode-back]')) {
+        const index = visible.indexOf(selected);
+        selected = null;
+        renderDetail();
+        list.querySelector(`[data-vacode-index="${index}"]`)?.focus();
+      }
+    });
+
+    return {
+      load(data){
+        const selectedUrl = selected?.url;
+        items = (data?.items || []).filter(item => item.title);
+        selected = selectedUrl ? items.find(item => item.url === selectedUrl) : null;
+        $('vacodeCaptured').textContent = data?.capturedAt ? `${String(data.capturedAt).slice(0, 10)} 저장` : '';
+        updateOptions(platform, 'platforms', '전체 플랫폼');
+        updateOptions(category, 'categories', '전체 카테고리');
+        renderList();
+      },
+    };
+  })();
+
   document.addEventListener('click', async (e) => {
     /* 더 보기/접기(2026-11-12): 아래 저장 버튼 처리보다 먼저 받아 끝낸다. 다른 누름(탭 바꾸기 등) 뒤에는 새로 보이게 된 상자를 다시 잰다 */
     const mt = e.target.closest('[data-moretog]');
@@ -4823,6 +4929,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     db.collection('missing').onSnapshot(s => { MISS = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderMiss(); });
     /* 2026-12-11 배우기 > 고니카페(goni_cafe_export.py) */
     db.collection('gonicafe').onSnapshot(s => { GONI = s.docs.map(d => d.data()).find(d => d && d.menus) || null; renderGoni(); });
+    db.collection('snslearn').onSnapshot(s => vacodeCatalog.load(s.docs.find(d => d.id === 'all')?.data()));
     db.collection('kwspot').onSnapshot(s => { KWS = s.docs.map(d => d.data()).filter(d => d && d.picks); renderKwspot(); });
   })();
 })();
