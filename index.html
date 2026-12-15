@@ -1315,7 +1315,6 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
   <div class="tabs" data-panel="home" data-subbar="home" role="tablist" aria-label="오늘 보기">
     <button class="tab" role="tab" type="button" aria-selected="true" data-subgo="home:main">현황판</button>
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:rsv">예약<span class="cnt num" id="navNb" hidden></span></button>
-    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:usage">사용량</button>
   </div>
   <button type="button" class="askbar" id="homeAsk" data-panel="home" data-sub="home:main" data-go="reply" hidden></button>
   <div data-panel="home" data-sub="home:main" style="display:grid;gap:18px">
@@ -1394,11 +1393,6 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 예약을 마치면 그 회차가 자동으로 이 화면을 고쳐요">?</span></p></div>
   </section>
 
-  <section class="wide" aria-labelledby="s-usage" data-panel="home" data-sub="home:usage" hidden>
-    <div class="wh"><h2 id="s-usage">주간 사용량</h2></div>
-    <div id="usageBox" class="us-list"><div class="empty">사용량을 불러오는 중이에요.</div></div>
-    <p class="foot num" id="usageFoot"></p>
-  </section>
 
   <!-- 2026-11-13 사용자 댓글 "'글별조회'메뉴 안에 탭으로 넣어": 게시글 누락 체크를 요약에서 글별 조회 메뉴의 두 번째 탭으로 옮김 -->
   <div data-panel="posts" hidden style="display:grid;gap:18px">
@@ -1752,9 +1746,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   <!-- 2026-11-03 사용자: 블로그마다 카테고리·포스팅 규칙·벤치마킹을 보는 대메뉴. 내용은 db docs/blog-setup -->
   <!-- 2026-11-13 사용자 댓글 "'블로그 설정'메뉴에 탭으로 넣어 '제미 계정'으로": 요약 맨 위 '꼭 기억할 것'(notices 컬렉션)을 블로그 설정의 '제미 계정' 탭으로 옮김 -->
   <div id="setup" data-panel="setup" hidden style="display:grid;gap:18px">
-    <!-- 2026-12-10 메뉴 정리: 탭 9개를 3묶음으로(규칙 · 기록 · 자동화 소개). 묶음을 누르면 그 안의 탭만 아래 줄에(js/42 ST_GRP) -->
     <div class="tabs" id="setupGrp" role="tablist" aria-label="설정·기록 묶음">
-      <button class="tab" role="tab" type="button" aria-selected="true" data-stgrp="rule">규칙</button>
+      <button class="tab" role="tab" type="button" aria-selected="true" data-stgrp="usage">사용량</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="rule">규칙</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="log">기록</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="auto">자동화 소개</button>
     </div>
@@ -1767,6 +1761,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="chg">변경 기록</button>
       <!-- 2026-11-21 사용자 "업데이트 패치기록같은거 … 탭하나 만들어서 업데이트할때마다 거기에도 기록해줘", "버전기록말이야": 자료 db docs/version_log(python3 version_log.py add), 그리는 곳 js/70-study.js renderDocs -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="ver">버전 기록</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="accounts">계정</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="gemi">계정 정지</button>
       <!-- 2026-12-03 사용자 "운영판 블로그설정에 너를 소개하는 란을 만들어. 다른애들도 만들거야": 자료 board/testdata/docs/agents.json(docs/agents)의 agents 목록, 그리는 곳 js/70-study.js renderAgents -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="agents">에이전트 소개</button>
@@ -1776,6 +1771,18 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="scripts">스크립트 소개</button>
       <!-- 2026-12-04 사용자 "블로그설정쪽에 각 시간회차마다 네가 무슨일하는지 적어놔. 변경되면 변경된거 업데이트해": 자료 docs/routine_board(routine_board.py가 data/routine_plan.json의 desc·naver로 만듦), 그리는 곳 js/70-study.js renderRoutine -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="routine">회차 표</button>
+    </div>
+    <section class="wide" data-stsubp="usage" hidden aria-labelledby="s-usage">
+      <div class="wh"><h2 id="s-usage">주간 사용량</h2></div>
+      <div id="usageBox" class="us-list"><div class="empty">사용량을 불러오는 중이에요.</div></div>
+      <p class="foot num" id="usageFoot"></p>
+    </section>
+    <div data-stsubp="accounts" hidden style="display:grid;gap:14px">
+      <div class="tabs" id="accountProviders" role="tablist" aria-label="서비스별 계정"></div>
+      <section class="wide" id="accountPanel" role="tabpanel">
+        <div class="wh"><h2 id="accountTitle">등록 계정</h2><span class="muted num" id="accountCount"></span></div>
+        <div id="accountRows"><div class="empty">계정을 불러오는 중이에요.</div></div>
+      </section>
     </div>
     <section class="wide" data-stsubp="routine" hidden aria-labelledby="s-routine">
       <div class="wh"><h2 id="s-routine">회차 표</h2><span class="muted" id="routineUpd"></span></div>
@@ -2632,7 +2639,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   $('drDay').addEventListener('click', () => drModeSet('day'));
   $('daySum').addEventListener('click', e => { const b = e.target.closest('[data-drb]'); if (!b) return; DRBLOG = b.dataset.drb; renderDayRev(); });
   drModeSet(DRMODE, false); /* 처음엔 단추만 맞춤: kst 같은 뒤 조각의 함수가 아직 없고, 자료가 오면 renderGoals가 그린다 */
-  /* 2026-12-14 오늘 > 사용량 탭: GPT(코덱스)·제미나이·클로드 주간/5시간 사용량(usage/all, usage_board.py). */
+  /* 설정·기록 > 사용량 (usage/all, usage_board.py) */
   let USAGE = null;
   function usParseKst(s){
     const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(s || ''));
@@ -2707,7 +2714,6 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       foot.textContent = (uTxt ? `갱신 ${uTxt} · ` : '') + '1시간마다 맥이 켜져 있을 때 새로 읽어요';
     }
   }
-  document.querySelector('[data-subgo="home:usage"]')?.addEventListener('click', () => renderUsage());
   /* 2026-11-16 사용자 "지금 이 그래프랑, 그래프 탭에있는 그래프에.. 쇼핑커넥트에 있는 조회기간 설정과 같이 만들어줘".
      쇼핑커넥트 판매 실적 화면의 '조회 기간 설정'과 같은 모양: [최근 30일][전체 누적][직접 선택] · 기간 [시작일] ~ [끝일] · [조회하기][초기화].
      기간 버튼이나 날짜를 바꾼 뒤 '조회하기'를 눌러야 그래프가 바뀌어요(쇼핑커넥트와 같음). '초기화' = 최근 30일. 고른 기간은 이 브라우저에 기억.
@@ -3600,11 +3606,12 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     box.innerHTML = rows.length ? `<table class="mtbl"><thead><tr><th>발행</th><th>제목</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`
       : `<div class="empty">${missF === 'all' ? '그 기간에 확인한 글이 없어요.' : '그 기간에 누락된 글이 없어요.'}</div>`;
   }
-  /* 2026-12-10 메뉴 정리: 탭을 3묶음으로(규칙 · 기록 · 자동화 소개). 묶음 줄(#setupGrp) 아래에는 그 묶음의 탭만 보인다 */
-  const ST_GRP = {setup: 'rule', guide: 'rule', now: 'rule', chg: 'log', ver: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
+  const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', now: 'rule', chg: 'log', ver: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
   const stLast = {};
   function showStsub(k){
     const g = ST_GRP[k] || 'rule'; stLast[g] = k;
+    $('setupSub').hidden = g === 'usage';
+    if (g === 'usage') renderUsage();
     document.querySelectorAll('[data-stgrp]').forEach(b => b.setAttribute('aria-selected', b.dataset.stgrp === g));
     document.querySelectorAll('[data-stsub]').forEach(b => { b.hidden = (ST_GRP[b.dataset.stsub] || 'rule') !== g; });
     document.querySelectorAll('[data-stsub]').forEach(b => b.setAttribute('aria-selected', b.dataset.stsub === k));
@@ -3614,8 +3621,9 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   $('setupSub').addEventListener('click', e => { const b = e.target.closest('[data-stsub]'); if (b) showStsub(b.dataset.stsub); });
   /* 묶음을 누르면 그 묶음에서 마지막에 보던 탭(없으면 첫 탭)을 누른 것과 같게 */
   $('setupGrp').addEventListener('click', e => { const b = e.target.closest('[data-stgrp]'); if (!b) return; const g = b.dataset.stgrp;
+    if (g === 'usage') return showStsub('usage');
     const t = document.querySelector('[data-stsub="' + (stLast[g] || Object.keys(ST_GRP).find(k => ST_GRP[k] === g)) + '"]'); if (t) t.click(); });
-  { let k = null; try { k = localStorage.getItem('board.stsub'); } catch (e) {} showStsub(k && document.querySelector('[data-stsubp="' + k + '"]') ? k : 'setup'); }
+  { let k = null; try { k = localStorage.getItem('board.stsub'); } catch (e) {} showStsub(k && document.querySelector('[data-stsubp="' + k + '"]') ? k : 'usage'); }
   function showPsub(k){
     document.querySelectorAll('[data-psub]').forEach(b => b.setAttribute('aria-selected', b.dataset.psub === k));
     document.querySelectorAll('[data-psubp]').forEach(d => { d.hidden = d.dataset.psubp !== k; });
@@ -4340,7 +4348,30 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     $('wkBody').innerHTML = wk.map(d => docRow(d, DOCOPEN.has(d.id))).join('');
     $('wkUpd').textContent = wk[0].updated ? '마지막으로 올린 때 ' + wk[0].updated : '';
   }
+  let accountProvider = '';
+  function renderAccounts(){
+    const providers = docs.find(d => d.id === 'account_directory')?.providers || [];
+    const provider = providers.find(p => p.name === accountProvider) || providers[0];
+    accountProvider = provider?.name || '';
+    const rows = provider?.rows || [];
+    $('accountProviders').innerHTML = providers.map((p,i) =>
+      `<button class="tab" type="button" role="tab" id="provider-${i}" aria-controls="accountPanel" aria-selected="${p === provider}" data-provider="${i}">${esc(p.name)}</button>`).join('');
+    $('accountPanel').setAttribute('aria-labelledby', provider ? 'provider-' + providers.indexOf(provider) : 'accountTitle');
+    $('accountTitle').textContent = accountProvider ? accountProvider + ' 계정' : '등록 계정';
+    $('accountCount').textContent = rows.length + '개';
+    $('accountRows').innerHTML = rows.length
+      ? `<table class="mtbl"><thead><tr><th scope="col">슬롯 번호</th><th scope="col">계정 ID</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row"><span class="pill num">${esc(r.slot)}</span></th><td>${esc(r.account)}</td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">등록된 계정이 없어요.</div>';
+  }
+  $('accountProviders').addEventListener('click', e => {
+    const button = e.target.closest('[data-provider]');
+    if (!button) return;
+    accountProvider = button.textContent;
+    renderAccounts();
+    $(button.id)?.focus();
+  });
   function renderDocs(){
+    renderAccounts();
     /* 2026-12-03: 문서가 없으면 '불러오는 중'에 멈춰 있지 않게 빈 칸 문구를 보인다 */
     const setupDoc = docs.find(d => d.id === 'blog-setup'); $('setupBody').innerHTML = setupDoc ? '<article class="md">' + mdToHtml(setupDoc.md) + '</article>' : '<div class="empty">아직 적힌 블로그 설정이 없어요.</div>'; $('setupUpd').textContent = setupDoc && setupDoc.updated ? '고친 날 ' + setupDoc.updated : '';
     /* 2026-11-21 버전 기록 탭(블로그 설정 > 버전 기록): docs/version_log 문서를 그대로 보여 준다. 탐색의 문서 목록에는 넣지 않는다 */
@@ -4349,7 +4380,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       /* 2026-12-03 수정 요청 가독성: 'v2.41.1 — 2026-12-03 · 제목' 소제목의 번호는 알약, 날짜는 흐리게 */
       $('verBody').querySelectorAll('.md h2').forEach(h => { const m = h.textContent.match(/^(v\d+\.\d+\.\d+)\s*[—-]\s*(\d{4}-\d{2}-\d{2})\s*·\s*(.*)$/); if (m) h.innerHTML = `<span class="vno">${esc(m[1])}</span><span class="vdate">${esc(m[2])}</span>${esc(m[3])}`; }); $('verUpd').textContent = verDoc ? [verDoc.sum, verDoc.updated ? '고친 날 ' + verDoc.updated : ''].filter(Boolean).join(' · ') : ''; }
     renderAgents(); renderSkills(); renderScripts(); renderRoutine();
-    const docsList = docs.filter(d => d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && !WEEKLY.includes(d.id));
+    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && !WEEKLY.includes(d.id));
     renderWeekly();
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
