@@ -1250,24 +1250,39 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .dr-tw td.dr-neg{color:var(--bad)}
 /* 2026-12-11 수정 요청 "전체부분 셀은 배경컬러 연하게": 일별 표 '전체' 열(2번째)에 연한 바탕 */
 .dr-tw th:nth-child(2),.dr-tw td:nth-child(2),.dr-tw tr.dr-sum td:nth-child(2){background:var(--accs)}
-/* 2026-12-14 오늘 > 사용량 탭(23-usage.js) */
-.us-list{display:grid;gap:10px;min-width:0}
-.us-card{--us-c:var(--acc);border:1px solid var(--edge);border-radius:var(--r-card);background:var(--solid);padding:14px 16px;display:grid;gap:8px;min-width:0}
-.us-card[data-tone=warn]{--us-c:var(--warn)}
-.us-card[data-tone=bad]{--us-c:var(--bad)}
-.us-card[data-tone=stale]{--us-c:var(--muted)}
+/* 2026-12-14 설정·기록 > 사용량 탭(23-usage.js) */
+#setup{grid-template-columns:minmax(0,1fr);min-width:0;scroll-margin-top:82px}
+#setup>*{min-width:0}
+.us-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.us-grp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.us-grp+.us-grp{margin-top:8px}
+.us-gh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0;min-width:0}
+.us-gh h3{margin:0;font-size:var(--fs-l);font-weight:700;color:var(--ink)}
+.us-card{--us-c:var(--acc);border:1px solid var(--edge);border-radius:var(--r-card);background:var(--solid);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.us-card[data-tone=warn],.us-extra[data-tone=warn]{--us-c:var(--warn)}
+.us-card[data-tone=bad],.us-extra[data-tone=bad]{--us-c:var(--bad)}
+.us-card[data-tone=stale],.us-extra[data-tone=stale]{--us-c:var(--muted)}
 .us-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;min-width:0}
 .us-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
-.us-name b{font-size:var(--fs-base);font-weight:500;color:var(--ink)}
+.us-name b{font-size:var(--fs-base);font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 .us-sub{font-size:var(--fs-m);color:var(--muted)}
+.us-active{font-size:var(--fs-s);font-weight:700;padding:2px 8px;border-radius:var(--r-s);color:var(--acct);background:var(--accs);white-space:nowrap}
 .us-badge{font-size:var(--fs-s);font-weight:700;padding:2px 8px;border-radius:var(--r-s);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--solid));white-space:nowrap}
 .us-pct{font-size:var(--fs-d);font-weight:700;line-height:1.2;color:var(--us-c);white-space:nowrap}
 .us-pct.us-none{font-size:var(--fs-l);font-weight:500;color:var(--muted)}
 .us-bar{height:10px;border-radius:var(--r-s);background:var(--soft);border:1px solid var(--edge);overflow:hidden}
 .us-bar>span{display:block;height:100%;border-radius:var(--r-s);background:var(--us-c)}
-.us-meta{font-size:var(--fs-m);color:var(--ink2);line-height:1.5}
-.us-five{font-size:var(--fs-s);color:var(--muted);line-height:1.5}
-.us-err{font-size:var(--fs-s);color:var(--warn);line-height:1.5}
+.us-bar.us-bar-sm{height:6px}
+.us-meta{font-size:var(--fs-m);color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
+.us-five{font-size:var(--fs-s);color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.us-note{font-size:var(--fs-s);color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.us-err{font-size:var(--fs-s);color:var(--warn);line-height:1.5;overflow-wrap:anywhere}
+.us-extra{--us-c:var(--acc);border-top:1px solid var(--line);padding-top:8px;margin-top:2px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.us-ex-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.us-ex-name{font-size:var(--fs-m);font-weight:500;color:var(--ink2)}
+.us-ex-pct{font-size:var(--fs-l);font-weight:700;color:var(--us-c);white-space:nowrap}
+.us-ex-pct.us-none{font-weight:500;color:var(--muted)}
+@media (max-width:700px){#usageTabs{margin-inline:0;padding-inline:0;max-width:100%}}
 @media (max-width:540px){.us-card{padding:12px 14px}}
 </style>
 
@@ -1773,7 +1788,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="routine">회차 표</button>
     </div>
     <section class="wide" data-stsubp="usage" hidden aria-labelledby="s-usage">
-      <div class="wh"><h2 id="s-usage">주간 사용량</h2></div>
+      <div class="wh"><h2 id="s-usage">주간 사용량</h2><span class="muted num" id="usageCount"></span></div>
+      <div class="tabs" id="usageTabs" role="tablist" aria-label="서비스별 사용량" hidden></div>
       <div id="usageBox" class="us-list"><div class="empty">사용량을 불러오는 중이에요.</div></div>
       <p class="foot num" id="usageFoot"></p>
     </section>
@@ -2641,6 +2657,8 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   drModeSet(DRMODE, false); /* 처음엔 단추만 맞춤: kst 같은 뒤 조각의 함수가 아직 없고, 자료가 오면 renderGoals가 그린다 */
   /* 설정·기록 > 사용량 (usage/all, usage_board.py) */
   let USAGE = null;
+  let usageSvc = 'all';
+  try { const sv = localStorage.getItem('board.usageSvc'); if (sv) usageSvc = sv; } catch (e) {}
   function usParseKst(s){
     const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(s || ''));
     if (!m) return null;
@@ -2653,17 +2671,65 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
       ms: Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`),
     };
   }
+  function usTone(w, wExp, wUsed){
+    return !w || wExp ? 'stale' : wUsed >= 90 ? 'bad' : wUsed >= 70 ? 'warn' : 'acc';
+  }
+  function usExtraHtml(ex, nowMs, todayKst){
+    if (!ex || typeof ex !== 'object') return '';
+    const w = ex.week && ex.week.used != null ? ex.week : null;
+    const f = ex.five && ex.five.used != null ? ex.five : null;
+    if (!w && !f) return '';
+    const wp = w ? usParseKst(w.reset) : null;
+    const wExp = !!(wp && wp.ms <= nowMs);
+    const wUsed = w ? Math.max(0, Math.min(100, Math.round(Number(w.used)))) : null;
+    const tone = usTone(w, wExp, wUsed);
+    const pct = !w ? '<span class="us-ex-pct us-none">–</span>'
+      : wExp ? '<span class="us-ex-pct us-none">초기화됨</span>'
+      : `<strong class="us-ex-pct num">${wUsed}% 씀</strong>`;
+    const barW = w && !wExp ? wUsed : 0;
+    const parts = [];
+    if (w) {
+      parts.push(wExp ? '다시 채워졌어요' : `${100 - wUsed}% 남음` + (wp ? ` · ${wp.md}(${wp.dow}) ${wp.hm}에 다시 채워짐` : ''));
+    }
+    if (f) {
+      const fp = usParseKst(f.reset);
+      const fExp = !!(fp && fp.ms <= nowMs);
+      const fUsed = Math.max(0, Math.min(100, Math.round(Number(f.used))));
+      parts.push(fExp ? '5시간 한도 초기화됨' : `5시간 ${fUsed}% 씀` + (fp ? ` (${fp.iso === todayKst ? fp.hm : fp.md + ' ' + fp.hm})` : ''));
+    }
+    return `<div class="us-extra" data-tone="${tone}">
+      <div class="us-ex-hd"><span class="us-ex-name">${esc(ex.name || '예비 클로드 (AGY)')}</span>${pct}</div>
+      <div class="us-bar us-bar-sm" role="progressbar" aria-valuenow="${barW}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc((ex.name || '예비 클로드') + ' 주간 사용량')}"><span style="width:${barW}%"></span></div>
+      <div class="us-five num">${esc(parts.join(' · '))}</div>
+    </div>`;
+  }
   function usCard(r, nowMs, todayKst){
+    const isManual = r && r.track === 'manual';
+    const isActive = !!(r && r.active);
     const w = r && r.week && r.week.used != null ? r.week : null;
     const f = r && r.five && r.five.used != null ? r.five : null;
     const wp = w ? usParseKst(w.reset) : null;
     const wExp = !!(wp && wp.ms <= nowMs);
     const wUsed = w ? Math.max(0, Math.min(100, Math.round(Number(w.used)))) : null;
-    const tone = !w || wExp ? 'stale' : wUsed >= 90 ? 'bad' : wUsed >= 70 ? 'warn' : 'acc';
-    const warnBadge = w && !wExp && wUsed >= 90 ? '<span class="us-badge">거의 다 씀</span>' : '';
-    const pctHtml = !w ? '<span class="us-pct us-none">–</span>'
+    const tone = isManual ? 'stale' : usTone(w, wExp, wUsed);
+    const slotHtml = r && r.slot ? `<span class="pill num">${esc(r.slot)}</span>` : '';
+    const actBadge = isActive ? '<span class="us-active">지금 쓰는 중</span>' : '';
+    const warnBadge = !isManual && w && !wExp && wUsed >= 90 ? '<span class="us-badge">거의 다 씀</span>' : '';
+    const pctHtml = isManual ? '<span class="us-pct us-none">웹</span>'
+      : !w ? '<span class="us-pct us-none">–</span>'
       : wExp ? '<span class="us-pct us-none">초기화됨</span>'
       : `<strong class="us-pct num">${wUsed}% 씀</strong>`;
+    const headHtml = `<div class="us-head">
+        <div class="us-name">${slotHtml}<b>${esc(r.name || r.account || r.id || '')}</b>${r.sub ? `<span class="us-sub">${esc(r.sub)}</span>` : ''}${actBadge}${warnBadge}</div>
+        ${pctHtml}
+      </div>`;
+    if (isManual) {
+      return `<article class="us-card" data-tone="stale">${headHtml}<div class="us-meta">웹 전용 · 자동 사용량 조회 없음</div></article>`;
+    }
+    if (!w && !f && !(r && r.error)) {
+      const idleTxt = isActive ? '아직 읽지 못했어요' : '이 계정을 켜면 사용량을 자동으로 읽어요';
+      return `<article class="us-card" data-tone="stale">${headHtml}<div class="us-meta">${esc(idleTxt)}</div></article>`;
+    }
     const barW = w && !wExp ? wUsed : 0;
     const barLabel = w && !wExp ? `${r.name || ''} 주간 사용량 ${wUsed}%` : `${r.name || ''} 주간 사용량`;
     let meta = '아직 읽지 못했어요';
@@ -2680,40 +2746,86 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
         : `5시간 한도 ${fUsed}% 씀` + (fp ? ` · ${fp.iso === todayKst ? fp.hm : fp.md + ' ' + fp.hm}에 다시 채워짐` : '');
       fiveHtml = `<div class="us-five num">${esc(fTxt)}</div>`;
     }
+    let noteHtml = '';
+    if (!isActive && !(r && r.error) && r && r.at && r.service) {
+      const ap = usParseKst(r.at);
+      const aTxt = ap ? `${ap.md} ${ap.hm}` : String(r.at);
+      noteHtml = `<div class="us-note num">지난번 읽음 ${esc(aTxt)} · 이 계정을 다시 켜면 새로 읽어요</div>`;
+    }
     let errHtml = '';
     if (r && r.error) {
       const ap = usParseKst(r.at);
       const eTxt = ap ? `지난번에 읽은 숫자예요(${ap.hm})` : `읽지 못했어요 · ${r.error}`;
       errHtml = `<div class="us-err num" title="${esc(r.error)}">${esc(eTxt)}</div>`;
     }
+    const extraHtml = usExtraHtml(r && r.extra, nowMs, todayKst);
     return `<article class="us-card" data-tone="${tone}">
-      <div class="us-head">
-        <div class="us-name"><b>${esc(r.name || r.id || '')}</b>${r.sub ? `<span class="us-sub">${esc(r.sub)}</span>` : ''}${warnBadge}</div>
-        ${pctHtml}
-      </div>
+      ${headHtml}
       <div class="us-bar" role="progressbar" aria-valuenow="${barW}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(barLabel)}"><span style="width:${barW}%"></span></div>
       <div class="us-meta num">${esc(meta)}</div>
-      ${fiveHtml}${errHtml}
+      ${fiveHtml}${noteHtml}${errHtml}${extraHtml}
     </article>`;
   }
   function renderUsage(){
-    const box = $('usageBox'), foot = $('usageFoot');
+    const box = $('usageBox'), foot = $('usageFoot'), tabs = $('usageTabs'), cnt = $('usageCount');
     if (!box) return;
     const rows = (USAGE && Array.isArray(USAGE.rows)) ? USAGE.rows : [];
     if (!rows.length) {
       box.innerHTML = '<div class="empty">아직 사용량 자료가 없어요.</div>';
+      if (tabs) { tabs.hidden = true; tabs.innerHTML = ''; }
+      if (cnt) cnt.textContent = '';
       if (foot) foot.textContent = '';
       return;
     }
+    const groups = [];
+    const byKey = {};
+    rows.forEach(r => {
+      const k = r && r.service ? r.service : '';
+      if (!k) return;
+      if (!byKey[k]) {
+        byKey[k] = {key: k, name: r.serviceName || k, rows: []};
+        groups.push(byKey[k]);
+      }
+      byKey[k].rows.push(r);
+    });
+    const hasGroups = groups.length > 0;
+    if (!hasGroups || (usageSvc !== 'all' && !byKey[usageSvc])) usageSvc = 'all';
+    if (tabs) {
+      if (hasGroups) {
+        tabs.hidden = false;
+        const items = [{key: 'all', name: '전체', n: rows.length}].concat(groups.map(g => ({key: g.key, name: g.name, n: g.rows.length})));
+        tabs.innerHTML = items.map(it =>
+          `<button class="tab" role="tab" type="button" aria-selected="${usageSvc === it.key}" data-usvc="${esc(it.key)}">${esc(it.name)} <span class="num">${it.n}</span></button>`
+        ).join('');
+      } else {
+        tabs.hidden = true;
+        tabs.innerHTML = '';
+      }
+    }
+    const shownRows = hasGroups && usageSvc !== 'all' ? (byKey[usageSvc]?.rows || []) : rows;
+    if (cnt) cnt.textContent = hasGroups ? `등록 계정 ${shownRows.length}개` : '';
     const nowMs = Date.now();
     const todayKst = new Date(nowMs + 9 * 3600e3).toISOString().slice(0, 10);
-    box.innerHTML = rows.map(r => usCard(r, nowMs, todayKst)).join('');
+    if (hasGroups && usageSvc === 'all') {
+      box.innerHTML = groups.map(g =>
+        `<div class="us-grp"><div class="us-gh"><h3>${esc(g.name)}</h3><span class="muted num">${g.rows.length}개</span></div><div class="us-list">${g.rows.map(r => usCard(r, nowMs, todayKst)).join('')}</div></div>`
+      ).join('');
+    } else {
+      box.innerHTML = shownRows.map(r => usCard(r, nowMs, todayKst)).join('');
+    }
     if (foot) {
       const up = usParseKst(USAGE.updated);
       const uTxt = up ? `${up.md} ${up.hm}` : String(USAGE.updated || '');
-      foot.textContent = (uTxt ? `갱신 ${uTxt} · ` : '') + '1시간마다 맥이 켜져 있을 때 새로 읽어요';
+      foot.textContent = (uTxt ? `갱신 ${uTxt} · ` : '') + '1시간마다 지금 켜져 있는 계정만 새로 읽어요(계정 자동 전환 없음)';
     }
   }
+  $('usageTabs')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-usvc]');
+    if (!b) return;
+    usageSvc = b.dataset.usvc || 'all';
+    try { localStorage.setItem('board.usageSvc', usageSvc); } catch (err) {}
+    renderUsage();
+  });
   /* 2026-11-16 사용자 "지금 이 그래프랑, 그래프 탭에있는 그래프에.. 쇼핑커넥트에 있는 조회기간 설정과 같이 만들어줘".
      쇼핑커넥트 판매 실적 화면의 '조회 기간 설정'과 같은 모양: [최근 30일][전체 누적][직접 선택] · 기간 [시작일] ~ [끝일] · [조회하기][초기화].
      기간 버튼이나 날짜를 바꾼 뒤 '조회하기'를 눌러야 그래프가 바뀌어요(쇼핑커넥트와 같음). '초기화' = 최근 30일. 고른 기간은 이 브라우저에 기억.
@@ -4360,7 +4472,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
     $('accountTitle').textContent = accountProvider ? accountProvider + ' 계정' : '등록 계정';
     $('accountCount').textContent = rows.length + '개';
     $('accountRows').innerHTML = rows.length
-      ? `<table class="mtbl"><thead><tr><th scope="col">슬롯 번호</th><th scope="col">계정 ID</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row"><span class="pill num">${esc(r.slot)}</span></th><td>${esc(r.account)}</td></tr>`).join('')}</tbody></table>`
+      ? `<table class="mtbl"><thead><tr><th scope="col">슬롯</th><th scope="col">계정 ID</th><th scope="col">용도</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row"><span class="pill num">${esc(r.slot)}</span></th><td><b>${esc(r.account)}</b>${r.active ? ' <span class="us-active">지금 쓰는 중</span>' : ''}</td><td class="muted">${esc(r.note || '')}</td></tr>`).join('')}</tbody></table>`
       : '<div class="empty">등록된 계정이 없어요.</div>';
   }
   $('accountProviders').addEventListener('click', e => {
