@@ -1693,7 +1693,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 탭 N위 = '블로그' 탭(관련도순) 순위, 30위 밖은 권외
 키워드는 메인 키워드(없으면 제목 앞 세부 검색어)
 미수집 = 확인할 때가 지났는데 읽지 못한 칸
-Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사용자와 조금 다를 수 있어요
+Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사용자와 조금 다를 수 있어요
 '왜'는 Claude가 주간 분석 때 적어요.">?</span></p></div>
     </section>
   </div>
@@ -2989,7 +2989,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   let SCRV = []; /* shocon/all.reviews: 리뷰 글 */
   let SP = [], SPU = '', SPF = [], SCD = []; /* SCD = shocon/all.daily [{date, blog, checked, uni}] (kw_rank.py daily_unified) */
   /* 2026-11-11 사용자 댓글 '쇼커에는 아몽,곰이,하늘아래,머니포켓,큐,무드집,라이프로그 만 있어. 다른계정은 제거. 앞으로도': 쇼커 탭(글별 노출·그래프)은 이 7곳만.
-     쇼핑커넥트 공간 7개와 같음(무드집 moodzip81 = 공간 peoplenbook, Aside u8) */
+     쇼핑커넥트 공간 7개와 같음(무드집 moodzip81 = 공간 peoplenbook, Ego Profile 7) */
   const SC_BLOGS = ['aiueoaoa2', 'rokokokuki', 'anmizaaa', 'samjungli', 'security-lee', 'moodzip81', 'its_real_no1'];
   const SC_SPACE = {moodzip81: 'peoplenbook'};
   /* 2026-11-12 사용자 "파인드앤픽을 뺀 새 블로그까지": 쇼커 고르기에 새 블로그 이름표(ALL에 없는 곳)와 뺄 블로그 */
@@ -3897,7 +3897,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
      같은 날 사용자 "다른 블로그들 쌓이면 스크롤 너무 길어지겠네.. 모바일 고려해야하니까 리스트형식으로하자"
      → 블로그 한 줄씩(이름·한 줄 요약·고친 날), 누르면 펼쳐진다. 안의 규칙도 제목 줄만 보이고 누르면 펼쳐진다. 펼친 줄은 자료가 새로 와도 그대로(GOPEN).
      guides 컬렉션, 문서 id = 블로그 id. 문서 = {blog, name?, order?, updated, sum, day:[{t, label, tone, note}], rules:[{title, tone?, items[]}], src:[]}.
-     tone = key(블로그 색)·ok·warn·bad·info. 문서를 더하면 줄이 생긴다(화면 게시 없이 ArtifactData만) */
+     tone = key(블로그 색)·ok·warn·bad·info. 문서를 더하면 줄이 생긴다(board_sites_export.py → pages_push.py로 깃 운영판 반영) */
   let GUIDES = [];
   const GOPEN = new Set();
   /* 2026-11-15 사용자 댓글 '브루의 이아페투스입니다. 로 변경'(곰이 가이드 > 클립 첫 줄). 이 화면에서는 운영판 자료를 못 고쳐 보여 줄 때 바꾼다. guides/rokokokuki 문서를 고쳐 올리면 지워도 됨 */
@@ -3923,7 +3923,7 @@ Aside 브라우저가 네이버에 로그인된 상태로 읽어서 일반 사�
   /* 블로그 설정 > 변경 기록 탭 + 요약 '일별 조회수 추이' 아래 점
      (2026-11-20 사용자 "전부 진행해 … ui도 그렇고 전부", 토스 'New20 Timeline Hub' 글에서 가져옴).
      조회수가 움직인 날 "그날 무엇이 바뀌었지?"를 한 날짜축에서 본다. 날짜는 '기록한 날'이 아니라 '적용 시작일(eff)'.
-     자료는 changes 컬렉션 all 문서 하나 = python3 changes.py export (data/changes.json + 코드 값). 화면 게시 없이 ArtifactData로만 바뀐다.
+     자료는 changes 컬렉션 all 문서 하나 = python3 changes.py export (data/changes.json + 코드 값). 깃 운영판(pages_push)으로 반영.
      문서 = {updated, lanes:[[id, 이름]], now:[블로그별 지금 상태], items:[{id, rec, eff, until?, review?, blogs[], lane, t, n, st, src, rough?, posts?}],
              open:[{id, asked, type(ask·default·todo), blogs[], q, now, choices, chg?, src}], gaps:[{blogs[], from, to, what, why}]}
      st = applied 적용 · trial 시험 중 · ended 끝남. 절차 tasks/changes.md */
