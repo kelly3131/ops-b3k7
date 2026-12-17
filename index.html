@@ -1956,7 +1956,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     {id:'rokokokuki', name:'곰이의 블로그', ini:'곰', key:'var(--k3)', tint:'var(--t3)', goal:7, kinds:{home:0, kw:2, search:5}, addr:'rokokokuki', clip:'6iimoyhryb', bc:'999417455844800', adpost:true, test:['AI 뉴스 2편은 AI 해킹 소식만 (11/05~11/08, 11/09에 다시 봄)', '키워드스팟 상품 글 하루 2편 (10/10부터, 그만하라고 하실 때까지)', '정보형 메인 키워드 (키워드스팟, 10/18부터, 10/25에 다시 봄)', '상품 글 클립 AI 광고영상 방식 시험(10/31~, 11/14 판단)']},
     {id:'anmizaaa', name:'하늘아래', ini:'하', key:'var(--k4)', tint:'var(--t4)', goal:5, kinds:{home:0, kw:5, search:0}, addr:'anmizaaa', clip:'vqbldwjw7x', bc:'999148515069728', adpost:true, test:['키워드스팟 전용 블로그: 하루 5편 모두 상품 글 (10/15 정식, 실험은 10/13~14 하루 7편)', '새 글은 모두 정보 카테고리 (10/15 밤부터)', '정보형 메인 키워드 (키워드스팟, 10/18부터, 10/25에 다시 봄)', '상품 글 클립 AI 광고영상 방식 시험(10/31~, 11/14 판단)']},
     {id:'samjungli', name:'머니포켓의 경제블로그', ini:'머', key:'var(--k5)', tint:'var(--t5)', goal:2, kinds:{home:0, kw:0, search:2}, addr:'samjungli', clip:'money_pocket1', bc:'1004824984598080', test:['11/16 저품질 풀림(11/15) → 경제 정보 글만 다시 올림, 카테고리 경제/비즈니스', '이번 주(11/16~11/22) 하루 2편, 11/23부터 하루 4편', '키워드는 키워드스팟 경제 키워드 황금지수 높은 순, 쇼핑커넥트 없음']},
-    {id:'security-lee', name:'큐의 생활정보', ini:'큐', key:'var(--k6)', tint:'var(--t6)', goal:1, kinds:{home:0, kw:0, search:1}, addr:'security-lee', clip:'', bc:'1009255924725088', sales:false, test:['신규 블로그(u9): 정책·지원금·생활 제도 정보글 하루 1편, 임시저장까지만 (11/02부터) — 신규 7곳 쇼핑 카드는 모두 이 계정 링크']},
+    {id:'security-lee', name:'큐의 서재', ini:'큐', key:'var(--k6)', tint:'var(--t6)', goal:1, kinds:{home:0, kw:0, search:1}, addr:'security-lee', clip:'', bc:'1009255924725088', sales:false, test:['큐의 서재(u9): 철학·교훈 일반 글 3편(초반 책 소개·책 글감 필수, 인간관계·대화 2 + 철학·고전 노트 1) + 상품 글 2편(추천 아이템)']},
     /* 2026-11-02 사용자 "메인보드 요약에 신규블로그들 다 넣어줘": 11/01 새 블로그 7개(security-lee 포함). 쇼핑 링크는 모두 security-lee 공간이라 블로그별 실적은 팔린 상품을 글과 이어서 나눈다(sold_match) */
     /* 2026-12-04 사용자 "파인드앤픽, 에브리데이킷, 모아픽, 블룸데일리, 원데이아이템, 삭제해 어차피 못써. 요약탭에서도 삭제해": 멈춘 새 블로그 5곳을 운영판 목록에서 뺌(data/newblogs.json 기록은 그대로) */
     {id:'moodzip81', name:'무드집', ini:'무', key:'var(--k12)', tint:'var(--t12)', goal:1, kinds:{home:0, kw:0, search:1}, addr:'moodzip81', clip:'', bc:'', sales:false, test:['신규 블로그(u8): 집·인테리어·월동 정보글 하루 1편, 임시저장까지만 (11/02부터)']},
@@ -3367,7 +3367,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   let SOLD = null, SOLD_PG = 1; const SOLD_PER = 20; /* 2026-11-03 사용자 댓글 '리스트번호 있어야하지 않을까? 무한스크롤할거야?': 표는 20줄씩 쪽 번호로 넘긴다 */
   /* 2026-11-08 링크 창고(shoplinks/all) */
   let LINKS = null, linksF = 'free', linksQ = '', LINKS_PG = 1;
-  const LSP = {its_real_no1: '라이프로그', samjungli: '머니포켓', 'security-lee': '큐의 생활정보', peoplenbook: 'peoplenbook', u9: '큐의 생활정보', anmizaaa: '하늘아래'};
+  const LSP = {its_real_no1: '라이프로그', samjungli: '머니포켓', 'security-lee': '큐의 서재', peoplenbook: 'peoplenbook', u9: '큐의 서재', anmizaaa: '하늘아래'};
   function renderLinks(){
     const sum = $('linksSum'), box = $('linksList'); if (!sum || !box) return;
     if (!LINKS || !LINKS.rows) { sum.innerHTML = '<div class="empty">아직 받은 링크가 없어요. 첫 회차가 돌면 채워요.</div>'; box.innerHTML = ''; return; }
