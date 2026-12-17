@@ -2450,7 +2450,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   const SHOP_ALIAS = {moodzip81: ['moodzip81', 'peoplenbook']};
   function shopDocs(b){
     const names = SHOP_ALIAS[b] || [b], by = {};
-    sales.filter(s => names.includes(s.blog) && s.all).forEach(s => { const o = by[s.date]; if (!o || names.indexOf(s.blog) < names.indexOf(o.blog)) by[s.date] = s; });
+    sales.filter(s => names.includes(s.blog) && s.all && !s.all.err && s.all.profit != null).forEach(s => { const o = by[s.date]; if (!o || names.indexOf(s.blog) < names.indexOf(o.blog)) by[s.date] = s; });
     return Object.values(by).sort((x, y) => x.date.localeCompare(y.date));
   }
   function shopMonth(b, m){
