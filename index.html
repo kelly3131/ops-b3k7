@@ -1,4 +1,4 @@
-<!doctype html><html><head><script src="adapter.js?v=36d0f5ae"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script src="adapter.js?v=1ea4b787"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>블로그 운영판 3.0</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>/* 2026-10-09 사용자: 윈도우에서는 맑은 고딕 먼저, 그 밖의 기기는 지금 글꼴 그대로 */try{if(/Win/.test(navigator.platform||navigator.userAgent))document.documentElement.classList.add('os-win')}catch(e){}</script>
@@ -1395,13 +1395,16 @@ body{background:var(--bg);letter-spacing:-.01em}
 .askbar{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
 
 /* 카드: 흰 면 · 18px 모서리 · 옅은 그림자 + 아주 옅은 테두리 · 안쪽 여백 넉넉히 */
-.wide,.gcard2,.lcard,.card,.kpi,.bcard,.kbox,.kstat,.kwbox,.kwsum .s,.todo,.cbox,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard{
+.wide,.gcard2,.lcard,.card,.kpi,.bcard,.kstat,.kwbox,.kwsum .s,.todo,.cbox,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard{
   background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow);border-radius:var(--r-card)}
 .wide{padding:22px 24px;gap:14px}
 .wide.flat{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
 .card,.kpi{padding:20px}
-/* 흰 카드 안의 작은 상자는 그림자 없이 옅은 선만(겹친 그림자 정리) */
-.wide:not(.flat) :is(.kbox,.kstat,.kwbox,.kwsum .s,.bcard,.card,.todo,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard,.lcard){box-shadow:none;border:1px solid var(--line)}
+/* 흰 카드 안의 작은 상자는 그림자 없이 옅은 선만(겹친 그림자 정리). 전체 키워드 목록(.kbox)은 외곽 회색 테두리·둥근 상자 없이 바로 펼침 */
+.wide:not(.flat) :is(.kstat,.kwbox,.kwsum .s,.bcard,.card,.todo,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard,.lcard){box-shadow:none;border:1px solid var(--line)}
+.kbox{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.kbox .kbh{padding:8px 0 12px}
+.kbox .krow{padding-inline:0}
 .kstat[aria-pressed="true"]{border:1.5px solid var(--acc)}
 .nitem,.memo-list li,.kc2,.tabbar .tb-all button,.todo .kd i,.kpi .ki{border-radius:var(--r-l)}
 .nitem{transition:border-color .2s ease,box-shadow .2s ease}
@@ -1427,14 +1430,23 @@ body{background:var(--bg);letter-spacing:-.01em}
 .tab.sitetab[aria-selected="true"]{background:var(--acc);color:var(--btn-fg)}
 .tab .cnt{background:var(--btn);color:var(--btn-fg);border-radius:var(--r-pill)}
 .ncrow .tabs{flex:0 1 auto}
-/* 묶음 아래 둘째 줄 탭: 틀 없이 글자 칩, 고른 것만 회색 알약 */
+/* 묶음 아래 둘째 줄 탭: 틀 없이 글자 칩, 고른 것만 회색 알약. 미사용 탭(.inactive)은 연하게 비활성 표시(클릭은 유지) */
 .tabs.sub2{background:transparent;padding:0;gap:4px;margin-top:-10px}
 .tabs.sub2 .tab{font-size:var(--fs-s);padding:5px 12px;min-height:30px;background:transparent;color:var(--muted)}
 .tabs.sub2 .tab[aria-selected="true"]{background:var(--soft);color:var(--ink);box-shadow:none}
+.tab.inactive,.tabs.sub2 .tab.inactive{color:var(--faint);opacity:.55;border:1px dashed var(--edge);background:transparent}
+.tab.inactive[aria-selected="true"],.tabs.sub2 .tab.inactive[aria-selected="true"]{opacity:.85;color:var(--muted);background:var(--soft);border-style:dashed}
 .seg{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:0;border-radius:var(--r-pill)}
 .seg button{border:0;background:transparent;color:var(--ink2);font-size:var(--fs-m);font-weight:500;padding:5px 14px;min-height:30px;border-radius:var(--r-pill);
   transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
 .seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:var(--shadow-s)}
+/* 2026-12-19 여러 줄로 접히는 묶음 단추(.dr-pick·.chg-seg 등)는 과도한 알약 라운드(999px) 대신 12px 상자 + 8px 버튼으로 정리 */
+.seg.dr-pick,.seg.chg-seg,.seg.vlseg,.seg.useg,#ktF.seg,#nbDay.seg,#chgRange.seg{flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--r-l)}
+.seg.dr-pick button,.seg.chg-seg button,.seg.vlseg button,.seg.useg button,#ktF.seg button,#nbDay.seg button,#chgRange.seg button{border-radius:var(--r-s)}
+@media (max-width:700px){
+  #cpRange.seg{flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--r-l)}
+  #cpRange.seg button{border-radius:var(--r-s)}
+}
 /* 쪽 번호: 회색 알약, 고른 쪽은 파랑 */
 .pager .tab{background:var(--soft)}
 .pager .tab[aria-selected="true"]{background:var(--btn);color:var(--btn-fg);box-shadow:none}
@@ -1458,30 +1470,98 @@ button.on.reject{background:var(--bad);color:var(--solid)}
 .chip,.pill,.bchip,.uchip,.badge,.tagnew,.tagboth,.todo .st,.tabbar .cnt,.nitem .nk i,.vlno,.us-active,.us-badge,.rt-nv,.rt-tag,.vltags i{border-radius:var(--r-pill)}
 .bchip{border:0;background:var(--soft)}
 
-/* 입력 칸·찾기·선택 칸: 회색 면 · 테두리 없음 · 12px 모서리 · 초점 때 옅은 파란 링 3px */
+/* 입력 칸·찾기·선택 칸: 회색 면 · 테두리 없음 · 12px 모서리 · 초점 때 옅은 파란 링 3px. 모든 셀렉트 박스(.selw) 디자인 통일 */
 .search{border:0;background:var(--soft);border-radius:var(--r-l);min-height:36px;padding:0 12px;transition:box-shadow .2s ease}
 .search svg{stroke:var(--muted)}
 .search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
 textarea,.inp,.nsearch,.nwrite input,.prd-d input,.selw>select,.ktools .selw select,#scgSel,#chgBlog{border:0;background:var(--soft);color:var(--ink);border-radius:var(--r-l);transition:box-shadow .2s ease}
-textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:focus-visible,.prd-d input:focus-visible,.selw>select:focus-visible,#scgSel:focus-visible,#chgBlog:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
+.selw{position:relative;display:inline-flex;align-items:center;max-width:100%}
+.selw[hidden],.selw:has(>select[hidden]){display:none!important}
+.selw>select,.kstarget .selw>select,.ktools .selw select,#scgSel,#chgBlog{
+  -webkit-appearance:none;appearance:none;font:inherit;font-size:var(--fs-l);font-weight:500;line-height:1.2;
+  min-height:38px;padding:0 36px 0 14px;border:0;border-radius:var(--r-l);background:var(--soft);color:var(--ink);cursor:pointer;max-width:100%;width:100%}
+.selw::after,.kstarget .selw::after,.ktools .selw::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
+  transform:translateY(-65%) rotate(45deg);pointer-events:none}
+.selw.selw-sm>select{min-height:32px;font-size:var(--fs-m);padding:0 30px 0 10px}
+.selw.selw-sm::after{right:11px;width:6px;height:6px}
+.kstarget .selw{width:auto;min-width:0;max-width:100%}
+.kstarget .selw>select{width:auto;max-width:100%}
+@media (max-width:700px){
+  .kstarget .selw{width:100%}
+  .kstarget .selw>select{width:100%;max-width:100%}
+}
+textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:focus-visible,.prd-d input:focus-visible,.selw>select:focus-visible,.ktools .selw select:focus-visible,#scgSel:focus-visible,#chgBlog:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
 .nwrite,.nmemo{background:var(--soft);border:0;border-radius:var(--r-card)}
 .nwrite input,.nwrite textarea,.nmemo textarea{background:var(--solid)}
 @media (min-width:701px){.kstarget{border:0;background:var(--soft)}}
 .prd{border:0;background:var(--soft)}
 .prd-d input{background:var(--solid)}
 
-/* 표: 머리는 작은 회색 글자(바탕 없음), 세로선 없음, 줄 사이 한 줄 */
+/* 표: 머리는 작은 회색 글자(바탕 없음), 세로선 없음, 줄 사이 한 줄. 좁은 화면은 세로 글자 깨짐 없이 가로 스크롤 */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 th{font-size:var(--fs-s);font-weight:500;color:var(--muted);background:none;text-transform:none;border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .md th{background:none;color:var(--muted);font-weight:500}
-/* 폰: 카드가 iOS 그룹 목록처럼(둥근 흰 상자), 줄 사이 선은 왼쪽을 들여서 */
+/* 쇼핑 수익 노출 위치별 표(#posBox)·공간별·상관 표·변경 표: 가로 스크롤 유지(글자 세로 깨짐 방지) */
+#posBox .tw table,.excorr table,.chg-now{width:max-content;min-width:100%;table-layout:auto}
+#posBox .tw th,#posBox .tw td,.excorr th,.excorr td{white-space:nowrap}
+.excorr th,.excorr td{padding:8px 10px}
+/* 마크다운 표(요청분석 목록·주간 보고·공부·문서 등): 좁은 화면에서 칸이 눌려 세로로 깨지지 않게 가로 스크롤 + 적절한 열 폭 */
+.md .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.md .tw table,#vaList .md table,#anList .md table{display:table;width:max-content;min-width:100%;max-width:none;border-collapse:collapse}
+.md .tw th,#vaList .md th,#anList .md th{white-space:nowrap;padding:8px 10px;vertical-align:bottom}
+.md .tw td,#vaList .md td,#anList .md td{white-space:normal;word-break:keep-all;overflow-wrap:break-word;min-width:72px;max-width:240px;padding:8px 10px;vertical-align:top}
+#posts th:first-child,#posts td:first-child,#popBox th:first-child,#popBox td:first-child{white-space:nowrap}
+/* 애드포스트 하루 5,000원 추적(분석 > 요청분석): 막대 그래프 가로 스크롤 + 판정 상자 정리 */
+.adt-chart{display:flex;gap:4px;align-items:flex-end;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 2px 4px;max-width:100%}
+.adt-col{flex:0 0 38px;min-width:38px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.adt-lbl{font-size:var(--fs-xs);line-height:1.2;height:15px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.adt-date{color:var(--ink2);font-weight:500}
+.adt-bar-wrap{position:relative;height:150px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.adt-bar-wrap.is-base{background:var(--line);border-radius:var(--r-s)}
+.adt-goal{position:absolute;left:0;right:0;border-top:2px dashed var(--bad);pointer-events:none}
+.adt-bar{width:68%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:var(--r-s) var(--r-s) 0 0;overflow:hidden}
+.adt-empty{display:block;height:2px;background:var(--line)}
+.adt-verdict{background:var(--soft);border-radius:var(--r-l);padding:12px 14px;display:grid;gap:8px}
+.adt-vhead{font-size:var(--fs-m);font-weight:700;color:var(--ink)}
+.adt-vlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.adt-vitem{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;font-size:var(--fs-m);line-height:1.55;color:var(--ink2)}
+.adt-vitem .pill{flex:none}
+.adt-vtxt{flex:1 1 200px;min-width:0}
+/* 2026-12-19 글 성과 > 게시글 누락 체크 필터·요약 정돈 */
+.miss-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+.miss-segs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.miss-sum{background:var(--soft);border-radius:var(--r-l);padding:9px 12px}
+.miss-sum .lead{margin:0;color:var(--ink2);font-size:var(--fs-m)}
+@media (max-width:700px){
+  .miss-ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .miss-ctrl .selw{width:100%}
+  .miss-segs{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .miss-segs .seg button{padding:5px 11px;font-size:var(--fs-s)}
+}
+/* 2026-12-19 답하기 > 할 일 카드 정렬·가독성 통일 */
+.todo-body{min-width:0;display:grid;gap:6px}
+.todo .tt{line-height:1.4;overflow-wrap:anywhere}
+.todo .td{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;line-height:1.45}
+.todo-sub{min-width:0;overflow-wrap:anywhere}
+@media (max-width:620px){
+  .todo{grid-template-columns:44px minmax(0,1fr);align-items:start;gap:10px 12px;padding:14px}
+  .todo .kd{width:44px}
+  .todo .ac{grid-column:1/-1;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+  .todo .ac button{min-height:34px;padding:4px 14px}
+}
+/* 폰: 카드가 iOS 그룹 목록처럼(둥근 흰 상자), 표 줄 사이 선은 카드형 표(.mtbl·#soldList·.sdtab)에 겹치지 않게만 적용 */
 @media (max-width:700px){
   .wide{background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow);border-radius:var(--r-card);padding:16px 14px}
   .wide.flat{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
   .tw table th{padding-block:6px}
-  .tw table td{border-bottom:0;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
-  .tw table td:first-child{background-size:calc(100% - 12px) 1px;background-position:100% 100%}
-  .tw table tr:last-child td{background-image:none}
+  .tw table:not(.mtbl):not(.sdtab) td{border-bottom:0;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
+  .tw table:not(.mtbl):not(.sdtab) tr:last-child td{background-image:none}
+  .mtbl td,#soldList td,#scgBox .sdtab td{background-image:none!important}
+  .md .tw table,#vaList .md table,#anList .md table{font-size:var(--fs-m)}
+  .md .tw th,.md .tw td,#vaList .md th,#vaList .md td,#anList .md th,#anList .md td{padding:7px 9px}
+  .md .tw td,#vaList .md td,#anList .md td{min-width:68px;max-width:210px}
 }
 
 /* 폰 아래 탭 막대: iOS 탭 바(반투명 유리, 아이콘 위·글자 아래, 고른 것만 파랑) */
@@ -1559,19 +1639,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
     <!-- 2026-10-16 사용자: 블로그마다 목표를 따로, 늘 이번 달과 다음 달 목표를 같이, 지금 실적은 전월 대비로 -->
     <!-- 3.0: 맨 위 숫자 카드 4장. 합계는 돈(쇼핑커넥트·애드포스트)만 -->
     <!-- 2026-11-30 사용자 댓글 '월별로 보게해줘 밑에섹션처럼': 숫자 카드 위 달 넘기기(블로그별 목표와 같은 달) -->
-    <section class="wide rs-status" aria-labelledby="rsTitle">
-      <div class="ghead"><h2 id="rsTitle">회차 현황</h2><div class="calnav" role="group" aria-label="실행일 넘기기"><button id="rsDayPrev" type="button" aria-label="전날">‹</button><span id="rsDayLabel" class="num"></span><button id="rsDayNext" type="button" aria-label="다음 날">›</button></div><button class="sb" id="rsFold" type="button" aria-expanded="false" aria-controls="rsBody">펼치기</button></div>
-      <!-- 2026-12-11 사용자 수정 요청 "접기 만들어주고 기본 접기로해줘": 처음엔 접힘, 펼친 상태는 이 브라우저에만 기억(21-routine-status.js) -->
-      <div id="rsBody" class="rs-body" hidden>
-      <p class="muted" id="rsDates"></p>
-      <div class="rs-overview"><div id="rsDonut" class="rs-donut" role="img"><div id="rsCenter" class="rs-center"></div></div><div id="rsLegend" class="rs-legend"></div></div>
-      <div id="rsRows" class="rs-rows"><div class="empty">회차 현황을 불러오는 중이에요.</div></div>
-      <div class="ghead"><h3>월별 현황</h3><div class="calnav" role="group" aria-label="회차 현황 월 넘기기"><button id="rsMonthPrev" type="button" aria-label="이전 달">‹</button><span id="rsMonthLabel" class="num"></span><button id="rsMonthNext" type="button" aria-label="다음 달">›</button></div></div>
-      <p class="muted">칸에 마우스를 올리거나 누르면 이유가 보여요. 빈 테두리는 기록 없음·집계 전이에요.</p>
-      <div class="rs-scroll"><div id="rsGrass" class="rs-grass"></div></div>
-      <p id="rsSelection" class="rs-selection" aria-live="polite"></p><p id="rsNote" class="foot"></p>
-      </div>
-    </section>
+    <!-- 2026-12-19 사용자 요청: 오늘 탭 회차 현황 섹션 제거 -->
     <!-- 2026-12-11 사용자 "월별수익 말고 일별수익 합계도 볼수있게해줘. 전체, 그리고 각 블로그별로": 월별·일별 단추(22-dayrev.js) -->
     <div class="ghead"><div class="row"><span class="muted" style="font-size:var(--fs-m)">수익 합계</span><div class="seg" role="group" aria-label="수익 보기 방식"><button id="drMonth" type="button" aria-pressed="true">월별</button><button id="drDay" type="button" aria-pressed="false">일별</button></div></div><div class="calnav" role="group" aria-label="숫자 카드 볼 달"><button id="ksPrev" type="button" aria-label="앞 달">‹</button><span id="ksLabel" class="num" style="font-weight:500"></span><button id="ksNext" type="button" aria-label="다음 달">›</button></div></div>
     <div class="kpis" id="goalSum"><div class="empty">숫자를 불러오는 중이에요.</div></div>
@@ -1653,10 +1721,14 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
     <!-- 2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도": 블로그마다 최근 글 10개를 제목 그대로 블로그 탭에서 검색해 노출/누락. 자료는 missing/all(Claude가 따로 올림), 화면은 renderMiss -->
     <section class="wide" aria-labelledby="s-miss" id="missSec" data-psubp="miss" hidden>
       <div class="wh"><h2 id="s-miss">게시글 누락 체크</h2><span class="muted" id="missWhen"></span></div>
-      <div class="row between"><span class="selw"><select id="missSel" aria-label="블로그 고르기"></select></span>
-        <div class="seg" id="missD" role="group" aria-label="기간"><button type="button" data-md="7" aria-pressed="true">최근 7일</button><button type="button" data-md="30" aria-pressed="false">최근 30일</button></div></div>
-      <div class="row between"><span class="lead num" id="missSum" style="margin:0"></span>
-        <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button></div></div>
+      <div class="miss-ctrl">
+        <span class="selw"><select id="missSel" aria-label="블로그 고르기"></select></span>
+        <div class="miss-segs">
+          <div class="seg" id="missD" role="group" aria-label="기간"><button type="button" data-md="7" aria-pressed="true">최근 7일</button><button type="button" data-md="30" aria-pressed="false">최근 30일</button></div>
+          <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button></div>
+        </div>
+      </div>
+      <div class="miss-sum"><span class="lead num" id="missSum"></span></div>
       <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
       <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출, 없으면 누락 · 발행 6시간이 안 된 글은 '색인 전' · 기간은 발행일 기준 · 최근 7일 글과 누락 글은 매일, 그보다 오래된 노출 글은 8~10일에 한 번 다시 확인 · 누락이었다가 다시 보이면 '재노출'</p>
     </section>
@@ -1785,7 +1857,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
       <!-- 2026-11-16 사용자 댓글 '그래프탭 기준으로 합쳐 … 이 탭은 삭제': '30일 수익' 탭 뺌(없던 것은 그래프 탭 '공간별 30일 수익'으로) -->
       <button class="tab" role="tab" aria-selected="false" data-scsub="sold">팔린 상품</button>
       <button class="tab" role="tab" aria-selected="false" data-scsub="pos">노출 위치별 조회수</button>
-      <button class="tab" role="tab" aria-selected="false" data-scsub="links">링크 창고</button>
+      <button class="tab inactive" role="tab" aria-selected="false" data-scsub="links" title="현재 미사용">링크 창고</button>
     </div>
     <!-- 2026-11-08 사용자 "신규블로그용 쇼핑커넥트 발급은 its_real_no1, samjungli에서30개, 20개씩 …", "운영판에도 리스트 만들어놔. 나도 보게". shoplinks/all = shop_stock.py board -->
     <section class="wide" aria-labelledby="s-sclinks" data-scsubp="links" hidden>
@@ -1991,7 +2063,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <textarea id="nwBody" placeholder="내용을 쓰세요. ## 소제목, - 목록, **굵게** 같은 마크다운을 쓸 수 있어요." aria-label="내용"></textarea>
       <div class="row"><button class="sb dark" type="submit" id="nwSave">저장</button><button class="sb" type="button" id="nwCancel">취소</button><label class="sb" id="nwPicL" hidden>사진 붙이기<input type="file" id="nwPic" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden></label><span class="saved" id="nwMsg" role="status"></span></div>
     </form>
-    <div class="ncrow"><div class="tabs" id="noteCats" role="tablist" aria-label="카테고리"></div><select class="nsearch" id="noteBy" aria-label="누구 자료인지 거르기" style="max-width:150px"><option value="">전체 출처</option><option value="AI 자동화 공장장">AI 자동화 공장장</option><option value="자갈">자갈</option><option value="알파남">알파남</option></select><input type="search" class="nsearch" id="noteQ" placeholder="제목·내용·메모 검색" aria-label="공부 글 검색"></div>
+    <div class="ncrow"><div class="tabs" id="noteCats" role="tablist" aria-label="카테고리"></div><span class="selw" id="noteByWrap"><select id="noteBy" aria-label="누구 자료인지 거르기" style="max-width:150px"><option value="">전체 출처</option><option value="AI 자동화 공장장">AI 자동화 공장장</option><option value="자갈">자갈</option><option value="알파남">알파남</option></select></span><input type="search" class="nsearch" id="noteQ" placeholder="제목·내용·메모 검색" aria-label="공부 글 검색"></div>
     <div class="seg vlseg useg" id="noteUse" role="group" aria-label="쓰는 곳" hidden></div>
     <!-- 2026-11-01 사용자: "공부탭 어딘가에 '사이트'라고 탭 넣어줘. 내가 봐야할 사이트들 저장해두게" → 목록은 SITES에 Claude가 더한다 -->
     <div id="siteList" class="bgrid" hidden></div>
@@ -2024,8 +2096,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         <div class="wh"><h2>바코드랩 SNS 학습자료</h2><span class="muted" id="vacodeCaptured"></span></div>
         <div class="ncrow" id="vacodeFilters" role="search" aria-label="바코드랩 자료 찾기">
           <input class="nsearch" type="search" id="vacodeQuery" aria-label="바코드랩 자료 검색" placeholder="제목·제작자·내용 검색">
-          <select class="nsearch" id="vacodePlatform" aria-label="플랫폼"><option value="">전체 플랫폼</option></select>
-          <select class="nsearch" id="vacodeCategory" aria-label="카테고리"><option value="">전체 카테고리</option></select>
+          <span class="selw"><select id="vacodePlatform" aria-label="플랫폼"><option value="">전체 플랫폼</option></select></span>
+          <span class="selw"><select id="vacodeCategory" aria-label="카테고리"><option value="">전체 카테고리</option></select></span>
         </div>
         <p class="lead" id="vacodeCount" role="status"></p>
         <div class="vacode-list" id="vacodeList" aria-label="저장한 SNS 자료"><div class="empty">저장한 자료를 불러오는 중이에요.</div></div>
@@ -2166,7 +2238,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 <!-- 2026-10-16 사용자: "모바일에서는 탭이 많아지니까 위로 올리면 탭 전부가 나타나게" → 아래 막대는 4개 + 전체, 막대를 위로 밀거나 손잡이·전체를 누르면 탭 전부 -->
 <nav class="tabbar" id="tabbar" aria-label="보드 메뉴(휴대폰)">
   <button type="button" class="tb-handle" data-tbmore aria-label="탭 전부 보기"><span></span></button>
-  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button><button data-go="coupang"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>쿠파스</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>배우기</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</button><button type="button" data-ytnote><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>유튜브 ↗</button></div>
+  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button><button data-go="coupang"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>쿠파스</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>배우기</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</button></div>
   <ul class="tb-main"><li><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button></li><li><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button></li><li><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button></li><li><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button></li><li><button type="button" data-tbmore aria-expanded="false" aria-controls="tbAll"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>전체</button></li></ul>
 </nav>
 
@@ -3022,6 +3094,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     return `${r.name} · ${rsNames[r.state]} · 예약 ${r.reserved}/${r.cap}\n${r.reason}\n` + r.slots.map(s => `${s.hour}시 · ${s.label}: ${s.result}`).join('\n');
   }
   function renderRoutineStatus(){
+    if (!$('rsRows')) return;
     if (!RSTATUS) { $('rsRows').innerHTML = '<div class="empty">회차 현황 자료가 아직 없어요.</div>'; return; }
     if (!rsDay) rsDay = RSTATUS.today;
     if (!rsMonth) rsMonth = RSTATUS.today.slice(0, 7);
@@ -3054,6 +3127,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     renderRoutineMonth();
   }
   function renderRoutineMonth(){
+    if (!$('rsGrass')) return;
     $('rsMonthLabel').textContent = rsMonth;
     $('rsMonthPrev').disabled = rsMonth <= RSTATUS.from.slice(0, 7);
     $('rsMonthNext').disabled = rsMonth >= RSTATUS.today.slice(0, 7);
@@ -3066,11 +3140,11 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       return `<button type="button" class="rs-cell" data-state="${r?.state || 'unknown'}" data-date="${date}" data-blog="${b.id}" title="${esc(label)}" aria-label="${esc(label)}"${date > RSTATUS.today ? ' disabled' : ''}></button>`;
     }).join('')).join('');
   }
-  $('rsDayPrev').addEventListener('click', () => { rsDay = rsAddDay(rsDay, -1); renderRoutineStatus(); });
-  $('rsDayNext').addEventListener('click', () => { rsDay = rsAddDay(rsDay, 1); renderRoutineStatus(); });
-  $('rsMonthPrev').addEventListener('click', () => { rsMonth = mAdd(rsMonth, -1); renderRoutineMonth(); });
-  $('rsMonthNext').addEventListener('click', () => { rsMonth = mAdd(rsMonth, 1); renderRoutineMonth(); });
-  $('rsGrass').addEventListener('click', e => {
+  $('rsDayPrev')?.addEventListener('click', () => { rsDay = rsAddDay(rsDay, -1); renderRoutineStatus(); });
+  $('rsDayNext')?.addEventListener('click', () => { rsDay = rsAddDay(rsDay, 1); renderRoutineStatus(); });
+  $('rsMonthPrev')?.addEventListener('click', () => { rsMonth = mAdd(rsMonth, -1); renderRoutineMonth(); });
+  $('rsMonthNext')?.addEventListener('click', () => { rsMonth = mAdd(rsMonth, 1); renderRoutineMonth(); });
+  $('rsGrass')?.addEventListener('click', e => {
     const cell = e.target.closest('[data-date]'); if (!cell || !RSTATUS) return;
     const r = RSTATUS.days[cell.dataset.date]?.rows.find(x => x.blog === cell.dataset.blog);
     $('rsSelection').textContent = cell.title;
@@ -4907,13 +4981,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       const inBase = T.base && T.base.from <= x.d && x.d <= T.base.to;
       const segs = x.won ? B.map(b => `<i style="display:block;height:${h(x.won[b] || 0)}px;background:${colorOf(b)}"></i>`).reverse().join('') : '';
       const tip = x.won ? `${x.d} · 합계 ${fmt(x.total)}원 · 조회 ${fmt(x.views)}회\n` + B.map(b => `${N[b] || b} ${fmt(x.won[b])}원`).join('\n') : `${x.d} · 아직 자료 없음`;
-      return `<div title="${esc(tip)}" style="flex:1 1 0;min-width:14px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative">
-        <small class="num muted" style="font-size:var(--fs-xs);height:12px">${x.total ? Math.round(x.total / 100) / 10 + 'k' : ''}</small>
-        <div style="position:relative;height:150px;width:100%;display:flex;align-items:flex-end;justify-content:center;${inBase ? 'background:var(--line);border-radius:var(--r-s)' : ''}">
-          ${g ? `<span style="position:absolute;left:0;right:0;bottom:${h(g)}px;border-top:2px dashed var(--bad)"></span>` : ''}
-          <div style="width:70%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:3px 3px 0 0;overflow:hidden">${segs || '<i style="display:block;height:2px;background:var(--line)"></i>'}</div></div>
-        <small class="num muted" style="font-size:var(--fs-xs)">${m !== pm ? m + '/' + dd : dd}</small>
-        <small class="num muted" style="font-size:var(--fs-xs)">${x.views ? fmt(x.views) : ''}</small></div>`;
+      return `<div class="adt-col" title="${esc(tip)}">
+        <small class="num muted adt-lbl">${x.total ? Math.round(x.total / 100) / 10 + 'k' : ''}</small>
+        <div class="adt-bar-wrap${inBase ? ' is-base' : ''}">
+          ${g ? `<span class="adt-goal" style="bottom:${h(g)}px"></span>` : ''}
+          <div class="adt-bar">${segs || '<i class="adt-empty"></i>'}</div></div>
+        <small class="num muted adt-lbl adt-date">${m !== pm ? m + '/' + dd : dd}</small>
+        <small class="num muted adt-lbl">${x.views ? fmt(x.views) : ''}</small></div>`;
     }).join('');
     const legend = B.map(b => `<span class="key"><i class="sw" style="background:${colorOf(b)}"></i>${esc(N[b] || b)}</span>`).join('') + '<span class="key"><i class="sw" style="background:none;border-top:2px dashed var(--bad);height:0"></i>그 주 목표</span><span class="key"><i class="sw" style="background:var(--line)"></i>기준선 주</span>';
     const base = T.base || {};
@@ -4923,13 +4997,22 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const last = W.slice().reverse().find(w => w.avg) || null, cur = last ? last.avg.blogs : (base.blogs || {});
     const rows = B.map(b => { const v = cur[b], g = (T.blogGoal || {})[b];
       return `<tr><td><span class="sw" style="background:${colorOf(b)}"></span> ${esc(N[b] || b)}</td><td class="r num">${fmt((base.blogs || {})[b])}</td><td class="r num" style="font-weight:700">${fmt(v)}</td><td class="r num muted">${fmt(g)}</td></tr>`; }).join('');
-    const verdicts = W.filter(w => w.verdict).map(w => `<li>${esc(w.verdict)}</li>`).join('');
+    const verdicts = W.filter(w => w.verdict).map(w => {
+      const s = String(w.verdict), idx = s.indexOf(':');
+      if (idx > 0 && idx < 20) {
+        const tag = s.slice(0, idx).trim(), rest = s.slice(idx + 1).trim();
+        const cls = /달성/.test(tag) ? 'ok' : /미달|실패/.test(tag) ? 'bad' : '';
+        return `<li class="adt-vitem"><span class="pill ${cls}">${esc(tag)}</span><span class="adt-vtxt">${esc(rest)}</span></li>`;
+      }
+      return `<li class="adt-vitem"><span class="adt-vtxt">${esc(s)}</span></li>`;
+    }).join('');
     box.innerHTML = `<div class="kwsum">${sums.join('')}</div>
-      <div style="display:flex;gap:2px;align-items:flex-end;overflow-x:auto;padding:4px 0">${cols}</div>
+      <div class="adt-chart">${cols}</div>
       <div class="legend">${legend}</div>
       <div class="tw"><table><thead><tr><th>블로그(하루 평균)</th><th class="r">기준선</th><th class="r">${last ? esc(last.label) : '지금'}</th><th class="r">목표</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div><b>판정</b>${verdicts ? `<ul style="margin:6px 0 0">${verdicts}</ul>` : '<p class="muted sm" style="margin:4px 0 0">1주차(12/08~12/14) 자료가 다 들어오는 12/15 아침, 2주차는 12/22 아침에 여기에 한 줄씩 적혀요.</p>'}</div>
+      <div class="adt-verdict"><b class="adt-vhead">판정</b>${verdicts ? `<ul class="adt-vlist">${verdicts}</ul>` : '<p class="muted sm" style="margin:0">1주차(12/08~12/14) 자료가 다 들어오는 12/15 아침, 2주차는 12/22 아침에 여기에 한 줄씩 적혀요.</p>'}</div>
       <p class="foot">${esc(T.note || '')}</p>`;
+    requestAnimationFrame(() => { const c = box.querySelector('.adt-chart'); if (c && c.scrollWidth > c.clientWidth) c.scrollLeft = c.scrollWidth; });
   }
 
   function renderAnalysis(){
@@ -5127,7 +5210,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     rows.slice(0, 10).forEach(r => new Set((r.title.match(/[가-힣A-Za-z0-9]{2,}/g) || []).filter(w => !POP_STOP.has(w) && !/^\d+$/.test(w))).forEach(w => cnt.set(w, (cnt.get(w) || 0) + 1)));
     const words = [...cnt.entries()].filter(e => e[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 8);
     $('popHint').innerHTML = words.length ? `상위 10개 제목에 자주 나온 말: ${words.map(([w, n]) => `<span class="ktag b" style="margin:0 4px 4px 0">${esc(w)} ${n}</span>`).join('')}` : '상위 10개 제목에 3번 이상 겹치는 말은 없어요.';
-    $('popBox').innerHTML = rows.length ? `<table><thead><tr><th class="r">#</th><th>제목</th><th class="hide-s">작성일</th><th class="r hide-s">하루 최고</th><th class="r">조회수</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="r num muted">${i + 1}</td><td>${r.logno ? `<a href="https://blog.naver.com/${esc((ALL.find(b => b.id === r.blog) || {}).addr || r.blog)}/${esc(r.logno)}" target="_blank" rel="noopener" title="새 창에서 글 열기" style="color:inherit;text-decoration:none">${esc(r.title)} <span class="muted sm">↗</span></a>` : esc(r.title)}${POP_B === 'all' ? ` <span class="muted sm" style="white-space:nowrap"><span class="sw" style="background:${(ALL.find(b => b.id === r.blog) || {}).key || 'var(--muted)'};margin:0 4px 0 6px"></span>${esc((ALL.find(b => b.id === r.blog) || {}).name || r.blog)}</span>` : ''}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written || '')}</td><td class="r num muted hide-s">${r.best}</td><td class="r num" style="font-weight:700">${r.views.toLocaleString()}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">그 기간에 조회된 글이 없어요.</div>';
+    $('popBox').innerHTML = rows.length ? `<table><thead><tr><th class="r nowrap">#</th><th>제목</th><th class="hide-s">작성일</th><th class="r hide-s">하루 최고</th><th class="r nowrap">조회수</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="r num muted nowrap">${i + 1}</td><td>${r.logno ? `<a href="https://blog.naver.com/${esc((ALL.find(b => b.id === r.blog) || {}).addr || r.blog)}/${esc(r.logno)}" target="_blank" rel="noopener" title="새 창에서 글 열기" style="color:inherit;text-decoration:none">${esc(r.title)} <span class="muted sm">↗</span></a>` : esc(r.title)}${POP_B === 'all' ? ` <span class="muted sm" style="white-space:nowrap"><span class="sw" style="background:${(ALL.find(b => b.id === r.blog) || {}).key || 'var(--muted)'};margin:0 4px 0 6px"></span>${esc((ALL.find(b => b.id === r.blog) || {}).name || r.blog)}</span>` : ''}</td><td class="num muted hide-s" style="white-space:nowrap">${esc(r.written || '')}</td><td class="r num muted hide-s">${r.best}</td><td class="r num nowrap" style="font-weight:700">${r.views.toLocaleString()}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">그 기간에 조회된 글이 없어요.</div>';
   }
   $('popSel').addEventListener('change', e => { POP_B = e.target.value; try { localStorage.setItem('board.popb', POP_B); } catch (err) {} renderPopular(); });
   $('popD').addEventListener('click', e => { const b = e.target.closest('[data-pd]'); if (!b) return; POP_D = +b.dataset.pd; try { localStorage.setItem('board.popd', POP_D); } catch (err) {} renderPopular(); });
@@ -5174,11 +5257,15 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const wk = lastWeek(todos), list = todos.filter(t => t.week === wk).sort((a,b) => (a.status==='done') - (b.status==='done') || (a.order||0) - (b.order||0));
     const done = list.filter(t => t.status === 'done').length;
     $('todoCount').textContent = `${wk} 주 · ${done}/${list.length} 끝남`;
-    $('todos').innerHTML = list.map(t => `<div class="todo ${t.status==='done'?'done':''} ${t.status==='skip'?'done':''}" data-todo="${esc(t.id)}">
-      ${(() => { const K = KIND[t.kind] || KIND['확인']; return `<span class="kd" style="--tint:${K.tint};--key:${K.key}"><i>${K.ico}</i>${esc(t.kind||'')}</span>`; })()}
-      <div style="min-width:0"><div class="tt">${esc(t.title)}${['queued','writing'].includes(t.status) ? `<span class="st">${WST[t.status]}</span>` : ''}</div><div class="td">${bchip(t.blog)} ${esc(t.detail||'')}${t.from?' · 키워드: '+esc(t.from):''}</div></div>
+    $('todos').innerHTML = list.map(t => {
+      const K = KIND[t.kind] || KIND['확인'];
+      const sub = [t.detail, t.from ? '키워드: ' + t.from : ''].filter(Boolean).join(' · ');
+      return `<div class="todo ${t.status==='done'?'done':''} ${t.status==='skip'?'done':''}" data-todo="${esc(t.id)}">
+      <span class="kd" style="--tint:${K.tint};--key:${K.key}"><i>${K.ico}</i>${esc(t.kind||'')}</span>
+      <div class="todo-body"><div class="tt">${esc(t.title)}${['queued','writing'].includes(t.status) ? `<span class="st">${WST[t.status]}</span>` : ''}</div><div class="td">${bchip(t.blog)}${sub ? `<span class="todo-sub">${esc(sub)}</span>` : ''}</div></div>
       <div class="ac"><button data-tact="done" class="${t.status==='done'?'on':''}" ${canWrite?'':'disabled'}>끝남</button><button data-tact="skip" class="${t.status==='skip'?'on':''}" ${canWrite?'':'disabled'}>건너뜀</button></div>
-    </div>`).join('');
+    </div>`;
+    }).join('');
   }
 
   function renderMemos(){
@@ -5358,7 +5445,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (!tabs.find(t => t[0] === noteCat)) noteCat = 'all';
     $('noteCats').innerHTML = tabs.map(([k, l]) => `<button class="tab${k==='sites'?' sitetab':''}" role="tab" aria-selected="${k===noteCat}" data-ncat="${esc(k)}">${esc(l)}</button>`).join('');
     const onSites = noteCat === 'sites', onVid = noteCat === 'video';
-    $('siteList').hidden = !onSites; $('vlBox').hidden = !onVid; $('studyBox').hidden = onSites || onVid; $('noteQ').hidden = onSites; if ($('noteBy')) $('noteBy').hidden = onSites || onVid;
+    $('siteList').hidden = !onSites; $('vlBox').hidden = !onVid; $('studyBox').hidden = onSites || onVid; $('noteQ').hidden = onSites; if ($('noteBy')) $('noteBy').hidden = onSites || onVid; if ($('noteByWrap')) $('noteByWrap').hidden = onSites || onVid;
     if ($('noteUse')) $('noteUse').hidden = onSites;
     $('noteQ').placeholder = onVid ? '번호(영상 12)·제목·내용 검색' : '제목·내용·메모 검색';
     if (onSites) { $('siteList').innerHTML = SITES.map(benchCard).join('') || '<div class="empty">아직 저장한 사이트가 없어요.</div>'; return; }
@@ -5391,7 +5478,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <div class="docmeta">${n.no?`<span class="num"><b>${n.no}</b></span>`:''}<span>${n.kind==='tip'?'꿀팁 · '+esc(n.cat):n.kind==='mine'?'내 글 · '+esc(n.cat||'내 글'):'강의 정리'}</span><span>${esc(n.src||'')}</span><span class="num">${esc(ymd(n.date))}</span>${n.edited?`<span class="num">고친 날 ${esc(ymd(n.edited))}</span>`:''}</div>
       <h3>${esc(n.title)}</h3>
       ${useTagsHtml(n.channels, 'uchips uchips-d')}
-      <div class="row">${n.kind==='mine' && canWrite ? `<button class="sb" type="button" data-nedit="${esc(n.id)}">편집</button><button class="sb danger" type="button" data-ndel="${esc(n.id)}">삭제</button>` : ''}${dlCap ? `<button class="sb" type="button" data-ndl="${esc(n.id)}">md로 내려받기</button>` : ''}${ttsOk ? `<button class="sb" type="button" data-tts="${esc(n.id)}">듣기</button><button class="sb" type="button" data-ttsstop hidden>끝내기</button><select class="nsearch" data-ttsrate aria-label="읽는 빠르기" style="width:auto;padding:5px 10px">${[1, 1.3, 1.5, 2].map(r => `<option value="${r}"${r === ttsRate() ? ' selected' : ''}>${r}배</option>`).join('')}</select><select class="nsearch" data-ttsvoice aria-label="목소리" style="width:auto;max-width:190px;padding:5px 10px" hidden></select><span class="saved" id="ttsMsg" role="status"></span>` : ''}<span class="saved" id="ndMsg" role="status"></span></div>
+      <div class="row">${n.kind==='mine' && canWrite ? `<button class="sb" type="button" data-nedit="${esc(n.id)}">편집</button><button class="sb danger" type="button" data-ndel="${esc(n.id)}">삭제</button>` : ''}${dlCap ? `<button class="sb" type="button" data-ndl="${esc(n.id)}">md로 내려받기</button>` : ''}${ttsOk ? `<button class="sb" type="button" data-tts="${esc(n.id)}">듣기</button><button class="sb" type="button" data-ttsstop hidden>끝내기</button><span class="selw selw-sm"><select data-ttsrate aria-label="읽는 빠르기">${[1, 1.3, 1.5, 2].map(r => `<option value="${r}"${r === ttsRate() ? ' selected' : ''}>${r}배</option>`).join('')}</select></span><span class="selw selw-sm" data-ttsvoice-w hidden><select data-ttsvoice aria-label="목소리" style="max-width:190px" hidden></select></span><span class="saved" id="ttsMsg" role="status"></span>` : ''}<span class="saved" id="ndMsg" role="status"></span></div>
       ${n.audio ? `<audio controls preload="none" data-audio="${esc(n.id)}" src="${esc(n.audio)}" style="width:100%"></audio>` : ''}
       <article class="md">${mdToHtml(n.md)}</article>
       ${n.kind!=='mine' ? `<div class="nmemo"><b>내 메모</b>${canWrite && db ? `<textarea id="nmText" data-id="${esc(n.id)}" placeholder="이 글을 보고 떠오른 생각이나 해 볼 일을 적어 두세요. 저장하면 옵시디언 원본 md의 '내 메모' 칸에도 들어가요." aria-label="내 메모">${esc(n.myMemo||'')}</textarea>
@@ -5512,7 +5599,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     b.textContent = mine && TTS.on ? '잠깐 멈춤' : mine && TTS.i > 0 ? '이어 듣기' : '듣기';
     if (st) st.hidden = !(mine && (TTS.on || TTS.i > 0));
     const vs = document.querySelector('[data-ttsvoice]');
-    if (vs) { const list = ttsVoices(), cur = ttsVoice(); vs.hidden = list.length < 2; if (vs.options.length !== list.length) vs.innerHTML = list.map(v => `<option value="${esc(v.name)}">${esc(v.name)}</option>`).join(''); if (cur) vs.value = cur.name; }
+    if (vs) { const list = ttsVoices(), cur = ttsVoice(); vs.hidden = list.length < 2; const vw = vs.closest('[data-ttsvoice-w]'); if (vw) vw.hidden = vs.hidden; if (vs.options.length !== list.length) vs.innerHTML = list.map(v => `<option value="${esc(v.name)}">${esc(v.name)}</option>`).join(''); if (cur) vs.value = cur.name; }
     if (m) m.textContent = msg || (mine && (TTS.on || TTS.i > 0) ? (TTS.i + 1) + ' / ' + TTS.parts.length : '글에서 단어를 누르면 거기부터 읽어요');
   }
   function ttsSpeak(){

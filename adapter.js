@@ -50,8 +50,10 @@
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const css = document.createElement('style');
     css.textContent = `
-#fxBar{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:24px;z-index:900;display:flex;border-radius:999px;overflow:hidden;border:1px solid var(--edge,#e5e8eb);background:var(--solid,#fff);box-shadow:0 4px 14px rgba(0,0,0,.12);font:600 13px/1 system-ui,sans-serif;opacity:.92}
-#fxBar button{border:0;background:none;color:var(--ink2,#333d4b);padding:0 13px;min-height:40px;cursor:pointer;font:inherit}
+#fxBar{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:24px;z-index:900;display:flex;border-radius:999px;overflow:hidden;border:1px solid var(--edge,#e5e8eb);background:var(--solid,#fff);box-shadow:0 4px 14px rgba(0,0,0,.12);font:600 13px/1 system-ui,sans-serif;opacity:.92;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .15s ease,box-shadow .15s ease}
+#fxBar.fx-dragging{transform:scale(1.05);box-shadow:0 10px 28px rgba(0,0,0,.24);opacity:1;touch-action:none;cursor:grabbing}
+#fxBar.fx-dragging button{pointer-events:none}
+#fxBar button{border:0;background:none;color:var(--ink2,#333d4b);padding:0 13px;min-height:40px;cursor:pointer;font:inherit;-webkit-touch-callout:none}
 #fxBar button+button{border-left:1px solid var(--edge,#e5e8eb);color:var(--muted,#4e5968);padding:0 12px}
 #fxBar button:hover{background:var(--soft,#f2f4f6)}
 #fxBar b{display:inline-block;min-width:18px;padding:3px 5px;margin-left:5px;border-radius:999px;background:var(--ink,#191f28);color:var(--solid,#fff);font-size:11px;text-align:center}
@@ -84,10 +86,86 @@ html.dark .fx-chip.ask{color:#e3c27d}
     document.head.appendChild(css);
 
     const bar = mk('div'); bar.id = 'fxBar';
-    const bPick = mk('button', '', '✎ 수정 요청'); bPick.type = 'button'; bPick.title = '고칠 곳을 찍고 메모 남기기';
-    const bList = mk('button'); bList.type = 'button'; bList.title = '남긴 수정 요청 보기';
+    const bPick = mk('button', '', '✎ 수정 요청'); bPick.type = 'button'; bPick.title = '고칠 곳을 찍고 메모 남기기 (길게 눌러 위치 이동)';
+    const bList = mk('button'); bList.type = 'button'; bList.title = '남긴 수정 요청 보기 (길게 눌러 위치 이동)';
     bar.append(bPick, bList);
     document.body.appendChild(bar);
+    // 2026-12-19 모바일·터치에서 버튼이 다른 UI를 가릴 때 길게 눌러 원하는 자리로 이동 (위치 기억)
+    const POS_KEY = 'board.fxbar.pos';
+    let dragActive = false, dragMoved = false, suppressClick = false, holdTimer = null, dragPid = null, sx = 0, sy = 0, ox = 0, oy = 0;
+    function clampBar(x, y) {
+      const r = bar.getBoundingClientRect(), w = r.width || 160, h = r.height || 42, pad = 8;
+      const nx = Math.max(pad, Math.min(window.innerWidth - w - pad, x));
+      const ny = Math.max(pad, Math.min(window.innerHeight - h - pad, y));
+      bar.style.left = nx + 'px';
+      bar.style.top = ny + 'px';
+      bar.style.bottom = 'auto';
+      bar.style.right = 'auto';
+      return { x: Math.round(nx), y: Math.round(ny) };
+    }
+    function restoreBar() {
+      try {
+        const raw = localStorage.getItem(POS_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (typeof p.x === 'number' && typeof p.y === 'number') clampBar(p.x, p.y);
+      } catch (e) {}
+    }
+    requestAnimationFrame(restoreBar);
+    window.addEventListener('resize', () => {
+      if (bar.style.top && bar.style.top !== 'auto') {
+        const r = bar.getBoundingClientRect();
+        clampBar(r.left, r.top);
+      }
+    });
+    function cancelHold() { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } }
+    bar.addEventListener('contextmenu', e => { if (dragActive || holdTimer) e.preventDefault(); });
+    bar.addEventListener('pointerdown', e => {
+      if (e.button && e.button !== 0) return;
+      dragPid = e.pointerId;
+      sx = e.clientX; sy = e.clientY;
+      dragActive = false; dragMoved = false;
+      const r = bar.getBoundingClientRect();
+      ox = r.left; oy = r.top;
+      cancelHold();
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        dragActive = true;
+        bar.classList.add('fx-dragging');
+        try { bar.setPointerCapture(dragPid); } catch (err) {}
+        try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+        clampBar(ox, oy);
+      }, 280);
+    });
+    bar.addEventListener('pointermove', e => {
+      if (dragPid !== e.pointerId) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!dragActive) {
+        if (Math.hypot(dx, dy) > 8) cancelHold();
+        return;
+      }
+      e.preventDefault();
+      if (Math.hypot(dx, dy) > 3) dragMoved = true;
+      clampBar(ox + dx, oy + dy);
+    }, { passive: false });
+    function endDrag(e) {
+      if (dragPid !== e.pointerId) return;
+      cancelHold();
+      if (dragActive) {
+        dragActive = false;
+        bar.classList.remove('fx-dragging');
+        try { bar.releasePointerCapture(dragPid); } catch (err) {}
+        const r = bar.getBoundingClientRect();
+        const saved = clampBar(r.left, r.top);
+        try { localStorage.setItem(POS_KEY, JSON.stringify(saved)); } catch (err) {}
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 350);
+      }
+      dragPid = null;
+    }
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+    bar.addEventListener('click', e => { if (suppressClick) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     const box = mk('div'); box.id = 'fxBox'; document.body.appendChild(box);
 
     let items = [], picking = false, tip = null, dlg = null, list = null;
