@@ -18,11 +18,13 @@
   /* 색(밝은 화면). 2026-11-07 bland.kr 값 + 2026-10-16 3.0 블로그 구분 색. 2026-11-16 정리: 세 군데 흩어져 있던 것을 여기 한곳으로 */
   /* 2026-12-10 겉모양 통일(Juice-1 시안 기준, 원본 board/notes/juice_시안_20261210): 흰 바탕 + 먹색 글자·단추 + 얇은 회색 선, 강조는 차분한 초록 하나.
      보조 글자(--muted)는 시안(#858585)보다 진하게 잡았다: 폰에서 작은 글자가 흐리면 안 읽힌다 */
-  --bg:#ffffff; --solid:#ffffff; --soft:#f5f5f3; --thbg:#fafafa;
-  --edge:#e6e6e6; --line:#eeeeee;
-  --ink:#171717; --ink2:#333333; --muted:#666666; --muted2:#777777; --faint:#999999;
-  --btn:#171717; --btn-fg:#ffffff; --acc:#4b8e70; --acc2:#8bb996; --acct:#43624f; --accs:#e8f0e9; --focus:#4b8e70;
-  --pill:#f5f5f3; --pill-fg:#555555;
+  /* 2026-12-19 애플 느낌 전환(가지 board-apple, 시안): 애플 회색 바탕 + 흰 카드 + 옅은 그림자, 강조는 차분한 파랑 하나(쨍한 #007AFF 아님). 옛 값은 git main 가지의 이 줄 */
+  --bg:#f5f5f7; --solid:#ffffff; --soft:#ececf0; --thbg:#fafafc;
+  --edge:#e3e3e8; --line:#ebebef;
+  --ink:#1d1d1f; --ink2:#3a3a3c; --muted:#6e6e73; --muted2:#7c7c80; --faint:#8e8e93;
+  --btn:#2f6fc9; --btn-fg:#ffffff; --acc:#2f6fc9; --acc2:#9dbbe6; --acct:#245aa6; --accs:#e8f0fb; --focus:#2f6fc9;
+  --pill:#ececf0; --pill-fg:#3a3a3c;
+  --seg-on:#ffffff; /* 세그먼트(탭·묶음 단추)에서 고른 알약 면 */
   --ok:#43624f; --warn:#94672a; --bad:#9b3535;
   --t1:#e8f4e5; --t2:#e5eefb; --t3:#eeeafd; --t4:#fdefe2; --t5:#eceef6; --t6:#e2f5ee;
   --k1:#2f8a4e; --k2:#2f69c9; --k3:#6a4fd6; --k4:#c86a1e; --k5:#5b6280; --k6:#1f8a6c;
@@ -31,30 +33,38 @@
   /* 그래프 파스텔(--p, 조회수 추이)·벽돌(--b, 발행 벽돌·달력 점 = 아이콘 배경색 계열). 기능 코드가 'var(--p' + 번호로 쓴다 */
   --p1:#93d3a8;--p2:#9dc0f2;--p3:#bfaff3;--p4:#f5bf8f;--p5:#b3bad6;--p6:#8fd6c0;
   --b1:color-mix(in srgb,var(--t1) 74%,var(--k1));--b2:color-mix(in srgb,var(--t2) 74%,var(--k2));--b3:color-mix(in srgb,var(--t3) 74%,var(--k3));--b4:color-mix(in srgb,var(--t4) 74%,var(--k4));--b5:color-mix(in srgb,var(--t5) 74%,var(--k5));--b6:color-mix(in srgb,var(--t6) 74%,var(--k6));
-  --gbar:linear-gradient(90deg,#8bb996,#4b8e70);
-  --shadow:none;
+  --gbar:linear-gradient(90deg,#9dbbe6,#2f6fc9);
+  /* 그림자 세 가지: 카드(--shadow) · 고른 알약·사이드바 항목(--shadow-s) · 말풍선·떠 있는 상자(--shadow-pop). 이보다 진하게 하지 않는다 */
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  --shadow-s:0 1px 2px rgba(0,0,0,.08),0 1px 6px rgba(0,0,0,.04);
+  --shadow-pop:0 8px 28px rgba(0,0,0,.12);
+  --topbar-h:60px; /* 넓은 화면 위 막대 높이(왼쪽 메뉴가 그 아래에 붙음) */
   /* 크기 토큰(2026-12-10 통일): 글자 크기는 아래 8단계, 굵기는 400·500·700, 모서리는 --r-s(단추·칩·입력 칸)·--r-card(카드) 두 가지만 쓴다.
      새 화면을 만들 때 px 값을 직접 적지 않고 이 변수를 쓴다 */
-  --fs-xs:11px; --fs-s:12px; --fs-m:13px; --fs-l:14px; --fs-base:16px; --fs-h:20px; --fs-d:24px; --fs-xl:28px;
-  --r-s:4px; --r-card:12px;
-  --fs-chip:12px; --r-pill:4px;
-  --sans:"BPretendard","BSuit","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --fs-xs:11px; --fs-s:12px; --fs-m:13px; --fs-l:14px; --fs-base:16px; --fs-h:20px; --fs-d:28px; --fs-xl:34px;
+  --r-s:8px; --r-l:12px; --r-card:18px;
+  --fs-chip:12px; --r-pill:999px;
+  /* 영문·숫자는 SF(애플 기기 글꼴), 한글은 기기 글꼴 → 넣어 둔 Pretendard. 외부 글꼴은 부르지 않는다 */
+  --sans:-apple-system,"BlinkMacSystemFont","SF Pro Text","BPretendard","BSuit","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color-scheme:light;
 }
 /* 앱 테마(data-theme)는 따르지 않는다: Claude 앱이 다크면 data-theme="dark"가 붙어 버튼이 안 먹었다(2026-10-07). 버튼이 붙이는 .dark만 본다 */
 :root.dark{
-  --bg:#0e1016; --solid:#161922; --soft:#1c2029; --thbg:#1c2029;
-  --edge:#272b37; --line:#232733;
-  --ink:#eef0f6; --ink2:#d6dae4; --muted:#a3a9b8; --muted2:#8d94a3; --faint:#757c8c;
-  --btn:#7c9dff; --btn-fg:#0e1016; --acc:#7c9dff; --acc2:#a78bfa; --acct:#8db4ff; --accs:#1a2a44; --focus:#8db4ff;
-  --pill:#232733; --pill-fg:#d6dae4;
+  /* 2026-12-19 애플 다크: 바탕 검정 · 카드 #1c1c1e · 옅은 면 #2c2c2e · 선 #38383a · 글자 #f5f5f7 · 보조 #a1a1a6 · 강조 #4a8fe7 */
+  --bg:#000000; --solid:#1c1c1e; --soft:#2c2c2e; --thbg:#1c1c1e;
+  --edge:#38383a; --line:#2c2c2e;
+  --ink:#f5f5f7; --ink2:#e5e5ea; --muted:#a1a1a6; --muted2:#a1a1a6; --faint:#8e8e93;
+  --btn:#4a8fe7; --btn-fg:#ffffff; --acc:#4a8fe7; --acc2:color-mix(in srgb,#4a8fe7 55%,#1c1c1e); --acct:#4a8fe7; --accs:color-mix(in srgb,#4a8fe7 20%,#1c1c1e); --focus:#4a8fe7;
+  --pill:#2c2c2e; --pill-fg:#e5e5ea;
+  --seg-on:color-mix(in srgb,#f5f5f7 22%,#2c2c2e);
+  --shadow:none; --shadow-s:0 1px 2px rgba(0,0,0,.4); --shadow-pop:0 8px 28px rgba(0,0,0,.6);
   --ok:#7ed99b; --warn:#eab65a; --bad:#ef7a6d;
   --t1:#1c3125; --t2:#1a2a44; --t3:#272148; --t4:#3d2a19; --t5:#232637; --t6:#15332b;
   --k1:#7ed99b; --k2:#8db4ff; --k3:#b9a6ff; --k4:#f5ad6b; --k5:#b4bbd8; --k6:#6fdcb9;
   --k7:#f58bb0; --k8:#67d4ea; --k9:#f0c75e; --k10:#a9dc6a; --k11:#d3a6f7; --k12:#9aa8f0;
   --t7:#3d1a28; --t8:#12323b; --t9:#3a2f12; --t10:#26331a; --t11:#2f1b40; --t12:#1f2440;
   --p1:#8fcfa4;--p2:#93b6ec;--p3:#b3a3ee;--p4:#efb585;--p5:#a8b0cf;--p6:#86cbb5;
-  --gbar:linear-gradient(90deg,#6f9bff,#a78bfa);
+  --gbar:linear-gradient(90deg,#2f6fc9,#4a8fe7);
   color-scheme:dark;
 }
 /* 윈도우(.os-win, 위 스크립트가 붙임)에서만 맑은 고딕을 맨 앞에. 모든 글자는 body의 var(--sans)를 이어받는다(숫자 전용 글꼴 지정 없음) */
@@ -181,7 +191,7 @@ button{font:inherit;color:inherit}
 [data-isubp],[data-isubp]>section,#anList,#anList>article,.md{min-width:0}
 @media (max-width:640px){.md th,.md td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.md table{font-size:var(--fs-m)}.md th,.md td{padding:6px 5px}}.md th,.md td{white-space:nowrap}.md pre{max-width:100%}
 
-.itile{width:44px;height:44px;border-radius:var(--r-card);background:var(--solid);display:grid;place-items:center;box-shadow:0 2px 8px rgba(40,44,80,.08);font-weight:700;color:var(--key);font-size:var(--fs-base)}
+.itile{width:44px;height:44px;border-radius:var(--r-l);background:var(--solid);display:grid;place-items:center;box-shadow:var(--shadow-s);font-weight:700;color:var(--key);font-size:var(--fs-base)}
 .itile svg{width:22px;height:22px;fill:none;stroke:var(--key);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .dots{display:flex;flex-wrap:wrap;gap:4px}
@@ -481,7 +491,7 @@ select option,select optgroup{background:var(--solid);color:var(--ink)}
 .kq b{font-size:var(--fs-base);font-weight:700}
 .kbi{position:relative;width:26px;height:26px;border-radius:50%;border:0;padding:0;font:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer;flex:none;display:grid;place-items:center}
 .kbi-wrap{position:relative;display:inline-flex;flex:none}
-.kbi-tip{position:absolute;top:calc(100% + 6px);left:0;z-index:5;display:grid;justify-items:start;gap:5px;min-width:max-content;padding:9px 11px;border:1px solid var(--edge);border-radius:var(--r-s);background:var(--solid);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.15);font-size:var(--fs-m)}
+.kbi-tip{position:absolute;top:calc(100% + 6px);left:0;z-index:5;display:grid;justify-items:start;gap:5px;min-width:max-content;padding:9px 11px;border:1px solid var(--edge);border-radius:var(--r-s);background:var(--solid);color:var(--ink);box-shadow:var(--shadow-pop);font-size:var(--fs-m)}
 .kbi-tip[hidden]{display:none}
 .kbi-cites{border-radius:var(--r-pill);padding:2px 8px;background:var(--accs);color:var(--acct);font-weight:700}
 .kbi-date{color:var(--muted);font-size:var(--fs-xs)}
@@ -601,8 +611,8 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 /* 2026-11-01 사용자 댓글 '컬러 하늘색으로 변경해조 강조하게': 공부 > 사이트 탭만 하늘색 */
 .tab.sitetab{background:var(--accs);border-color:var(--acc2);color:var(--acct)}
 .tab.sitetab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-:root.dark .tab.sitetab{background:#0c3247;border-color:#0e7490;color:#7dd3fc}
-:root.dark .tab.sitetab[aria-selected="true"]{background:#38bdf8;border-color:#38bdf8;color:#0b1220}
+:root.dark .tab.sitetab{background:var(--accs);border-color:transparent;color:var(--acct)}
+:root.dark .tab.sitetab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--btn-fg)}
 .seg{background:var(--soft);border-color:var(--edge)}
 .gcard2 .role{background:color-mix(in srgb,var(--key) 10%,var(--solid));border-color:transparent}
 
@@ -935,7 +945,7 @@ details.grule ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-siz
 /* 2026-11-16 쇼커 > 노출과매출 그래프: 커서·터치로 그날 숫자 */
 .ex-wrap{position:relative}
 .ex-svg{touch-action:pan-y;cursor:crosshair}
-.ex-tip{position:absolute;top:4px;z-index:5;min-width:160px;max-width:240px;padding:8px 10px;border-radius:var(--r-s);background:var(--solid);border:1px solid var(--edge);box-shadow:0 6px 18px rgba(0,0,0,.14);font-size:var(--fs-s);line-height:1.55;pointer-events:none}
+.ex-tip{position:absolute;top:4px;z-index:5;min-width:160px;max-width:240px;padding:8px 10px;border-radius:var(--r-s);background:var(--solid);border:1px solid var(--edge);box-shadow:var(--shadow-pop);font-size:var(--fs-s);line-height:1.55;pointer-events:none}
 .ex-tip>b:first-child{display:block;margin-bottom:2px}
 /* 2026-11-16 쇼커 그래프·노출과매출 조회 기간 설정(쇼핑커넥트 판매 실적 화면 모양) */
 .prd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border:1px solid var(--edge);border-radius:var(--r-card);background:var(--soft)}
@@ -1119,7 +1129,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 /* 2026-11-21 설명 툴팁: (?) 아이콘 .qi + 말풍선 #qtip(한 개, 00-core.js) */
 .qi{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;margin-left:5px;border-radius:50%;border:1px solid var(--faint);color:var(--muted);font-size:var(--fs-xs);font-weight:500;line-height:1;font-style:normal;vertical-align:1px;cursor:help;user-select:none}
 .qi:hover,.qi:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
-#qtip{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));padding:9px 12px;border-radius:var(--r-s);background:var(--solid);color:var(--ink);border:1px solid var(--edge);box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:var(--fs-s);line-height:1.6;white-space:pre-line;pointer-events:none;text-align:left}
+#qtip{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));padding:9px 12px;border-radius:var(--r-s);background:var(--solid);color:var(--ink);border:1px solid var(--edge);box-shadow:var(--shadow-pop);font-size:var(--fs-s);line-height:1.6;white-space:pre-line;pointer-events:none;text-align:left}
 #qtip[hidden]{display:none}
 .kstat>span:first-child{display:flex;align-items:center}
 /* 2026-12-03 공부 > 영상 학습: 썸네일 카드 격자 + 상세(학습 화면 iframe) */
@@ -1318,24 +1328,174 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .cp-dev{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--ink2)}
 @media (max-width:860px){.cp-months,.cp-split{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:540px){.cp-mcard{padding:12px 14px}.cp-mgrid{grid-template-columns:minmax(0,1fr)}.cp-bval{white-space:normal}}
+
+/* ===== 2026-12-19 애플 느낌 전환(가지 board-apple, 시안) — 위 규칙을 덮어씀. 되돌리기 = main 가지의 board/src 그대로 =====
+   사용자 "운영판 화면에 애플 느낌으로 … 구조까지 바꿔", "내가 마음에 안 들 수도 있으니까 되돌릴 수 있도록". 기준 board/DESIGN_SYSTEM.md · ~/.claude/skills/apple-design.
+   회색 바탕(#f5f5f7) 위 흰 카드 + 옅은 그림자, 반투명 유리 위 막대·아래 탭 막대, 세그먼트 컨트롤(탭·묶음 단추), 큰 제목, 알약 단추. 값은 모두 :root 변수 */
+.frame{--gutter:16px;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+body{background:var(--bg);letter-spacing:-.01em}
+.app{gap:20px;padding-top:8px}
+[data-panel][style*="gap:18px"]{gap:20px!important}
+
+/* 위 막대: 화면 폭 전체·맨 위에 붙음·반투명 유리 + 아래 얇은 선 */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  margin:0 calc(-1 * max(var(--gutter),env(safe-area-inset-right,0px))) 0 calc(-1 * max(var(--gutter),env(safe-area-inset-left,0px)));
+  padding:10px max(var(--gutter),env(safe-area-inset-right,0px)) 10px max(var(--gutter),env(safe-area-inset-left,0px));min-height:var(--topbar-h);
+  border-radius:0;background:color-mix(in srgb,var(--solid) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid color-mix(in srgb,var(--edge) 80%,transparent)}
+@media (min-width:701px){.topnav{position:sticky;top:env(safe-area-inset-top,0px);margin-top:0;border-radius:0;background:color-mix(in srgb,var(--solid) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}}
+.brand{font-size:var(--fs-base);font-weight:700;letter-spacing:-.015em;margin-right:8px}
+.brand small{font-weight:500;color:var(--faint)}
+.logo{border-radius:var(--r-s);background:var(--btn)}
+/* 큰 메뉴: 애플 웹처럼 글자만, 고른 것은 먹색 + 굵게(색 면 없음) */
+.links{background:none;border:0;padding:0;gap:2px}
+.nav{background:none;border-radius:var(--r-s);padding:6px 10px;min-height:36px;font-size:var(--fs-l);font-weight:400;color:var(--muted);transition:color .2s ease}
+.nav:hover{color:var(--ink)}
+.nav[aria-current="page"]{background:none;color:var(--ink);font-weight:700}
+.nav .cnt,.nav[aria-current="page"] .cnt{background:var(--btn);color:var(--btn-fg);border-radius:var(--r-pill)}
+.topnav .pbtn{min-height:36px}
+/* 넓은 화면: 위 막대는 한 줄(메뉴가 넘치면 옆으로 밀림), 왼쪽 메뉴는 위 막대 바로 아래에 붙는 macOS 사이드바 */
+@media (min-width:1100px){
+  .topnav{flex-wrap:nowrap;height:var(--topbar-h)}
+  .topnav>.brand{display:flex;flex:none}
+  .topnav .links{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .topnav .links::-webkit-scrollbar{display:none}
+  .topnav .nav{flex:none;white-space:nowrap}
+  .topnav .search input{width:150px}
+  .side{top:calc(env(safe-area-inset-top,0px) + var(--topbar-h));height:calc(100vh - var(--topbar-h));overflow-y:auto;
+    margin-left:calc(-1 * max(var(--gutter),env(safe-area-inset-left,0px)));padding:12px 10px 18px;gap:2px;
+    background:color-mix(in srgb,var(--soft) 55%,var(--bg));border-right:1px solid color-mix(in srgb,var(--edge) 80%,transparent)}
+  .side .brand2{font-size:0;padding:0 0 8px;justify-content:flex-end}
+  .side .brand2 .logo{display:none}
+  .side button{color:var(--ink2);font-size:var(--fs-l);border-radius:var(--r-s);min-height:36px;padding:8px 10px;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .side button svg{stroke:var(--acc)}
+  .side .sidetog svg{stroke:var(--muted)}
+  .side button:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+  .side button[aria-current="page"]{background:var(--seg-on);color:var(--ink);box-shadow:var(--shadow-s)}
+  .side-mini .side{padding-inline:8px}
+}
+/* 폰: 위 막대 한 줄(이름 · 찾기 · 다크 모드 아이콘), 바깥 여백 12px */
+@media (max-width:700px){
+  .frame{--gutter:12px}
+  .topnav{flex-wrap:nowrap;gap:8px;padding-block:8px;min-height:0}
+  .topnav>.brand{flex:none;margin-right:0;font-size:var(--fs-base)}
+  .topnav>.brand small{display:none}
+  .topnav>.right{order:2;flex:1 1 auto;min-width:0;width:auto;margin-left:0}
+  .topnav>#themeBtn{order:3;margin-left:0;flex:none;width:36px;padding:0;justify-content:center}
+  .topnav #themeTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .topnav .search{flex:1;min-width:0}
+}
+
+/* 화면 큰 제목(애플 Large Title) */
+.ptitle{margin:14px 0 0;font-size:var(--fs-xl);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+@media (max-width:700px){.ptitle{margin-top:8px}}
+
+/* 블로그 칩 줄·답할 것 띠: 흰 면 + 그림자 */
+.crumb,.asof{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
+.askbar{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
+
+/* 카드: 흰 면 · 18px 모서리 · 옅은 그림자 + 아주 옅은 테두리 · 안쪽 여백 넉넉히 */
+.wide,.gcard2,.lcard,.card,.kpi,.bcard,.kbox,.kstat,.kwbox,.kwsum .s,.todo,.cbox,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard{
+  background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow);border-radius:var(--r-card)}
+.wide{padding:22px 24px;gap:14px}
+.wide.flat{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.card,.kpi{padding:20px}
+/* 흰 카드 안의 작은 상자는 그림자 없이 옅은 선만(겹친 그림자 정리) */
+.wide:not(.flat) :is(.kbox,.kstat,.kwbox,.kwsum .s,.bcard,.card,.todo,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard,.lcard){box-shadow:none;border:1px solid var(--line)}
+.kstat[aria-pressed="true"]{border:1.5px solid var(--acc)}
+.nitem,.memo-list li,.kc2,.tabbar .tb-all button,.todo .kd i,.kpi .ki{border-radius:var(--r-l)}
+.nitem{transition:border-color .2s ease,box-shadow .2s ease}
+/* 큰 숫자: 크게·굵게·자간 살짝 좁게 */
+.kpi .kv{font-size:var(--fs-d);font-weight:700;letter-spacing:-.02em}
+.kpi .kv small{letter-spacing:0;white-space:nowrap;display:block;margin-left:0;line-height:1.4}
+.gcard2 .gmain .gbig{letter-spacing:-.02em}
+.kstat b,.nbbig b,#nbSum .kwbox .v{letter-spacing:-.02em}
+
+/* 카드 제목: 20px 700, 파란 세로 막대는 뺌 */
+.wh h2,.ghead h2{font-size:var(--fs-h);font-weight:700;letter-spacing:-.015em}
+.wh h2::before,.ghead h2::before{content:none}
+.card h3{font-size:var(--fs-h);font-weight:700;letter-spacing:-.015em}
+
+/* 안쪽 탭(.tabs) · 묶음 단추(.seg) = iOS 세그먼트 컨트롤: 회색 알약 틀 안, 고른 것만 흰 알약 + 옅은 그림자 + 먹색 글자 */
+.tabs{display:flex;flex-wrap:nowrap;gap:2px;padding:3px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--soft);border:0;border-radius:var(--r-pill)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;border:0;background:transparent;color:var(--ink2);font-size:var(--fs-m);font-weight:500;padding:6px 14px;min-height:32px;border-radius:var(--r-pill);
+  transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--seg-on);color:var(--ink);box-shadow:var(--shadow-s);border-color:transparent}
+.tab.sitetab{background:var(--accs);color:var(--acct)}
+.tab.sitetab[aria-selected="true"]{background:var(--acc);color:var(--btn-fg)}
+.tab .cnt{background:var(--btn);color:var(--btn-fg);border-radius:var(--r-pill)}
+.ncrow .tabs{flex:0 1 auto}
+/* 묶음 아래 둘째 줄 탭: 틀 없이 글자 칩, 고른 것만 회색 알약 */
+.tabs.sub2{background:transparent;padding:0;gap:4px;margin-top:-10px}
+.tabs.sub2 .tab{font-size:var(--fs-s);padding:5px 12px;min-height:30px;background:transparent;color:var(--muted)}
+.tabs.sub2 .tab[aria-selected="true"]{background:var(--soft);color:var(--ink);box-shadow:none}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:0;border-radius:var(--r-pill)}
+.seg button{border:0;background:transparent;color:var(--ink2);font-size:var(--fs-m);font-weight:500;padding:5px 14px;min-height:30px;border-radius:var(--r-pill);
+  transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:var(--shadow-s)}
+/* 쪽 번호: 회색 알약, 고른 쪽은 파랑 */
+.pager .tab{background:var(--soft)}
+.pager .tab[aria-selected="true"]{background:var(--btn);color:var(--btn-fg);box-shadow:none}
+@media (max-width:700px){.tabs{margin-inline:0;padding-inline:3px}.tabs.sub2{padding-inline:0}}
+
+/* 단추: 회색 면 + 먹색 글자 + 알약(테두리 없음). 주 단추(.sb.dark)만 파랑 면 + 흰 글자 */
+.pbtn,button.b,.sb,.todo .ac button,.calnav button{border:0;background:var(--soft);color:var(--ink);border-radius:var(--r-pill);font-weight:500;
+  transition:background-color .2s ease,color .2s ease,opacity .2s ease}
+.pbtn:hover,button.b:hover,.sb:hover,.todo .ac button:hover,.calnav button:hover{background:color-mix(in srgb,var(--ink) 7%,var(--soft));border-color:transparent}
+.sb.dark,.todo .ac button.on{background:var(--btn);color:var(--btn-fg);border-color:transparent}
+.sb.dark:hover{background:var(--acct)}
+.sb.danger{background:var(--soft);color:var(--bad)}
+.sb.danger.arm{background:var(--bad);color:var(--solid)}
+button.on.adopt{background:var(--ok);color:var(--solid)}
+button.on.hold{background:var(--warn);color:var(--solid)}
+button.on.reject{background:var(--bad);color:var(--solid)}
+.go a{border:0;background:var(--soft);transition:background-color .2s ease}
+.go a:hover{background:color-mix(in srgb,var(--ink) 7%,var(--soft))}
+
+/* 칩·배지: 알약 */
+.chip,.pill,.bchip,.uchip,.badge,.tagnew,.tagboth,.todo .st,.tabbar .cnt,.nitem .nk i,.vlno,.us-active,.us-badge,.rt-nv,.rt-tag,.vltags i{border-radius:var(--r-pill)}
+.bchip{border:0;background:var(--soft)}
+
+/* 입력 칸·찾기·선택 칸: 회색 면 · 테두리 없음 · 12px 모서리 · 초점 때 옅은 파란 링 3px */
+.search{border:0;background:var(--soft);border-radius:var(--r-l);min-height:36px;padding:0 12px;transition:box-shadow .2s ease}
+.search svg{stroke:var(--muted)}
+.search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
+textarea,.inp,.nsearch,.nwrite input,.prd-d input,.selw>select,.ktools .selw select,#scgSel,#chgBlog{border:0;background:var(--soft);color:var(--ink);border-radius:var(--r-l);transition:box-shadow .2s ease}
+textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:focus-visible,.prd-d input:focus-visible,.selw>select:focus-visible,#scgSel:focus-visible,#chgBlog:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
+.nwrite,.nmemo{background:var(--soft);border:0;border-radius:var(--r-card)}
+.nwrite input,.nwrite textarea,.nmemo textarea{background:var(--solid)}
+@media (min-width:701px){.kstarget{border:0;background:var(--soft)}}
+.prd{border:0;background:var(--soft)}
+.prd-d input{background:var(--solid)}
+
+/* 표: 머리는 작은 회색 글자(바탕 없음), 세로선 없음, 줄 사이 한 줄 */
+th{font-size:var(--fs-s);font-weight:500;color:var(--muted);background:none;text-transform:none;border-left:0;border-right:0;border-bottom:1px solid var(--line)}
+td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
+.md th{background:none;color:var(--muted);font-weight:500}
+/* 폰: 카드가 iOS 그룹 목록처럼(둥근 흰 상자), 줄 사이 선은 왼쪽을 들여서 */
+@media (max-width:700px){
+  .wide{background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow);border-radius:var(--r-card);padding:16px 14px}
+  .wide.flat{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+  .tw table th{padding-block:6px}
+  .tw table td{border-bottom:0;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
+  .tw table td:first-child{background-size:calc(100% - 12px) 1px;background-position:100% 100%}
+  .tw table tr:last-child td{background-image:none}
+}
+
+/* 폰 아래 탭 막대: iOS 탭 바(반투명 유리, 아이콘 위·글자 아래, 고른 것만 파랑) */
+.tabbar{background:color-mix(in srgb,var(--solid) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-top:1px solid color-mix(in srgb,var(--edge) 80%,transparent);padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+.tabbar button{font-size:var(--fs-xs);font-weight:500;color:var(--muted);gap:3px;transition:color .2s ease}
+.tabbar button[aria-current="page"]{color:var(--acc);font-weight:500}
+.tabbar .tb-all button{background:var(--solid);box-shadow:var(--shadow)}
+.tb-all{border-bottom-color:color-mix(in srgb,var(--edge) 80%,transparent)}
+.totop{border:0;box-shadow:var(--shadow-pop)}
 </style>
 
-<div class="frame"><div class="shell">
-  <!-- 넓은 화면(1100px 이상) 왼쪽 메뉴 -->
-  <aside class="side" aria-label="보드 메뉴(왼쪽)">
-    <div class="brand2"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<button type="button" class="sidetog" id="sideTog" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button></div>
-    <button type="button" data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button>
-    <button type="button" data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button>
-    <button type="button" data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>키워드 분석<span class="badge" data-insbadge hidden></span></button>
-    <button type="button" data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button>
-    <button type="button" data-go="coupang"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>쿠파스</button>
-    <button type="button" data-go="newb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>예약<span class="badge" data-nbbadge hidden></span></button>
-    <button type="button" data-go="memo"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>고민</button>
-    <button type="button" data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button>
-    <button type="button" data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>블로그 설정</button>
-    <button type="button" data-go="docs"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>탐색</button>
-  </aside>
-  <div class="app">
+<div class="frame">
+  <!-- 2026-12-19 애플 느낌(가지 board-apple): 위 막대를 화면 폭 전체 유리 막대로(.app 안 → .shell 앞). id·class 그대로 -->
   <header class="topnav">
     <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<small>3.0</small></div>
     <button class="pbtn" id="themeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" id="themeIco"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><span id="themeTxt">다크 모드</span></button>
@@ -1355,6 +1515,31 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
       <label class="search" for="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="글 제목 찾기" autocomplete="off"></label>
     </div>
   </header>
+<div class="shell">
+  <!-- 넓은 화면(1100px 이상) 왼쪽 메뉴 -->
+  <aside class="side" aria-label="보드 메뉴(왼쪽)">
+    <div class="brand2"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<button type="button" class="sidetog" id="sideTog" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button></div>
+    <button type="button" data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button>
+    <button type="button" data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button>
+    <button type="button" data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>키워드 분석<span class="badge" data-insbadge hidden></span></button>
+    <button type="button" data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button>
+    <button type="button" data-go="coupang"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>쿠파스</button>
+    <button type="button" data-go="newb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>예약<span class="badge" data-nbbadge hidden></span></button>
+    <button type="button" data-go="memo"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>고민</button>
+    <button type="button" data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button>
+    <button type="button" data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>블로그 설정</button>
+    <button type="button" data-go="docs"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>탐색</button>
+  </aside>
+  <div class="app">
+  <!-- 2026-12-19 애플 느낌: 화면 큰 제목(메뉴 이름) -->
+  <h1 class="ptitle" data-panel="home">오늘</h1>
+  <h1 class="ptitle" data-panel="reply" hidden>답하기</h1>
+  <h1 class="ptitle" data-panel="posts" hidden>글 성과</h1>
+  <h1 class="ptitle" data-panel="shocon" hidden>쇼핑 수익</h1>
+  <h1 class="ptitle" data-panel="coupang" hidden>쿠파스</h1>
+  <h1 class="ptitle" data-panel="ins" hidden>분석</h1>
+  <h1 class="ptitle" data-panel="study" hidden>배우기</h1>
+  <h1 class="ptitle" data-panel="setup" hidden>설정·기록</h1>
 
   <div class="chipbar">
     <!-- 2026-11-04 사용자 댓글 '제거': 블로그 칩 줄 위 '쇼핑 전환률 6% 목표' 줄 뺐(목표는 블로그별 목표 제목 옆에 그대로) -->
@@ -1947,7 +2132,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     <section class="wide" data-stsubp="scripts" hidden aria-labelledby="s-scripts">
       <div class="wh"><h2 id="s-scripts">스크립트 소개</h2><span class="muted" id="scriptsUpd"></span></div>
       <p class="lead" id="scriptsSum" style="margin:0">코드 폴더에 만들어 둔 도구예요.</p>
-      <input id="scriptsQ" type="search" placeholder="이름이나 하는 일로 찾기 (예: 예약, 조회수, 벤치마킹)" aria-label="스크립트 찾기" style="width:100%;max-width:420px;padding:8px 10px;border:1px solid var(--line,#d9d9d9);border-radius:var(--r-s);font:inherit;background:transparent;color:inherit">
+      <input id="scriptsQ" type="search" placeholder="이름이나 하는 일로 찾기 (예: 예약, 조회수, 벤치마킹)" aria-label="스크립트 찾기" class="inp" style="width:100%;max-width:420px">
       <div id="scriptsBody" style="display:grid;gap:14px"><div class="empty">불러오는 중이에요.</div></div>
     </section>
     <section class="wide" data-stsubp="ver" hidden aria-labelledby="s-ver">
