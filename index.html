@@ -1487,9 +1487,21 @@ textarea,.inp,.nsearch,.nwrite input,.prd-d input,.selw>select,.ktools .selw sel
 .selw.selw-sm::after{right:11px;width:6px;height:6px}
 .kstarget .selw{width:auto;min-width:0;max-width:100%}
 .kstarget .selw>select{width:auto;max-width:100%}
+@media (min-width:701px){#noteBy{max-width:150px}}
+/* 2026-12-20 수정 요청 "셀렉트박스 게시글 누락체크처럼 모바일에서 가로 꽉 채워 … 일관성": 폰에서는 선택 칸·찾기 칸·조회 기간 상자·숫자 카드가 모두 카드 너비를 꽉 채운다 */
 @media (max-width:700px){
-  .kstarget .selw{width:100%}
+  .selw:not(.selw-sm){display:flex;flex:1 1 100%;width:100%}
+  .ncrow{flex-wrap:nowrap}.ncrow>.selw{flex:none}
+  .kstarget .selw{grid-column:1/-1;order:1}
   .kstarget .selw>select{width:100%;max-width:100%}
+  .kstarget .kmine{justify-self:start;grid-column:3/-1}
+  .kstarget #scAddr,.kstarget #scTot{order:2}
+  .search.ksearch,.nsearch,.inp[type="search"]{min-height:38px}
+  .prd{padding:12px}
+  .prd .seg{display:flex;width:100%}
+  .prd .seg>button,.prd-b>button{flex:1}
+  .prd-d,.prd-b{width:100%}
+  .kwsum{display:grid;grid-template-columns:minmax(0,1fr)}
 }
 textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:focus-visible,.prd-d input:focus-visible,.selw>select:focus-visible,.ktools .selw select:focus-visible,#scgSel:focus-visible,#chgBlog:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
 .nwrite,.nmemo{background:var(--soft);border:0;border-radius:var(--r-card)}
@@ -2063,7 +2075,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <textarea id="nwBody" placeholder="내용을 쓰세요. ## 소제목, - 목록, **굵게** 같은 마크다운을 쓸 수 있어요." aria-label="내용"></textarea>
       <div class="row"><button class="sb dark" type="submit" id="nwSave">저장</button><button class="sb" type="button" id="nwCancel">취소</button><label class="sb" id="nwPicL" hidden>사진 붙이기<input type="file" id="nwPic" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden></label><span class="saved" id="nwMsg" role="status"></span></div>
     </form>
-    <div class="ncrow"><div class="tabs" id="noteCats" role="tablist" aria-label="카테고리"></div><span class="selw" id="noteByWrap"><select id="noteBy" aria-label="누구 자료인지 거르기" style="max-width:150px"><option value="">전체 출처</option><option value="AI 자동화 공장장">AI 자동화 공장장</option><option value="자갈">자갈</option><option value="알파남">알파남</option></select></span><input type="search" class="nsearch" id="noteQ" placeholder="제목·내용·메모 검색" aria-label="공부 글 검색"></div>
+    <div class="ncrow"><div class="tabs" id="noteCats" role="tablist" aria-label="카테고리"></div><span class="selw" id="noteByWrap"><select id="noteBy" aria-label="누구 자료인지 거르기"><option value="">전체 출처</option><option value="AI 자동화 공장장">AI 자동화 공장장</option><option value="자갈">자갈</option><option value="알파남">알파남</option></select></span><input type="search" class="nsearch" id="noteQ" placeholder="제목·내용·메모 검색" aria-label="공부 글 검색"></div>
     <div class="seg vlseg useg" id="noteUse" role="group" aria-label="쓰는 곳" hidden></div>
     <!-- 2026-11-01 사용자: "공부탭 어딘가에 '사이트'라고 탭 넣어줘. 내가 봐야할 사이트들 저장해두게" → 목록은 SITES에 Claude가 더한다 -->
     <div id="siteList" class="bgrid" hidden></div>
@@ -5279,6 +5291,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
   function mdToHtml(src){
     if (!window.marked || !window.DOMPurify) return '<pre>' + esc(src) + '</pre>';
+    /* 2026-12-20: '12/12~12/18'처럼 물결표 하나가 두 번 나오면 가운데가 취소선으로 그어지던 것을 막는다(취소선은 ~~ 둘일 때만) */
+    if (!mdToHtml.tilde) { mdToHtml.tilde = true; marked.use({tokenizer:{del(s){ return /^~~(?!~)/.test(s) ? false : undefined; }}}); }
     const html = DOMPurify.sanitize(marked.parse(src || '', {gfm:true, breaks:false}));
     const box = document.createElement('div'); box.innerHTML = html;
     box.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.appendChild(t); });
