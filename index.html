@@ -1620,6 +1620,160 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   .ytw-card{padding:14px}
   .ytw-acts .sb{min-height:34px;padding:5px 12px}
 }
+
+/* 2026-12-22 400플젝 전략·의사결정 인포그래픽 보드(docs/proj400, js/75-proj400.js) — 변수만 사용(그라데이션 없음) */
+.p400-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.p400-subrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:-12px}
+.p400-subtitle{margin:0;font-size:var(--fs-m);font-weight:400;color:var(--muted)}
+.p400-upd{font-size:var(--fs-s)}
+.p400-sec{gap:18px}
+.p400-accent{color:var(--acct)}
+.p400-pill-acc{background:var(--accs);color:var(--acct)}
+.p400-pill-solid{background:var(--acc);color:var(--btn-fg)}
+.p400-st-run{background:var(--accs);color:var(--acct)}
+.p400-st-wait{background:color-mix(in srgb,var(--warn) 12%,var(--solid));color:var(--warn)}
+.p400-st-adopt{background:color-mix(in srgb,var(--ok) 12%,var(--solid));color:var(--ok)}
+.p400-st-drop{background:color-mix(in srgb,var(--bad) 10%,var(--solid));color:var(--bad)}
+.p400-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+
+/* ① 달성 게이지 */
+.p400-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:18px;align-items:center}
+.p400-hero-main{display:grid;gap:6px;min-width:0}
+.p400-eyebrow{font-size:var(--fs-m);font-weight:500;color:var(--muted)}
+.p400-big{font-size:var(--fs-xl);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.p400-big small{font-size:var(--fs-l);font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.p400-breakdown{margin:0;font-size:var(--fs-m);color:var(--ink2)}
+.p400-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.p400-kpi{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--thbg);min-width:0}
+.p400-kpi>span{font-size:var(--fs-s);font-weight:500}
+.p400-kpi>b{font-size:var(--fs-h);font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
+.p400-kpi>small{font-size:var(--fs-xs);line-height:1.35}
+.p400-stage-wrap{display:grid;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
+.p400-stage-hd,.p400-lin-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-size:var(--fs-s)}
+.p400-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.p400-st{display:grid;gap:8px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--solid);min-width:0}
+.p400-st.active{border-color:color-mix(in srgb,var(--acc) 45%,var(--edge));background:var(--thbg)}
+.p400-st.done{border-color:color-mix(in srgb,var(--ok) 35%,var(--edge))}
+.p400-st-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.p400-st-amt{font-size:var(--fs-base);font-weight:700;color:var(--ink)}
+.p400-st-track{height:10px;border-radius:var(--r-pill);background:var(--soft);overflow:hidden}
+.p400-st-fill{display:block;height:100%;border-radius:var(--r-pill);background:var(--acc);transition:width .25s ease}
+.p400-st.done .p400-st-fill{background:var(--ok)}
+.p400-st-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;font-size:var(--fs-m)}
+.p400-st-meta b{font-weight:700;color:var(--ink)}
+.p400-st-meta span{font-size:var(--fs-xs)}
+.p400-st-desc{margin:0;font-size:var(--fs-s);color:var(--muted);line-height:1.45}
+.p400-lin{display:grid;gap:6px;padding-top:4px}
+.p400-lin-bar{position:relative;height:6px;border-radius:var(--r-pill);background:var(--soft);overflow:hidden}
+.p400-lin-fill{display:block;height:100%;border-radius:var(--r-pill);background:var(--acc)}
+.p400-lin-ticks{position:relative;height:20px}
+.p400-lin-tick{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;font-size:var(--fs-xs);color:var(--faint);white-space:nowrap}
+.p400-lin-tick.end{transform:translateX(-100%);justify-items:end}
+.p400-lin-tick i{display:block;width:1px;height:5px;background:var(--edge)}
+.p400-lin-tick small{font-size:var(--fs-xs)}
+.p400-spark{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.p400-spark-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.p400-chart{width:100%;max-height:148px;height:auto;display:block}
+.p400-svg-grid{stroke:var(--line);stroke-width:1}
+.p400-svg-ax{font-size:var(--fs-xs);fill:var(--faint)}
+.p400-svg-avg{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+.p400-bar-shop{fill:var(--acc)}
+.p400-bar-adp{fill:var(--acc2)}
+.p400-sw-shop{background:var(--acc);border-radius:var(--r-s)}
+.p400-sw-adp{background:var(--acc2);border-radius:var(--r-s)}
+.p400-dash-key{display:inline-block;width:14px;height:0;border-top:1.5px dashed var(--muted)}
+
+/* ② 3단 수익 엔진 도식 */
+.p400-flow{display:grid;grid-template-columns:minmax(0,1.2fr) 96px minmax(0,1fr);align-items:stretch;gap:0}
+.p400-tracks{display:grid;gap:14px;min-width:0}
+.p400-ecard{display:grid;gap:10px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--thbg);min-width:0}
+.p400-ecard-final{border-color:color-mix(in srgb,var(--acc) 38%,var(--edge));background:var(--accs);align-self:center;padding:22px 20px}
+.p400-ecard-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.p400-etarget{font-size:var(--fs-s);font-weight:500}
+.p400-ecard h3{margin:0;font-size:var(--fs-h);font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.p400-edesc{margin:0;font-size:var(--fs-m);color:var(--ink2);line-height:1.55}
+.p400-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:4px}
+.p400-node{display:inline-flex;align-items:center;padding:5px 10px;border-radius:var(--r-s);border:1px solid var(--edge);background:var(--solid);font-size:var(--fs-s);font-weight:500;color:var(--ink);white-space:nowrap}
+.p400-chain-arr{color:var(--acc);display:inline-flex;align-items:center}
+.p400-conn-desk{position:relative;display:grid;place-items:center;min-width:0}
+.p400-conn-svg{width:100%;height:100%;display:block}
+.p400-conn-mob,.p400-plus-mob{display:none}
+.p400-path{fill:none;stroke:var(--edge);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.p400-path-acc{stroke:var(--acc)}
+.p400-merge-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 40%,var(--edge));background:var(--solid);color:var(--acct);font-size:var(--fs-base);font-weight:700;display:grid;place-items:center;box-shadow:var(--shadow-s)}
+.p400-conn-tip{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);display:inline-flex;align-items:center}
+.p400-tiers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:12px 16px;border-radius:var(--r-l);background:var(--soft)}
+.p400-tier{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 8px;min-width:0;font-size:var(--fs-m);color:var(--ink)}
+.p400-tier b{color:var(--acct);font-size:var(--fs-s);font-weight:700}
+.p400-tier small{font-size:var(--fs-xs)}
+.p400-tier-end span{font-weight:700}
+.p400-tier-sep{color:var(--muted);display:inline-flex;align-items:center}
+
+/* ③ 2주 실험 카드 */
+.p400-exp-seg{flex-wrap:wrap;width:fit-content;max-width:100%;border-radius:var(--r-l);padding:4px;gap:4px}
+.p400-exp-seg button{border-radius:var(--r-s)}
+.p400-exps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.p400-exp{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--solid);min-width:0}
+.p400-exp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.p400-exp h3{margin:0;font-size:var(--fs-base);font-weight:700;line-height:1.4;color:var(--ink)}
+.p400-exp-desc{margin:0;font-size:var(--fs-m);color:var(--ink2);line-height:1.55}
+.p400-metrics{display:grid;gap:8px}
+.p400-metric{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:10px 12px;border-radius:var(--r-s);background:var(--soft)}
+.p400-m-lbl{font-size:var(--fs-s);font-weight:500}
+.p400-m-val{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--fs-m);color:var(--ink)}
+.p400-m-val b{color:var(--acct);font-weight:700}
+.p400-exp-meta{display:grid;gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-s);color:var(--muted);line-height:1.45}
+.p400-exp-meta .lbl{color:var(--ink2);margin-right:4px}
+
+/* ④ 의사결정 타임라인 */
+.p400-timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.p400-tl-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px}
+.p400-tl-rail{display:flex;flex-direction:column;align-items:center;padding-top:24px}
+.p400-tl-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--edge);background:var(--solid);flex:none}
+.p400-tl-item.latest .p400-tl-dot{border-color:var(--acc);background:var(--acc);box-shadow:0 0 0 4px var(--accs)}
+.p400-tl-line{flex:1;width:1px;background:var(--line);margin-top:6px}
+.p400-tl-item:last-child .p400-tl-line{visibility:hidden}
+.p400-tl-card{display:grid;gap:10px;padding:18px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--thbg);min-width:0}
+.p400-tl-item:last-child .p400-tl-card{margin-bottom:0}
+.p400-tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:var(--fs-m);font-weight:500;color:var(--muted)}
+.p400-tl-card h3{margin:0;font-size:var(--fs-h);font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.p400-tl-sum{margin:0;font-size:var(--fs-m);font-weight:500;color:var(--ink2);line-height:1.5}
+.p400-dl{margin:0;display:grid;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.p400-dl-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 12px;align-items:start;font-size:var(--fs-m);line-height:1.55}
+.p400-dl-row dt{font-size:var(--fs-s);font-weight:700;color:var(--muted);padding-top:2px}
+.p400-dl-row dd{margin:0;color:var(--ink2);min-width:0}
+.p400-dl-pick dd{color:var(--ink);font-weight:500;padding:8px 12px;border-radius:var(--r-s);background:var(--accs)}
+.p400-defer-list{display:grid;gap:6px}
+.p400-defer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;padding:7px 10px;border-radius:var(--r-s);background:var(--solid);border:1px solid var(--line);font-size:var(--fs-s)}
+.p400-defer b{font-weight:700;color:var(--ink)}
+
+@media (max-width:900px){
+  .p400-hero{grid-template-columns:minmax(0,1fr)}
+  .p400-stages{grid-template-columns:minmax(0,1fr)}
+  .p400-flow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .p400-conn-desk{display:none}
+  .p400-conn-mob{display:grid;place-items:center}
+  .p400-conn-svg-mob{width:120px;height:40px;display:block}
+  .p400-plus-mob{display:grid;place-items:center;margin:-4px 0}
+  .p400-plus-mob span{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--acct);font-size:var(--fs-base);font-weight:700;display:grid;place-items:center}
+  .p400-ecard-final{padding:18px}
+  .p400-tiers{grid-template-columns:minmax(0,1fr);gap:6px}
+  .p400-tier{justify-content:flex-start}
+  .p400-tier-sep{display:none}
+}
+@media (max-width:700px){
+  .p400-subrow{margin-top:-10px}
+  .p400-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p400-kpis .p400-kpi:last-child{grid-column:1/-1}
+  .p400-dl-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .p400-tl-item{grid-template-columns:18px minmax(0,1fr);gap:10px}
+  .p400-tl-rail{padding-top:20px}
+  .p400-tl-card,.p400-exp,.p400-ecard{padding:14px}
+  .p400-exp-seg{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .p400-exp-seg::-webkit-scrollbar{display:none}
+  .p400-exp-seg button{flex:none;white-space:nowrap;min-height:32px;padding:5px 10px;font-size:var(--fs-s)}
+  .p400-node{white-space:normal}
+}
 </style>
 
 <div class="frame">
@@ -1638,6 +1792,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
       <button class="nav" data-go="ins">분석<span class="cnt num" id="navIns" hidden></span></button>
       <button class="nav" data-go="study">배우기</button>
       <button class="nav" data-go="setup">설정·기록</button>
+      <button class="nav" data-go="proj400">400</button>
     </nav>
     <div class="right">
       <label class="search" for="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="글 제목 찾기" autocomplete="off"></label>
@@ -1656,6 +1811,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
     <button type="button" data-go="memo"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>고민</button>
     <button type="button" data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>공부</button>
     <button type="button" data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>블로그 설정</button>
+    <button type="button" data-go="proj400"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg>400</button>
     <button type="button" data-go="docs"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>탐색</button>
   </aside>
   <div class="app">
@@ -1668,6 +1824,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   <h1 class="ptitle" data-panel="ins" hidden>분석</h1>
   <h1 class="ptitle" data-panel="study" hidden>배우기</h1>
   <h1 class="ptitle" data-panel="setup" hidden>설정·기록</h1>
+  <h1 class="ptitle" data-panel="proj400" hidden>400플젝</h1>
 
   <div class="chipbar">
     <!-- 2026-11-04 사용자 댓글 '제거': 블로그 칩 줄 위 '쇼핑 전환률 6% 목표' 줄 뺐(목표는 블로그별 목표 제목 옆에 그대로) -->
@@ -2287,6 +2444,18 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     </div>
   </div>
 
+  <!-- 2026-12-22 400플젝 전략·의사결정 인포그래픽 보드(docs/proj400, js/75-proj400.js) -->
+  <div id="p400Panel" data-panel="proj400" hidden class="p400-panel">
+    <div class="p400-subrow">
+      <p class="p400-subtitle" id="p400Sub">하루 400만 원 로드맵 · 의사결정 기록</p>
+      <span class="muted num p400-upd" id="p400Upd"></span>
+    </div>
+    <section class="wide p400-sec" id="p400Gauge" aria-labelledby="s-p400-gauge"><div class="empty">달성 게이지를 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Engine" aria-labelledby="s-p400-engine"><div class="empty">수익 엔진 도식을 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Exps" aria-labelledby="s-p400-exps"><div class="empty">실험 카드를 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Log" aria-labelledby="s-p400-log"><div class="empty">의사결정 기록을 불러오는 중이에요.</div></section>
+  </div>
+
   <!-- 2026-11-14 사용자 댓글 "이 안에 '벤치마킹' 메뉴를 포함해줘 … '벤치마킹' '경쟁' 탭으로": 대메뉴 '탐색'(옛 '문서') 안에 안쪽 탭 두 개. 벤치마킹 = 옛 벤치마킹 메뉴, 경쟁 = 옛 문서 내용 -->
 
 </div></div></div>
@@ -2305,7 +2474,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 <!-- 2026-10-16 사용자: "모바일에서는 탭이 많아지니까 위로 올리면 탭 전부가 나타나게" → 아래 막대는 4개 + 전체, 막대를 위로 밀거나 손잡이·전체를 누르면 탭 전부 -->
 <nav class="tabbar" id="tabbar" aria-label="보드 메뉴(휴대폰)">
   <button type="button" class="tb-handle" data-tbmore aria-label="탭 전부 보기"><span></span></button>
-  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button><button data-go="coupang"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>쿠파스</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>배우기</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</button></div>
+  <div class="tb-all" id="tbAll" hidden><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button><button data-go="coupang"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>쿠파스</button><button data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button><button data-go="study"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/><path d="M22 7v6"/></svg>배우기</button><button data-go="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정·기록</button><button data-go="proj400"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg>400</button></div>
   <ul class="tb-main"><li><button data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>오늘</button></li><li><button data-go="reply"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>답하기<span class="cnt num" data-replycnt hidden></span></button></li><li><button data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글 성과</button></li><li><button data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼핑 수익</button></li><li><button type="button" data-tbmore aria-expanded="false" aria-controls="tbAll"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>전체</button></li></ul>
 </nav>
 
@@ -4727,7 +4896,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   /* 2026-12-10 메뉴 정리(사용자 "성격비슷한것들 모아서 메뉴정리좀해줘", 시안에 "응"): 큰 메뉴 10개 → 7개.
      오늘(home) · 답하기(reply) · 글 성과(posts) · 쇼핑 수익(shocon) · 분석(ins) · 배우기(study) · 설정·기록(setup)
      옛 메뉴 이름·주소는 PANEL_OLD가 새 자리로 넘긴다: [새 메뉴, 안쪽 탭(data-sub), 분석 안 탭(data-isub)] */
-  const PANELS = ['home','reply','posts','shocon','coupang','ins','study','setup'];
+  const PANELS = ['home','reply','posts','shocon','coupang','ins','study','setup','proj400'];
   const PANEL_OLD = {newb: ['home', 'rsv'], memo: ['reply', 'memo'], docs: ['ins', null, 'docs'], bench: ['study', 'bench'], kwtest: ['shocon']};
   /* 메뉴 안쪽 탭: 버튼 data-subgo="<메뉴>:<탭>" ↔ 내용 data-sub="<메뉴>:<탭>"(data-panel도 같이 단다). 고른 탭은 이 브라우저에 기억 */
   const SUB_DEF = {home: 'main', reply: 'ask', study: 'notes'}, SUB_CUR = {};
@@ -4756,6 +4925,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (typeof tbSheet === 'function') tbSheet(false);
     if (push) { try { history.replaceState(null, '', '#' + name); } catch (e) {} window.scrollTo(0, 0); }
     if (name === 'coupang' && typeof renderCoupang === 'function') setTimeout(renderCoupang, 0);
+    if (name === 'proj400' && typeof renderProj400 === 'function') setTimeout(renderProj400, 0);
     fitSoon();
   }
   let startPanel = (location.hash || '').slice(1);
@@ -5486,7 +5656,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       $('verBody').querySelectorAll('.md h2').forEach(h => { const m = h.textContent.match(/^(v\d+\.\d+\.\d+)\s*[—-]\s*(\d{4}-\d{2}-\d{2})\s*·\s*(.*)$/); if (m) h.innerHTML = `<span class="vno">${esc(m[1])}</span><span class="vdate">${esc(m[2])}</span>${esc(m[3])}`; }); $('verUpd').textContent = verDoc ? [verDoc.sum, verDoc.updated ? '고친 날 ' + verDoc.updated : ''].filter(Boolean).join(' · ') : ''; }
     renderAgents(); renderSkills(); renderScripts(); renderRoutine();
     if (typeof renderYtWatch === 'function') renderYtWatch();
-    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && !WEEKLY.includes(d.id));
+    if (typeof renderProj400 === 'function') renderProj400();
+    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'proj400' && !WEEKLY.includes(d.id));
     renderWeekly();
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
@@ -6172,6 +6343,450 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       }
     });
   })();
+  /* 2026-12-22 400플젝 전략·의사결정 인포그래픽 보드(docs/proj400, board/testdata/docs/proj400.json).
+     블록: ① 400만 원 달성 게이지(실측 최근 7일 일평균 연동) · ② 3단 수익 엔진 도식 · ③ 2주 실험 카드 · ④ 의사결정 타임라인 */
+  let p400ExpFilter = '전체';
+  const P400_STATUSES = ['전체', '진행 중', '확정 대기', '채택', '폐기'];
+  const P400_ST_CLS = {
+    '진행 중': 'p400-st-run',
+    '확정 대기': 'p400-st-wait',
+    '채택': 'p400-st-adopt',
+    '폐기': 'p400-st-drop'
+  };
+
+  function p400FmtWon(n){
+    if (n == null || !isFinite(n)) return '–';
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+
+  function p400FmtMan(n){
+    if (n == null || !isFinite(n)) return '–';
+    const abs = Math.abs(n);
+    if (abs >= 100000000) {
+      const eok = Math.round(n / 10000000) / 10;
+      return eok.toLocaleString('ko-KR') + '억';
+    }
+    if (abs >= 10000) {
+      const man = Math.round(n / 1000) / 10;
+      return (man % 1 === 0 ? Math.round(man).toLocaleString('ko-KR') : man.toLocaleString('ko-KR')) + '만';
+    }
+    return p400FmtWon(n);
+  }
+
+  function p400Pct(val, target){
+    if (!target || target <= 0 || val == null || !isFinite(val)) return 0;
+    return Math.max(0, Math.min(100, (val / target) * 100));
+  }
+
+  function p400FmtPct(p){
+    if (!isFinite(p) || p <= 0) return '0%';
+    if (p < 1) return p.toFixed(2) + '%';
+    if (p < 10) return p.toFixed(1) + '%';
+    return Math.round(p) + '%';
+  }
+
+  /* 최근 7일(데이터가 있는 가장 최근 날짜 최대 7일) 애드포스트 + 쇼핑커넥트 일평균 수익 계산.
+     22-dayrev.js와 동일한 shopDocs()·ADP 기준을 사용해 운영판 숫자와 일치시킨다. */
+  function p400RevenueStats(fallbackDaily){
+    const shopDay = {}, shopSpan = {}, adpDay = {};
+    if (typeof ALL !== 'undefined' && typeof shopDocs === 'function') {
+      ALL.forEach(bl => {
+        const list = shopDocs(bl.id);
+        for (let i = 1; i < list.length; i++) {
+          const dt = list[i].date;
+          if (!dt) continue;
+          const diff = (list[i].all.profit || 0) - (list[i - 1].all.profit || 0);
+          shopDay[dt] = (shopDay[dt] || 0) + diff;
+          const sp = Math.round((Date.parse(dt) - Date.parse(list[i - 1].date)) / 864e5);
+          shopSpan[dt] = Math.max(shopSpan[dt] || 1, sp || 1);
+        }
+      });
+    }
+    if (typeof ALL !== 'undefined' && Array.isArray(ADP)) {
+      const ids = new Set(ALL.map(b => b.id));
+      ADP.forEach(r => {
+        if (!r || !r.date || !ids.has(r.blog)) return;
+        adpDay[r.date] = (adpDay[r.date] || 0) + (r.won || 0);
+      });
+    }
+    const allDates = [...new Set([...Object.keys(shopDay), ...Object.keys(adpDay)])].sort();
+    const recent = allDates.slice(-7);
+    if (!recent.length) {
+      const base = Number(fallbackDaily || 27000);
+      return {
+        isLive: false,
+        daily: base,
+        avgShop: null,
+        avgAdp: null,
+        days: [],
+        from: '',
+        to: '',
+        count: 0,
+        hasSpan: false
+      };
+    }
+    const days = recent.map(dt => {
+      const s = Object.prototype.hasOwnProperty.call(shopDay, dt) ? shopDay[dt] : 0;
+      const a = Object.prototype.hasOwnProperty.call(adpDay, dt) ? adpDay[dt] : 0;
+      return { date: dt, shop: s, adp: a, total: s + a, span: shopSpan[dt] || 1 };
+    });
+    const sumShop = days.reduce((acc, d) => acc + d.shop, 0);
+    const sumAdp = days.reduce((acc, d) => acc + d.adp, 0);
+    const n = days.length;
+    return {
+      isLive: true,
+      daily: Math.round((sumShop + sumAdp) / n),
+      avgShop: Math.round(sumShop / n),
+      avgAdp: Math.round(sumAdp / n),
+      days,
+      from: recent[0],
+      to: recent[n - 1],
+      count: n,
+      hasSpan: days.some(d => d.span > 1)
+    };
+  }
+
+  function p400ShortDate(ds){
+    const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(ds || ''));
+    return m ? (+m[1]) + '/' + (+m[2]) : String(ds || '');
+  }
+
+  function p400ArrowSvg(dir){
+    if (dir === 'down') {
+      return '<svg class="p400-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M4 9l4 4 4-4"/></svg>';
+    }
+    return '<svg class="p400-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M9 4l4 4-4 4"/></svg>';
+  }
+
+  function p400RenderGauge(doc){
+    const el = $('p400Gauge');
+    if (!el) return;
+    const goal = (doc && doc.goal) || {};
+    const target = Number(goal.targetDaily || 4000000);
+    const fallback = Number(goal.fallbackDaily || 27000);
+    const stages = Array.isArray(goal.stages) && goal.stages.length ? goal.stages : [
+      { id: 's1', step: '1단계', label: '기반 돌파', amount: 300000, desc: '' },
+      { id: 's2', step: '2단계', label: '트래픽 확장', amount: 1000000, desc: '' },
+      { id: 's3', step: '최종', label: '브랜드 자산화', amount: 4000000, desc: '' }
+    ];
+    const stats = p400RevenueStats(fallback);
+    const totalPct = p400Pct(stats.daily, target);
+    const stage1 = stages[0] ? Number(stages[0].amount || 300000) : 300000;
+    const nextStage = stages.find(s => stats.daily < Number(s.amount || 0)) || stages[stages.length - 1];
+    const nextGap = Math.max(0, Number(nextStage.amount || 0) - stats.daily);
+    const stage1Pct = p400Pct(stats.daily, stage1);
+    const monthlyEst = stats.daily * 30;
+    const srcBadge = stats.isLive
+      ? `실측 최근 ${stats.count}일 평균 · ${p400ShortDate(stats.from)}~${p400ShortDate(stats.to)}`
+      : (goal.fallbackLabel || 'JSON 기본 기준값');
+    const breakdown = stats.isLive
+      ? `쇼핑커넥트 ${p400FmtWon(stats.avgShop)}원 + 애드포스트 ${p400FmtWon(stats.avgAdp)}원` + (stats.hasSpan ? ' · 누락일 합산 포함' : '')
+      : '실측 수익 자료가 아직 없어 JSON 기본값으로 표시해요';
+
+    /* 구간별 균등 게이지: 0→30만, 30만→100만, 100만→400만 각 구간의 실제 채움 비율을 Honest하게 표시 */
+    let prevCap = 0;
+    const stageCols = stages.map(st => {
+      const cap = Number(st.amount || 0);
+      const span = Math.max(1, cap - prevCap);
+      const segPct = Math.max(0, Math.min(100, ((stats.daily - prevCap) / span) * 100));
+      const reached = stats.daily >= cap;
+      const active = !reached && stats.daily >= prevCap;
+      const lowLabel = p400FmtMan(prevCap);
+      prevCap = cap;
+      return `<div class="p400-st${reached ? ' done' : active ? ' active' : ''}">
+        <div class="p400-st-top">
+          <span class="pill num${reached ? ' ok' : active ? ' p400-pill-acc' : ''}">${esc(st.step || '')}</span>
+          <span class="num p400-st-amt">${esc(p400FmtMan(cap))}원</span>
+        </div>
+        <div class="p400-st-track" role="progressbar" aria-valuenow="${segPct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(st.step + ' ' + p400FmtMan(cap) + '원 진행률')}">
+          <span class="p400-st-fill" style="width:${segPct.toFixed(2)}%"></span>
+        </div>
+        <div class="p400-st-meta">
+          <b>${esc(st.label || '')}</b>
+          <span class="num muted">${reached ? '달성 완료' : `${p400FmtPct(segPct)} · ${esc(lowLabel)}→${esc(p400FmtMan(cap))}`}</span>
+        </div>
+        ${st.desc ? `<p class="p400-st-desc">${esc(st.desc)}</p>` : ''}
+      </div>`;
+    }).join('');
+
+    /* 전체 0→400만 선형 축(실제 비율 눈금) */
+    const linearTicks = stages.map(st => {
+      const amt = Number(st.amount || 0);
+      const pos = p400Pct(amt, target);
+      return `<span class="p400-lin-tick${pos >= 98 ? ' end' : ''}" style="left:${pos.toFixed(2)}%"><i></i><small class="num">${esc(p400FmtMan(amt))}</small></span>`;
+    }).join('');
+
+    /* 최근 7일 일별 SVG 막대 그래프 */
+    let sparkHtml = '';
+    if (stats.isLive && stats.days.length) {
+      const W = 560, H = 128, L = 40, R = 10, Tp = 14, B = 24;
+      const mxRaw = Math.max(1000, ...stats.days.map(d => Math.max(0, d.shop) + Math.max(0, d.adp)), stats.daily);
+      const step = mxRaw <= 10000 ? 5000 : mxRaw <= 30000 ? 10000 : mxRaw <= 100000 ? 20000 : 50000;
+      const top = Math.ceil(mxRaw / step) * step;
+      const y = v => Tp + (H - Tp - B) * (1 - v / top);
+      const cw = (W - L - R) / stats.days.length;
+      const bw = Math.min(34, Math.max(14, cw * 0.56));
+      const ticks = [0, Math.round(top / 2), top];
+      const grid = ticks.map(v =>
+        `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="p400-svg-grid"/>` +
+        `<text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" class="p400-svg-ax" text-anchor="end">${v >= 10000 ? (v / 10000).toLocaleString('ko-KR') + '만' : v.toLocaleString('ko-KR')}</text>`
+      ).join('');
+      const avgY = y(Math.max(0, stats.daily)).toFixed(1);
+      const avgLine = `<line x1="${L}" x2="${W - R}" y1="${avgY}" y2="${avgY}" class="p400-svg-avg"/>`;
+      const bars = stats.days.map((d, i) => {
+        const cx = L + cw * i + cw / 2;
+        const s = Math.max(0, d.shop), a = Math.max(0, d.adp);
+        const hS = Math.max(s > 0 ? 2 : 0, y(0) - y(s));
+        const hA = Math.max(a > 0 ? 2 : 0, y(s) - y(s + a) - (s > 0 ? 1.5 : 0));
+        const tip = `${p400ShortDate(d.date)} 합계 ${p400FmtWon(d.total)}원 (쇼커 ${p400FmtWon(d.shop)} · 애포 ${p400FmtWon(d.adp)})`;
+        return `<g><title>${esc(tip)}</title>` +
+          (s > 0 ? `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y(s).toFixed(1)}" width="${bw.toFixed(1)}" height="${hS.toFixed(1)}" rx="3" class="p400-bar-shop"/>` : '') +
+          (a > 0 ? `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y(s + a).toFixed(1)}" width="${bw.toFixed(1)}" height="${hA.toFixed(1)}" rx="3" class="p400-bar-adp"/>` : '') +
+          `<text x="${cx.toFixed(1)}" y="${H - 7}" class="p400-svg-ax" text-anchor="middle">${esc(p400ShortDate(d.date))}</text></g>`;
+      }).join('');
+      sparkHtml = `<div class="p400-spark">
+        <div class="p400-spark-hd">
+          <span class="lbl">최근 ${stats.count}일 실측 추이</span>
+          <div class="legend">
+            <span class="key"><span class="sw p400-sw-shop"></span>쇼핑커넥트</span>
+            <span class="key"><span class="sw p400-sw-adp"></span>애드포스트</span>
+            <span class="key"><span class="p400-dash-key"></span>평균 ${p400FmtWon(stats.daily)}원</span>
+          </div>
+        </div>
+        <svg class="p400-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 7일 애드포스트와 쇼핑커넥트 일별 합산 수익">${grid}${avgLine}${bars}</svg>
+      </div>`;
+    }
+
+    el.innerHTML = `<div class="wh">
+        <h2 id="s-p400-gauge">① 400만 원 달성 게이지</h2>
+        <span class="pill num${stats.isLive ? ' p400-pill-acc' : ' warn'}">${esc(srcBadge)}</span>
+      </div>
+      <div class="p400-hero">
+        <div class="p400-hero-main">
+          <span class="p400-eyebrow">현재 일평균 수익 (애드포스트 + 쇼핑커넥트)</span>
+          <div class="p400-big num">${p400FmtWon(stats.daily)}<small>원/일</small></div>
+          <p class="p400-breakdown num">${esc(breakdown)}</p>
+        </div>
+        <div class="p400-kpis">
+          <div class="p400-kpi">
+            <span class="muted">최종 달성률</span>
+            <b class="num p400-accent">${p400FmtPct(totalPct)}</b>
+            <small class="muted num">목표 ${esc(p400FmtMan(target))}원/일</small>
+          </div>
+          <div class="p400-kpi">
+            <span class="muted">${esc(nextStage.step || '다음 단계')} 달성률</span>
+            <b class="num">${p400FmtPct(p400Pct(stats.daily, Number(nextStage.amount || stage1)))}</b>
+            <small class="muted num">${nextGap > 0 ? esc(p400FmtWon(nextGap)) + '원 남음' : '목표 돌파'}</small>
+          </div>
+          <div class="p400-kpi">
+            <span class="muted">월 환산(30일)</span>
+            <b class="num">${esc(p400FmtMan(monthlyEst))}원</b>
+            <small class="muted num">목표 ${esc(goal.monthlyLabel || '월 1.2억')}</small>
+          </div>
+        </div>
+      </div>
+      <div class="p400-stage-wrap">
+        <div class="p400-stage-hd">
+          <span class="lbl">단계별 로드맵 (구간 균등 보기)</span>
+          <span class="muted num">1단계 ${esc(p400FmtPct(stage1Pct))} 진행 중</span>
+        </div>
+        <div class="p400-stages">${stageCols}</div>
+        <div class="p400-lin">
+          <div class="p400-lin-hd">
+            <span class="muted">전체 선형 비율 축</span>
+            <span class="muted num">0 → ${esc(p400FmtMan(target))}원 (${p400FmtPct(totalPct)})</span>
+          </div>
+          <div class="p400-lin-bar">
+            <span class="p400-lin-fill" style="width:${Math.max(totalPct, stats.daily > 0 ? 0.6 : 0).toFixed(2)}%"></span>
+          </div>
+          <div class="p400-lin-ticks">${linearTicks}</div>
+        </div>
+      </div>
+      ${sparkHtml}`;
+  }
+
+  function p400NodeChain(nodes){
+    if (!Array.isArray(nodes) || !nodes.length) return '';
+    return `<div class="p400-chain">${nodes.map((n, i) =>
+      `${i ? `<span class="p400-chain-arr">${p400ArrowSvg('right')}</span>` : ''}<span class="p400-node">${esc(n)}</span>`
+    ).join('')}</div>`;
+  }
+
+  function p400RenderEngine(doc){
+    const el = $('p400Engine');
+    if (!el) return;
+    const eng = (doc && doc.engine) || {};
+    const tracks = Array.isArray(eng.tracks) ? eng.tracks : [];
+    const fin = eng.final || null;
+    if (!tracks.length && !fin) {
+      el.innerHTML = `<div class="wh"><h2 id="s-p400-engine">② 3단 수익 엔진</h2></div><div class="empty">엔진 도식 자료가 아직 없어요.</div>`;
+      return;
+    }
+    const trackCards = tracks.map((t, i) => {
+      const plus = i > 0 ? `<div class="p400-plus-mob" aria-hidden="true"><span>+</span></div>` : '';
+      return `${plus}<article class="p400-ecard">
+        <div class="p400-ecard-hd">
+          <span class="pill p400-pill-acc">${esc(t.badge || '')}</span>
+          ${t.target ? `<span class="muted num p400-etarget">${esc(t.target)}</span>` : ''}
+        </div>
+        <h3>${esc(t.title || '')}</h3>
+        ${t.summary ? `<p class="p400-edesc">${esc(t.summary)}</p>` : ''}
+        ${p400NodeChain(t.nodes)}
+      </article>`;
+    }).join('');
+
+    const connDesk = `<div class="p400-conn p400-conn-desk" aria-hidden="true">
+      <svg viewBox="0 0 96 220" preserveAspectRatio="none" class="p400-conn-svg">
+        <path d="M0 54 C 36 54, 28 110, 48 110" class="p400-path"/>
+        <path d="M0 166 C 36 166, 28 110, 48 110" class="p400-path"/>
+        <path d="M48 110 L 88 110" class="p400-path p400-path-acc"/>
+      </svg>
+      <span class="p400-merge-dot">+</span>
+      <span class="p400-conn-tip"><svg class="p400-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l5 4.5-5 4.5"/></svg></span>
+    </div>`;
+
+    const connMob = `<div class="p400-conn p400-conn-mob" aria-hidden="true">
+      <svg viewBox="0 0 120 40" class="p400-conn-svg-mob">
+        <path d="M60 2 L 60 32" class="p400-path p400-path-acc"/>
+        <path d="M52 25 L 60 34 L 68 25" class="p400-path p400-path-acc"/>
+      </svg>
+    </div>`;
+
+    const finalCard = fin ? `<article class="p400-ecard p400-ecard-final">
+      <div class="p400-ecard-hd">
+        <span class="pill p400-pill-solid">${esc(fin.badge || '3단계')}</span>
+        ${fin.target ? `<span class="num p400-etarget p400-accent">${esc(fin.target)}</span>` : ''}
+      </div>
+      <h3>${esc(fin.title || '')}</h3>
+      ${fin.summary ? `<p class="p400-edesc">${esc(fin.summary)}</p>` : ''}
+      ${p400NodeChain(fin.nodes)}
+    </article>` : '';
+
+    const tierStrip = `<div class="p400-tiers" aria-label="수익 엔진 흐름 요약">
+      <span class="p400-tier"><b class="num">01</b><span>기반 현금 흐름</span><small class="muted">블로그 7곳</small></span>
+      <span class="p400-tier-sep" aria-hidden="true">${p400ArrowSvg('right')}</span>
+      <span class="p400-tier"><b class="num">02</b><span>트래픽 · 고단가 전환</span><small class="muted">유튜브 · 제휴 · 공구</small></span>
+      <span class="p400-tier-sep" aria-hidden="true">${p400ArrowSvg('right')}</span>
+      <span class="p400-tier p400-tier-end"><b class="num">03</b><span>브랜드 자산화</span><small class="muted">PB · 자체 브랜드</small></span>
+    </div>`;
+
+    el.innerHTML = `<div class="wh">
+        <h2 id="s-p400-engine">② ${esc(eng.title || '3단 수익 엔진')}</h2>
+        ${eng.subtitle ? `<span class="pill">${esc(eng.subtitle)}</span>` : ''}
+      </div>
+      <div class="p400-flow">
+        <div class="p400-tracks">${trackCards}</div>
+        ${connDesk}
+        ${connMob}
+        ${finalCard}
+      </div>
+      ${tierStrip}`;
+  }
+
+  function p400RenderExperiments(doc){
+    const el = $('p400Exps');
+    if (!el) return;
+    const all = Array.isArray(doc && doc.experiments) ? doc.experiments : [];
+    const shown = p400ExpFilter === '전체' ? all : all.filter(x => x.status === p400ExpFilter);
+    const segBtns = P400_STATUSES.map(st => {
+      const cnt = st === '전체' ? all.length : all.filter(x => x.status === st).length;
+      return `<button type="button" data-p400-st="${esc(st)}" aria-pressed="${p400ExpFilter === st}">${esc(st)} <span class="num">${cnt}</span></button>`;
+    }).join('');
+
+    const cards = shown.length ? shown.map(x => {
+      const stCls = P400_ST_CLS[x.status] || '';
+      const metrics = Array.isArray(x.metrics) && x.metrics.length
+        ? `<div class="p400-metrics">${x.metrics.map(m =>
+            `<div class="p400-metric">
+              <span class="muted p400-m-lbl">${esc(m.label || '')}</span>
+              <span class="p400-m-val num"><span class="muted">${esc(m.from || '–')}</span><span class="p400-chain-arr">${p400ArrowSvg('right')}</span><b>${esc(m.to || '–')}</b></span>
+            </div>`
+          ).join('')}</div>`
+        : '';
+      return `<article class="p400-exp">
+        <div class="p400-exp-top">
+          <span class="pill">${esc(x.track || '실험')}</span>
+          <span class="pill ${stCls}">${esc(x.status || '확정 대기')}</span>
+        </div>
+        <h3>${esc(x.title || '')}</h3>
+        ${x.hypothesis ? `<p class="p400-exp-desc">${esc(x.hypothesis)}</p>` : ''}
+        ${metrics}
+        <div class="p400-exp-meta">
+          ${x.source ? `<span><b class="lbl">출처</b> ${esc(x.source)}</span>` : ''}
+          ${x.period ? `<span><b class="lbl">기간</b> ${esc(x.period)}</span>` : ''}
+        </div>
+      </article>`;
+    }).join('') : `<div class="empty">${esc(p400ExpFilter)} 상태의 실험 카드가 아직 없어요.</div>`;
+
+    el.innerHTML = `<div class="wh">
+        <h2 id="s-p400-exps">③ 진행 중인 2주 실험</h2>
+        <span class="muted num">총 ${all.length}건</span>
+      </div>
+      <div class="seg p400-exp-seg" role="group" aria-label="실험 상태 필터">${segBtns}</div>
+      <div class="p400-exps-grid">${cards}</div>`;
+  }
+
+  function p400RenderDecisions(doc){
+    const el = $('p400Log');
+    if (!el) return;
+    const list = (Array.isArray(doc && doc.decisions) ? doc.decisions : []).slice().reverse().sort((a, b) =>
+      String(b.date || '').localeCompare(String(a.date || ''))
+    );
+    const items = list.length ? list.map((d, idx) => {
+      const deferred = Array.isArray(d.deferred) && d.deferred.length
+        ? `<div class="p400-defer-list">${d.deferred.map(df => {
+            if (typeof df === 'string') return `<span class="pill">${esc(df)}</span>`;
+            return `<div class="p400-defer"><span class="pill">보류</span><b>${esc(df.name || '')}</b>${df.reason ? `<span class="muted">${esc(df.reason)}</span>` : ''}</div>`;
+          }).join('')}</div>`
+        : '';
+      return `<li class="p400-tl-item${idx === 0 ? ' latest' : ''}">
+        <div class="p400-tl-rail" aria-hidden="true">
+          <span class="p400-tl-dot"></span>
+          <span class="p400-tl-line"></span>
+        </div>
+        <article class="p400-tl-card">
+          <div class="p400-tl-meta">
+            <time class="num" datetime="${esc(String(d.date || ''))}">${esc(ymd(d.date || ''))}</time>
+            ${d.tag ? `<span class="pill p400-pill-acc">${esc(d.tag)}</span>` : ''}
+          </div>
+          <h3>${esc(d.title || '')}</h3>
+          ${d.summary ? `<p class="p400-tl-sum">${esc(d.summary)}</p>` : ''}
+          <dl class="p400-dl">
+            ${d.chosen ? `<div class="p400-dl-row p400-dl-pick"><dt>선택</dt><dd>${esc(d.chosen)}</dd></div>` : ''}
+            ${d.why ? `<div class="p400-dl-row"><dt>선택 이유</dt><dd>${esc(d.why)}</dd></div>` : ''}
+            ${deferred ? `<div class="p400-dl-row"><dt>보류한 대안</dt><dd>${deferred}</dd></div>` : ''}
+          </dl>
+        </article>
+      </li>`;
+    }).join('') : '<li class="empty">아직 기록된 의사결정이 없어요.</li>';
+
+    el.innerHTML = `<div class="wh">
+        <h2 id="s-p400-log">④ 의사결정 타임라인</h2>
+        <span class="muted num">누적 ${list.length}건</span>
+      </div>
+      <ol class="p400-timeline">${items}</ol>`;
+  }
+
+  function renderProj400(){
+    const panel = $('p400Panel');
+    if (!panel) return;
+    const doc = (typeof docs !== 'undefined' && Array.isArray(docs)) ? docs.find(d => d.id === 'proj400') : null;
+    const subEl = $('p400Sub'), updEl = $('p400Upd');
+    if (subEl && doc && doc.subtitle) subEl.textContent = doc.subtitle;
+    if (updEl) updEl.textContent = doc && doc.updated ? '기준일 ' + ymd(doc.updated) : '';
+    p400RenderGauge(doc);
+    p400RenderEngine(doc);
+    p400RenderExperiments(doc);
+    p400RenderDecisions(doc);
+  }
+
+  $('p400Panel')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-p400-st]');
+    if (!btn) return;
+    p400ExpFilter = btn.dataset.p400St || '전체';
+    const doc = (typeof docs !== 'undefined' && Array.isArray(docs)) ? docs.find(d => d.id === 'proj400') : null;
+    p400RenderExperiments(doc);
+  });
   document.addEventListener('click', async (e) => {
     /* 더 보기/접기(2026-11-12): 아래 저장 버튼 처리보다 먼저 받아 끝낸다. 다른 누름(탭 바꾸기 등) 뒤에는 새로 보이게 된 상자를 다시 잰다 */
     const mt = e.target.closest('[data-moretog]');
@@ -6291,10 +6906,10 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       if (open) updateScBlogTip(open);
       renderGoals(); renderCite();
     });
-    db.collection('adpost').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); ADP = x ? x.rows : []; renderGoals(); });
+    db.collection('adpost').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); ADP = x ? x.rows : []; renderGoals(); if (typeof renderProj400 === 'function') renderProj400(); });
     db.collection('shopperiod').onSnapshot(s => { const x = s.docs.map(d => d.data()).find(d => d && d.rows); SP = x ? x.rows : []; SPF = x ? (x.first || []) : []; SPU = x ? (x.updated || '') : ''; renderScGraph(); renderDayRev(); renderExpo(); });
     db.collection('expocorr').onSnapshot(s => { EXCORR = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderExpo(); });
-    db.collection('sales').onSnapshot(s => { sales = s.docs.map(d => d.data()); renderGoals(); renderScGraph(); });
+    db.collection('sales').onSnapshot(s => { sales = s.docs.map(d => d.data()); renderGoals(); renderScGraph(); if (typeof renderProj400 === 'function') renderProj400(); });
     db.collection('daily').onSnapshot(s => { daily = s.docs.map(d => d.data()); renderAsof(); renderChart(); renderPosts(); renderGoals(); renderPopular(); });
     db.collection('insights').onSnapshot(s => { insights = s.docs.map(d => ({id:d.id, ...d.data()})); renderInsights(); });
     db.collection('keywords').onSnapshot(s => { kws = s.docs.map(d => ({id:d.id, ...d.data()})); renderKeywords(); });
