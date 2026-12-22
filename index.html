@@ -3002,21 +3002,28 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   ];
   let benchSns = 'all';
   let benchTag = 'all';
+  /* 2026-12-22 사용자: 카톡 '나에게 보내기'로 모은 유튜브·블로그를 카테고리로 나눠 벤치마킹에. 화면 파일은 공개 저장소에 올라가므로
+     목록은 여기 적지 않고 docs/bench_saved(board/testdata/docs/bench_saved.json)에서 읽는다. */
+  const benchAll = () => {
+    const d = (typeof docs !== 'undefined' && Array.isArray(docs)) ? docs.find(x => x.id === 'bench_saved') : null;
+    return BENCH.concat(d && Array.isArray(d.items) ? d.items : []);
+  };
   function renderBench(){
     const box = $('benchList'); if (!box) return;
+    const all = benchAll();
     const snsCounts = new Map();
-    BENCH.forEach(b => { const s = benchSnsOf(b); snsCounts.set(s, (snsCounts.get(s) || 0) + 1); });
+    all.forEach(b => { const s = benchSnsOf(b); snsCounts.set(s, (snsCounts.get(s) || 0) + 1); });
     const snsOrder = BENCH_SNS_ORDER.filter(s => snsCounts.has(s))
       .concat([...snsCounts.keys()].filter(s => !BENCH_SNS_ORDER.includes(s)));
     if (benchSns !== 'all' && !snsCounts.has(benchSns)) benchSns = 'all';
     const snsBar = $('benchSns');
     if (snsBar) {
-      const snsRows = [['all', '전체', BENCH.length]].concat(snsOrder.map(s => [s, s, snsCounts.get(s)]));
+      const snsRows = [['all', '전체', all.length]].concat(snsOrder.map(s => [s, s, snsCounts.get(s)]));
       snsBar.innerHTML = snsRows.map(([k, l, n]) => `<button type="button" data-bsns="${esc(k)}" aria-pressed="${k === benchSns}">${esc(l)} <span class="num">${n}</span></button>`).join('');
     }
-    const base = BENCH.filter(b => benchSns === 'all' || benchSnsOf(b) === benchSns)
+    const base = all.filter(b => benchSns === 'all' || benchSnsOf(b) === benchSns)
       .sort((a, b) => String(b.since || '').localeCompare(String(a.since || '')));
-    const tags = [...new Set(base.flatMap(benchSubTags))];
+    const tags = [...new Set(base.flatMap(benchSubTags))].sort((a, b) => (b === '해볼 만함') - (a === '해볼 만함'));
     if (benchTag !== 'all' && !tags.includes(benchTag)) benchTag = 'all';
     const tagBar = $('benchTags');
     if (tagBar) {
@@ -3026,9 +3033,11 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         : '';
     }
     const list = base.filter(b => benchTag === 'all' || benchSubTags(b).includes(benchTag));
+    /* '해볼 만함'은 영상 하나에 붙은 구독자가 많은 채널부터 */
+    if (benchTag === '해볼 만함') list.sort((a, b) => (b.flags || []).length - (a.flags || []).length || (b.subsPerVideo || 0) - (a.subsPerVideo || 0));
     $('benchCount').textContent = (benchSns !== 'all' || benchTag !== 'all')
-      ? `${list.length}곳 / 전체 ${BENCH.length}곳`
-      : `${BENCH.length}곳`;
+      ? `${list.length}곳 / 전체 ${all.length}곳`
+      : `${all.length}곳`;
     box.innerHTML = list.map(b => benchCardHtml(b, true)).join('') || '<div class="empty">이 조건에 맞는 벤치마킹이 아직 없어요.</div>';
     renderClipBench(); fitSoon();
   }
@@ -5657,7 +5666,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     renderAgents(); renderSkills(); renderScripts(); renderRoutine();
     if (typeof renderYtWatch === 'function') renderYtWatch();
     if (typeof renderProj400 === 'function') renderProj400();
-    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'proj400' && !WEEKLY.includes(d.id));
+    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'proj400' && d.id !== 'bench_saved' && !WEEKLY.includes(d.id));
     renderWeekly();
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
@@ -6915,7 +6924,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     db.collection('keywords').onSnapshot(s => { kws = s.docs.map(d => ({id:d.id, ...d.data()})); renderKeywords(); });
     db.collection('todos').onSnapshot(s => { todos = s.docs.map(d => ({id:d.id, ...d.data()})); renderTodos(); renderKeywords(); });
     db.collection('directions').onSnapshot(s => { memos = s.docs.map(d => ({id:d.id, ...d.data()})); renderMemos(); });
-    db.collection('docs').onSnapshot(s => { docs = s.docs.map(d => ({id:d.id, ...d.data()})); renderDocs(); });
+    db.collection('docs').onSnapshot(s => { docs = s.docs.map(d => ({id:d.id, ...d.data()})); renderDocs(); renderBench(); });
     db.collection('notes').onSnapshot(s => { allNotes = s.docs.map(d => ({id:d.id, ...d.data()})); renderNotes(); });
     /* 2026-12-03 공부 > 영상 학습: 유튜브 학습노트(vlearn_export.py). 보던 화면은 자료가 새로 와도 다시 그리지 않는다(renderNotes가 같은 id면 iframe을 그대로 둠) */
     db.collection('vlearn').onSnapshot(s => { vlearn = s.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.order ?? 0) - (b.order ?? 0)); renderNotes(); });
