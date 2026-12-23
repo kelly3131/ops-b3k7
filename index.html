@@ -1353,11 +1353,11 @@ body{background:var(--bg);letter-spacing:-.01em}
 .brand{font-size:var(--fs-base);font-weight:700;letter-spacing:-.015em;margin-right:8px}
 .brand small{font-weight:500;color:var(--faint)}
 .logo{border-radius:var(--r-s);background:var(--btn)}
-/* 큰 메뉴: 애플 웹처럼 글자만, 고른 것은 먹색 + 굵게(색 면 없음) */
+/* 큰 메뉴: 애플 웹처럼 글자만, 고른 것은 먹색만(색 면 없음). 굵기는 같게: 누를 때 폭이 움직이지 않게(2026-12-23 사용자) */
 .links{background:none;border:0;padding:0;gap:2px}
 .nav{background:none;border-radius:var(--r-s);padding:6px 10px;min-height:36px;font-size:var(--fs-l);font-weight:400;color:var(--muted);transition:color .2s ease}
 .nav:hover{color:var(--ink)}
-.nav[aria-current="page"]{background:none;color:var(--ink);font-weight:700}
+.nav[aria-current="page"]{background:none;color:var(--ink);font-weight:400}
 .nav .cnt,.nav[aria-current="page"] .cnt{background:var(--btn);color:var(--btn-fg);border-radius:var(--r-pill)}
 .topnav .pbtn{min-height:36px}
 /* 넓은 화면: 위 막대는 한 줄(메뉴가 넘치면 옆으로 밀림), 왼쪽 메뉴는 위 막대 바로 아래에 붙는 macOS 사이드바 */
@@ -1569,9 +1569,9 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   .todo .ac{grid-column:1/-1;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
   .todo .ac button{min-height:34px;padding:4px 14px}
 }
-/* 폰: 카드가 iOS 그룹 목록처럼(둥근 흰 상자), 표 줄 사이 선은 카드형 표(.mtbl·#soldList·.sdtab)에 겹치지 않게만 적용 */
+/* 폰: 바깥 흰 판(.wide)은 없음(2026-12-23 사용자 "흰 판 빼기", 11/11과 같게), 표 줄 사이 선은 카드형 표(.mtbl·#soldList·.sdtab)에 겹치지 않게만 적용 */
 @media (max-width:700px){
-  .wide{background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow);border-radius:var(--r-card);padding:16px 14px}
+  .wide{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
   .wide.flat{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
   .tw table th{padding-block:6px}
   .tw table:not(.mtbl):not(.sdtab) td{border-bottom:0;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:100% 1px;background-position:0 100%}
@@ -1635,6 +1635,16 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .p400-st-adopt{background:color-mix(in srgb,var(--ok) 12%,var(--solid));color:var(--ok)}
 .p400-st-drop{background:color-mix(in srgb,var(--bad) 10%,var(--solid));color:var(--bad)}
 .p400-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+
+/* 맨 위 사배 부르는 법(2026-12-23) */
+.p400-sb-intro,.p400-sb-note{margin:0;line-height:1.55}
+.p400-sb-note{font-size:var(--fs-m)}
+.p400-sb-say{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.p400-sb-say .p400-kpi{align-content:start}
+.p400-sb-say b{font-size:var(--fs-base)}
+.p400-sb-say span{font-size:var(--fs-m);font-weight:400;line-height:1.5}
+.p400-sb-open{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.p400-sb-open ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 
 /* ① 달성 게이지 */
 .p400-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr);gap:18px;align-items:center}
@@ -2492,6 +2502,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <p class="p400-subtitle" id="p400Sub">하루 400만 원 로드맵 · 의사결정 기록</p>
       <span class="muted num p400-upd" id="p400Upd"></span>
     </div>
+    <section class="wide p400-sec" id="p400Sabae" aria-labelledby="s-p400-sabae" hidden></section>
     <section class="wide p400-sec" id="p400Gauge" aria-labelledby="s-p400-gauge"><div class="empty">달성 게이지를 불러오는 중이에요.</div></section>
     <section class="wide p400-sec" id="p400Engine" aria-labelledby="s-p400-engine"><div class="empty">수익 엔진 도식을 불러오는 중이에요.</div></section>
     <section class="wide p400-sec" id="p400Exps" aria-labelledby="s-p400-exps"><div class="empty">실험 카드를 불러오는 중이에요.</div></section>
@@ -6841,6 +6852,23 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <ol class="p400-timeline">${items}</ol>`;
   }
 
+  /* 2026-12-23 사용자 "이거 운영판에 어디에 넣어줄래? 다 까먹거든": 맨 위에 사배 부르는 법. 글은 docs/proj400의 sabae 칸, live는 sabae.py board()가 올릴 때마다 채운다 */
+  function p400RenderSabae(doc){
+    const el = $('p400Sabae'), s = doc && doc.sabae;
+    if (!el) return;
+    el.hidden = !s;
+    if (!s) return;
+    const live = s.live || {}, open = Array.isArray(live.open) ? live.open : [];
+    el.innerHTML = `<div class="wh">
+        <h2 id="s-p400-sabae">${esc(s.title || '')}</h2>
+        ${live.count ? `<span class="pill num">배운 것 ${esc(String(live.count))}개 기억 중</span>` : ''}
+      </div>
+      <p class="p400-sb-intro">${esc(s.intro || '')}</p>
+      <ul class="p400-sb-say">${(s.say || []).map(x => `<li class="p400-kpi"><b>"${esc(x.q)}"</b><span class="muted">${esc(x.a)}</span></li>`).join('')}</ul>
+      ${open.length ? `<div class="p400-sb-open"><b class="lbl">지금 이야기 중인 것</b><ul>${open.map(x => `<li><span class="pill">${esc(x.state)}</span> ${esc(x.title)} <span class="muted">${esc(x.where)}</span></li>`).join('')}</ul></div>` : ''}
+      ${s.note ? `<p class="muted p400-sb-note">${esc(s.note)}</p>` : ''}`;
+  }
+
   function renderProj400(){
     const panel = $('p400Panel');
     if (!panel) return;
@@ -6848,6 +6876,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const subEl = $('p400Sub'), updEl = $('p400Upd');
     if (subEl && doc && doc.subtitle) subEl.textContent = doc.subtitle;
     if (updEl) updEl.textContent = doc && doc.updated ? '기준일 ' + ymd(doc.updated) : '';
+    p400RenderSabae(doc);
     p400RenderGauge(doc);
     p400RenderEngine(doc);
     p400RenderExperiments(doc);
