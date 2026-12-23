@@ -1977,7 +1977,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
       </div>
       <div class="miss-sum"><span class="lead num" id="missSum"></span></div>
       <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
-      <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출, 없으면 누락 · 발행 6시간이 안 된 글은 '색인 전' · 기간은 발행일 기준 · 최근 7일 글과 누락 글은 매일, 그보다 오래된 노출 글은 8~10일에 한 번 다시 확인 · 누락이었다가 다시 보이면 '재노출'</p>
+      <p class="foot">글 제목을 그대로 네이버 블로그 탭에서 검색해 그 글이 결과에 있으면 노출 · 한 번 없으면 '확인 중', 1시간쯤 뒤 다시 검색해도 없으면 누락 · 다시 검색해서 보이면 '한 번 안 보임'(누락 아님) · 발행 6시간이 안 된 글은 '색인 전' · 기간은 발행일 기준 · 최근 7일 글과 누락 글은 매일, 그보다 오래된 노출 글은 8~10일에 한 번 다시 확인 · 누락이었다가 다시 보이면 '재노출'(회복)</p>
     </section>
   </div>
 
@@ -4942,17 +4942,23 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const last = MISS.day || all.map(p => p.date).sort().pop() || iso(new Date());
     const t = new Date(last + 'T00:00:00'); t.setDate(t.getDate() - (MISS_D - 1)); const from = iso(t);
     const inP = all.filter(p => p.date >= from && p.date <= last).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
-    const cnt = st => inP.filter(p => p.st === st).length, M = cnt('누락'), R = inP.filter(p => p.st === '노출' && p.missed).length;
+    const cnt = st => inP.filter(p => p.st === st).length, M = cnt('누락'), R = inP.filter(p => p.st === '노출' && p.missed).length, B = inP.filter(p => p.blip).length;
     $('missWhen').textContent = `${ymd(from)} ~ ${ymd(last)} 발행 글` + (MISS.updated ? ' · ' + MISS.updated + ' 기준' : '');
-    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · 재노출 ${R}편 · 색인 전 ${cnt('색인 전')}편`;
+    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · 확인 중 ${cnt('확인 중')}편 · 재노출 ${R}편 · 한 번 안 보임 ${B}편 · 색인 전 ${cnt('색인 전')}편`;
     // 2026-11-19 사용자 댓글 "제목 통째로 검색하면 다 첫번째지.. 순번은 제거" → '노출'만
     /* 2026-12-03 사용자 수정 요청 "12/2누락 12/3재노출 이런식으로 표시": 누락이었다가 다시 보인 글(post_missing.py missed·back) */
     const mdS = s => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? (+m[1]) + '/' + (+m[2]) : ''; };
     /* 2026-12-11 사용자 "누락이유 분석한걸 … 해당 글들에 메모해줘", "누락12/10부터<-이 부분에 클릭하면 이유나오게 해줘. 물음아이콘 넣고":
        p.why(data/missing_board/why.json → board_sites_export.py)가 있으면 상태 옆 (?) — 누르면 공용 말풍선(00-core.js qi) */
-    const whyQ = p => p.why ? qi(p.why) : '';
-    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}${whyQ(p)}`
-      : p.st === '누락' ? `<span class="pill bad num">누락${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>${whyQ(p)}`
+    /* 2026-12-23 사용자 "애초에 누락이 잘못된걸까, 아니면 회복된걸까? 그거 표시하고싶은데": 한 번만 안 보인 글(blip, 누락 아님)과 두 번 이상 이어서 안 보였다가 돌아온 글(missed·back, 재노출)을 가른다.
+       시각은 post_missing.py가 적은 "2026-12-23 16:49" 꼴. miss_n이 없는 재노출은 이 규칙 전 기록 */
+    const mdT = s => mdS(s) + (/ \d{2}:\d{2}/.test(String(s || '')) ? ' ' + String(s).slice(11, 16) : '');
+    const tipQ = (...a) => { const t = a.filter(Boolean).join('\n'); return t ? qi(t) : ''; };
+    const backTip = p => p.miss_n ? `${mdS(p.missed)}부터 ${p.miss_n}번 이어서 안 보임\n${mdT(p.back_at || p.back)}에 다시 보임\n진짜 빠졌다가 회복된 글` : '전에 적은 기록이라 몇 번 확인했는지 남아 있지 않아요';
+    const blipC = p => p.blip ? ` <span class="pill sm num">${esc(mdS(p.blip))} 한 번 안 보임 · 누락 아님</span>${tipQ(`${mdT(p.blip)} 검색에 안 보임`, `${mdT(p.blip_back)} 다시 검색하니 보임`, '두 번 이어서 안 보여야 누락으로 적어요')}` : '';
+    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}${tipQ(p.why, p.missed && backTip(p))}${blipC(p)}`
+      : p.st === '누락' ? `<span class="pill bad num">누락${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>${tipQ(p.why, p.nf && !p.nf_old && `${mdT(p.nf_at)}부터 ${p.nf}번 이어서 안 보임`)}`
+      : p.st === '확인 중' ? `<span class="pill warn num">확인 중 · ${esc(mdT(p.nf_at))} 안 보임</span>${tipQ('한 번 안 보였어요', '1시간쯤 뒤 다시 검색해서 또 없으면 누락, 보이면 누락 아님으로 적어요')}`
       : `<span class="pill">${esc(p.st || '색인 전')}</span>`;
     const row = p => { const ok = /^https?:\/\//.test(String(p.url || ''));
       return `<tr><td class="num nw muted">${esc(p.d || '')}</td><td>${bIcon(p.bid, p.bname)}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener" title="새 창에서 글 열기">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent(p.title || '')}" target="_blank" rel="noopener"${p.chk ? ` title="${esc(mdS(p.chk))} 확인"` : ''}>검색 결과</a></td></tr>`; };
