@@ -1632,6 +1632,52 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   .ytw-acts .sb{min-height:34px;padding:5px 12px}
 }
 
+/* 2026-12-24 배우기 > 쇼츠 틀(docs/shorts_tpl, js/77-shortstpl.js). 미리보기 자리·글자 비율은 1080×1920 완성본과 같다(cqw = 화면 폭의 1%).
+   미리보기와 색 견본의 색만 영상에 쓰는 실제 색이라 자료에서 온다 */
+.stp-list{display:grid;gap:16px}
+.stp-card{display:grid;gap:20px;padding:20px}
+.stp-card h4{margin:0 0 8px;font-size:var(--fs-l);font-weight:700}
+.stp-card p{margin:0}
+.stp-top{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px 24px;align-items:start}
+.stp-info{display:grid;gap:18px;min-width:0}
+.stp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.stp-pv{margin:0;width:240px;max-width:100%}
+.stp-pv figcaption{margin-top:8px;font-size:var(--fs-s);color:var(--muted);text-align:center}
+.stp-scr{position:relative;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;border-radius:var(--r-l);background:#000;color:#fff;font-weight:700;text-align:center;white-space:nowrap;word-break:keep-all}
+.stp-scr>*{position:absolute;left:0;right:0}
+.stp-t1,.stp-t2{transform:translateY(-50%);font-size:8.6cqw;letter-spacing:-.03em;line-height:1}
+.stp-t1{top:12.3%}
+.stp-t2{top:17.6%}
+.stp-box{top:21.875%;height:56.25%;display:grid;place-content:center;gap:4px;background:#48484a;color:#d1d1d6;font-size:var(--fs-s);font-weight:500}
+.stp-cap{top:73.2%;transform:translateY(-50%);font-size:6.8cqw;line-height:1;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}
+.stp-src{top:80.6%;transform:translateY(-50%);font-size:max(4.2cqw,var(--fs-xs));line-height:1}
+.stp-flow{list-style:none;margin:0;padding:0;display:grid}
+.stp-flow li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.stp-flow li:first-child{border-top:0;padding-top:0}
+.stp-flow .num{color:var(--acct);font-weight:700;font-size:var(--fs-l)}
+.stp-flow p,.stp-slots dd,.stp-forms span{color:var(--muted);font-size:var(--fs-l);line-height:1.55}
+.stp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 24px}
+.bcard ul.stp-forms{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.stp-forms b,.stp-forms span{display:block}
+.stp-forms b,.stp-flow b,.stp-slots dt{font-weight:500}
+.stp-sw{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:var(--fs-m)}
+.stp-sw span{display:inline-flex;align-items:center;gap:6px}
+.stp-sw i{width:20px;height:20px;border-radius:50%;border:1px solid var(--faint)}
+.stp-slots{margin:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px}
+.stp-slots dd{margin:0}
+.stp-chk{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.55}
+.stp-say{display:grid;gap:10px;border-block:1px solid var(--line);padding:18px 0}
+.stp-say h4{margin:0}
+.stp-say pre{margin:0;padding:14px;border-radius:var(--r-l);background:var(--soft);font-family:inherit;font-size:var(--fs-l);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.stp-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stp-act .sb{min-height:44px;padding:8px 20px}
+@media (max-width:700px){
+  .stp-card{padding:16px 14px}
+  .stp-top{grid-template-columns:minmax(0,1fr)}
+  .stp-pv{margin:0 auto}
+  .stp-act .sb{flex:1 1 100%}
+}
+
 /* 2026-12-22 400플젝 전략·의사결정 인포그래픽 보드(docs/proj400, js/75-proj400.js) — 변수만 사용(그라데이션 없음) */
 .p400-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
 .p400-subrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:-12px}
@@ -2328,6 +2374,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:ytwatch">유튜브 추적</button>
     <!-- 2026-12-23 사용자 "ai도구들 이라는 탭을 만들어서 거기에 넣을까? ai에 유용한 정보들말이야": 자료 board/testdata/docs/ai_tools.json(docs/ai_tools), js/76-aitools.js -->
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:aitools">AI 도구</button>
+    <!-- 2026-12-24 사용자 "템플릿 이거 운영판에넣자 메뉴만들어야겟지?": 자료 board/testdata/docs/shorts_tpl.json(docs/shorts_tpl), js/77-shortstpl.js -->
+    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:shortstpl">쇼츠 틀</button>
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:bench">벤치마킹</button>
     <!-- 2026-12-11 사용자 "배우기탭에 - '고니카페'라는 탭 만들어서": js/72-goni.js, 자료 gonicafe/all(goni_cafe_export.py) -->
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:goni">고니카페</button>
@@ -2360,6 +2408,12 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <div class="ytw-ctrl"><div class="seg" id="aitState" role="group" aria-label="쓰는 상태"></div>
         <input class="inp nsearch" id="aitQ" type="search" placeholder="이름이나 내용으로 찾기 (예: 검수, 노트, 사용량)" aria-label="AI 도구 찾기"></div>
       <div class="ytw-grid" id="aitList"><div class="empty">불러오는 중이에요.</div></div>
+    </section>
+
+    <section class="wide" aria-labelledby="s-stp" id="stpSec" data-panel="study" data-sub="study:shortstpl" hidden>
+      <div class="wh"><h2 id="s-stp">쇼츠 틀</h2><span class="muted num" id="stpCount"></span></div>
+      <p class="lead ytw-lead">틀을 고르고 지시문을 복사해 Claude에게 붙여 넣으면 다음 편을 시작할 수 있어요.</p>
+      <div class="stp-list" id="stpList"><div class="empty">불러오는 중이에요.</div></div>
     </section>
 
     <section class="wide" aria-labelledby="s-ytw" id="ytwSec" data-panel="study" data-sub="study:ytwatch" hidden>
@@ -5061,7 +5115,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      오늘(home) · 답하기(reply) · 글 성과(posts) · 쇼핑 수익(shocon) · 분석(ins) · 배우기(study) · 설정·기록(setup)
      옛 메뉴 이름·주소는 PANEL_OLD가 새 자리로 넘긴다: [새 메뉴, 안쪽 탭(data-sub), 분석 안 탭(data-isub)] */
   const PANELS = ['home','reply','posts','shocon','coupang','ins','study','setup','proj400'];
-  const PANEL_OLD = {newb: ['home', 'rsv'], memo: ['reply', 'memo'], docs: ['ins', null, 'docs'], bench: ['study', 'bench'], kwtest: ['shocon']};
+  const PANEL_OLD = {newb: ['home', 'rsv'], memo: ['reply', 'memo'], docs: ['ins', null, 'docs'], bench: ['study', 'bench'], shortstpl: ['study', 'shortstpl'], kwtest: ['shocon']};
   /* 메뉴 안쪽 탭: 버튼 data-subgo="<메뉴>:<탭>" ↔ 내용 data-sub="<메뉴>:<탭>"(data-panel도 같이 단다). 고른 탭은 이 브라우저에 기억 */
   const SUB_DEF = {home: 'main', reply: 'ask', study: 'notes'}, SUB_CUR = {};
   let curPanel = 'home';
@@ -5843,8 +5897,9 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     renderAgents(); renderSkills(); renderScripts(); renderRoutine();
     if (typeof renderYtWatch === 'function') renderYtWatch();
     if (typeof renderAiTools === 'function') renderAiTools();
+    if (typeof renderShortsTpl === 'function') renderShortsTpl();
     if (typeof renderProj400 === 'function') renderProj400();
-    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'ai_tools' && d.id !== 'proj400' && d.id !== 'bench_saved' && !WEEKLY.includes(d.id));
+    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'ai_tools' && d.id !== 'shorts_tpl' && d.id !== 'proj400' && d.id !== 'bench_saved' && !WEEKLY.includes(d.id));
     renderWeekly();
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
@@ -7018,6 +7073,50 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
   $('aitSec')?.addEventListener('click', e => { const b = e.target.closest('[data-ait-st]'); if (b) { aitState = b.dataset.aitSt; renderAiTools(); } });
   $('aitQ')?.addEventListener('input', e => { aitQ = e.target.value.trim(); renderAiTools(); });
+  /* 2026-12-24 사용자 "템플릿 이거 운영판에넣자 메뉴만들어야겟지?":
+     배우기 > 쇼츠 틀(docs/shorts_tpl = board/testdata/docs/shorts_tpl.json). 틀을 더하려면 items에 하나 더 적는다.
+     항목 칸: name·kind·state·sum·when·topics[]·pv{title[[{t,c}]],scene,cap,capc,src}·flow[{t,name,do}]·forms[{form,ex}]·formNote·colors[{name,hex}]·slots[{k,v}]·say·check[] */
+  const stpHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#FFFFFF';
+  function stpCard(r, i){
+    const pv = r.pv || {}, line = n => ((pv.title || [])[n] || []).map(x => `<span style="color:${stpHex(x.c)}">${esc(x.t)}</span>`).join('');
+    const sec = (h, body) => body ? `<section><h4>${h}</h4>${body}</section>` : '';
+    const has = a => (a || []).length;
+    return `<article class="bcard stp-card">
+      <div class="ytw-hd"><div class="ytw-id"><h3>${esc(r.name)}</h3><span class="muted sm">${esc(r.kind || '')}</span></div><span class="pill">${esc(r.state || '')}</span></div>
+      <div class="stp-top">
+        <figure class="stp-pv"><div class="stp-scr" role="img" aria-label="검은 바탕에 위부터 두 줄 제목, 정사각형 장면과 자막, 출처가 놓인 모양">
+          <div class="stp-t1">${line(0)}</div><div class="stp-t2">${line(1)}</div>
+          <div class="stp-box">${esc(pv.scene || '장면')}</div>
+          <div class="stp-cap" style="color:${stpHex(pv.capc)}">${esc(pv.cap || '')}</div><div class="stp-src">${esc(pv.src || '')}</div>
+        </div><figcaption>화면 모양(예시 글자)</figcaption></figure>
+        <div class="stp-info">
+          ${sec('언제 쓰나', `<p>${esc(r.when || r.sum || '')}</p>${has(r.topics) ? `<div class="stp-chips">${r.topics.map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>` : ''}`)}
+          ${sec('만드는 순서', has(r.flow) ? `<ol class="stp-flow">${r.flow.map(f => `<li><span class="num">${esc(f.t)}</span><div><b>${esc(f.name)}</b><p>${esc(f.do)}</p></div></li>`).join('')}</ol>` : '')}
+        </div>
+      </div>
+      ${r.say ? `<div class="stp-say"><h4>Claude에게 붙여 넣을 말</h4><pre id="stpSay${i}" tabindex="0">${esc(r.say)}</pre><div class="stp-act"><button class="sb dark" type="button" data-stp-copy="${i}">지시문 복사</button><span class="saved" role="status"></span></div></div>` : ''}
+      <div class="stp-cols">
+        ${sec('제목 쓰는 꼴', has(r.forms) ? `<ul class="stp-forms">${r.forms.map(f => `<li><b>${esc(f.form)}</b><span>예: ${esc(f.ex)}</span></li>`).join('')}</ul>${has(r.colors) ? `<div class="stp-sw">${r.colors.map(c => `<span><i style="background:${stpHex(c.hex)}"></i>${esc(c.name)}</span>`).join('')}</div>` : ''}${r.formNote ? `<p class="muted sm" style="margin-top:8px">${esc(r.formNote)}</p>` : ''}` : '')}
+        ${sec('편마다 바꿀 칸', has(r.slots) ? `<dl class="stp-slots">${r.slots.map(s => `<dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd>`).join('')}</dl>` : '')}
+      </div>
+      ${sec('올리기 전 확인', has(r.check) ? `<ul class="stp-chk">${r.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '')}
+    </article>`;
+  }
+  function renderShortsTpl(){
+    const box = $('stpList'); if (!box) return;
+    const doc = docs.find(d => d.id === 'shorts_tpl'), rows = (doc && Array.isArray(doc.items)) ? doc.items : [];
+    $('stpCount').textContent = rows.length ? `${rows.length}가지 · 고친 날 ${doc.updated || ''}` : '';
+    box.innerHTML = rows.length ? rows.map(stpCard).join('') : '<div class="empty">아직 넣어 둔 틀이 없어요.</div>';
+  }
+  $('stpList')?.addEventListener('click', async e => {
+    const b = e.target.closest('[data-stp-copy]'); if (!b) return;
+    const pre = $('stpSay' + b.dataset.stpCopy), msg = b.parentElement.querySelector('[role="status"]');
+    const done = '복사했어요. 빈칸을 채워 보내세요.';
+    try { await navigator.clipboard.writeText(pre.textContent); msg.textContent = done; }
+    catch (err) { /* 브라우저가 막으면 글을 골라 옛 방식으로 복사하고, 그것도 안 되면 골라 둔 채 알린다 */
+      const g = getSelection(), r = document.createRange(); r.selectNodeContents(pre); g.removeAllRanges(); g.addRange(r);
+      if (document.execCommand('copy')) { g.removeAllRanges(); msg.textContent = done; } else msg.textContent = '글을 골라 두었어요. 길게 눌러 복사하세요.'; }
+  });
   document.addEventListener('click', async (e) => {
     /* 더 보기/접기(2026-11-12): 아래 저장 버튼 처리보다 먼저 받아 끝낸다. 다른 누름(탭 바꾸기 등) 뒤에는 새로 보이게 된 상자를 다시 잰다 */
     const mt = e.target.closest('[data-moretog]');
