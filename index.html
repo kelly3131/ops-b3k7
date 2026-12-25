@@ -1642,6 +1642,8 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .stp-info{display:grid;gap:18px;min-width:0}
 .stp-top.solo{grid-template-columns:minmax(0,1fr)}
 .stp-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.stp-shots.tall{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.stp-shots.tall img{aspect-ratio:9/16;object-fit:cover}
 .stp-shots figure{margin:0;min-width:0}
 .stp-shots img{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-s)}
 .stp-shots figcaption{margin-top:6px}
@@ -1686,7 +1688,9 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .stp-chk{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.55}
 .stp-say{display:grid;gap:10px;border-block:1px solid var(--line);padding:18px 0}
 .stp-say h4{margin:0}
-.stp-say pre{margin:0;padding:14px;border-radius:var(--r-l);background:var(--soft);font-family:inherit;font-size:var(--fs-l);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.stp-ask{display:grid;gap:10px;align-content:start;min-width:0}
+.stp-ask h4{margin:0}
+.stp-ask pre,.stp-say pre{margin:0;padding:14px;border-radius:var(--r-l);background:var(--soft);font-family:inherit;font-size:var(--fs-l);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .stp-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .stp-act .sb{min-height:44px;padding:8px 20px}
 @media (max-width:700px){
@@ -7106,6 +7110,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      2026-12-25 사용자 "이런 디자인 템플릿 저장해서 다른 데 쓸 수도 있는 거니까 잘 정리하고": '쇼츠 틀' → '디자인 틀', 장면 그림(shots) 더함.
      배우기 > 디자인 틀(docs/shorts_tpl = board/testdata/docs/shorts_tpl.json). 틀을 더하려면 items에 하나 더 적는다.
      화면 모양은 pv(세로 쇼츠 글자 모양) 또는 shotsDir(자료 저장소 폴더)+shots[{f,name,do}](그림은 board_build.tpl_shots가 img로 넣음)
+     skill{title,name,text,says[{h,say}],note}: 맨 위 안내 상자(2026-12-25 사용자 "상단에 이런 스킬 있으니까 이렇게 얘기해주면 네가 그 스킬 써서 만든다고 해줘"). tall: 장면 그림이 세로일 때
      항목 칸: name·kind·state·sum·when·topics[]·pv{look(없으면 파우치 모양, remi = 둥근 딱지·하늘색 띠·꽉 찬 장면),badge,title[[{t,c}]],scene,cap,capc,src}·flow[{t,name,do}]·forms[{form,ex}]·formNote·colors[{name,hex}]·slots[{k,v}]·say·check[] */
   const stpHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#FFFFFF';
   function stpCard(r, i){
@@ -7116,7 +7121,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const shots = r.shots || [], more = shots.slice(6);
     return `<article class="bcard stp-card">
       <div class="ytw-hd"><div class="ytw-id"><h3>${esc(r.name)}</h3><span class="muted sm">${esc(r.kind || '')}</span></div><span class="pill">${esc(r.state || '')}</span></div>
-      ${sec(`장면 꼴 ${shots.length}가지`, shots.length ? `<div class="stp-shots">${shots.slice(0, 6).map(shot).join('')}</div>${more.length ? `<details class="stp-more"><summary>나머지 ${more.length}가지 보기</summary><div class="stp-shots">${more.map(shot).join('')}</div></details>` : ''}` : '')}
+      ${sec(`장면 꼴 ${shots.length}가지`, shots.length ? `<div class="stp-shots${r.tall ? ' tall' : ''}">${shots.slice(0, 6).map(shot).join('')}</div>${more.length ? `<details class="stp-more"><summary>나머지 ${more.length}가지 보기</summary><div class="stp-shots${r.tall ? ' tall' : ''}">${more.map(shot).join('')}</div></details>` : ''}` : '')}
       <div class="stp-top${r.pv ? '' : ' solo'}">
         ${r.pv ? `<figure class="stp-pv"><div class="stp-scr${remi ? ' remi' : ''}" role="img" aria-label="${remi ? '검은 바탕에 위부터 둥근 채널 이름, 기울인 흰 제목, 하늘색 띠 제목, 아래까지 꽉 찬 장면과 자막이 놓인 모양' : '검은 바탕에 위부터 두 줄 제목, 정사각형 장면과 자막, 출처가 놓인 모양'}">
           ${pv.badge ? `<div class="stp-bdg">${esc(pv.badge)}</div>` : ''}
@@ -7137,11 +7142,17 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       ${sec('올리기 전 확인', has(r.check) ? `<ul class="stp-chk">${r.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '')}
     </article>`;
   }
+  const stpSkill = s => !s ? '' : `<article class="bcard stp-card">
+      <div class="ytw-hd"><div class="ytw-id"><h3>${esc(s.title)}</h3><span class="muted sm">스킬 이름 <code>${esc(s.name)}</code></span></div></div>
+      <p>${esc(s.text)}</p>
+      <div class="stp-cols">${(s.says || []).map((x, i) => `<div class="stp-ask"><h4>${esc(x.h)}</h4><pre id="stpSayK${i}" tabindex="0">${esc(x.say)}</pre><div class="stp-act"><button class="sb dark" type="button" data-stp-copy="K${i}">이 말 복사</button><span class="saved" role="status"></span></div></div>`).join('')}</div>
+      ${s.note ? `<p class="muted sm">${esc(s.note)}</p>` : ''}
+    </article>`;
   function renderShortsTpl(){
     const box = $('stpList'); if (!box) return;
     const doc = docs.find(d => d.id === 'shorts_tpl'), rows = (doc && Array.isArray(doc.items)) ? doc.items : [];
     $('stpCount').textContent = rows.length ? `${rows.length}가지 · 고친 날 ${doc.updated || ''}` : '';
-    box.innerHTML = rows.length ? rows.map(stpCard).join('') : '<div class="empty">아직 넣어 둔 틀이 없어요.</div>';
+    box.innerHTML = rows.length ? stpSkill(doc.skill) + rows.map(stpCard).join('') : '<div class="empty">아직 넣어 둔 틀이 없어요.</div>';
   }
   $('stpList')?.addEventListener('click', async e => {
     const b = e.target.closest('[data-stp-copy]'); if (!b) return;
