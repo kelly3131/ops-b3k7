@@ -5165,10 +5165,14 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const inP = all.filter(p => inW(p.date) || p.st === '확인 중' || [p.since, p.missed, p.back, p.blip].some(inW))
       .sort((a, b) => hot(a) - hot(b) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     const older = all.filter(gone).length - inP.filter(gone).length;
-    const cnt = st => inP.filter(p => p.st === st).length, M = cnt('누락'), P = cnt('밀림'), R = inP.filter(p => p.st === '노출' && p.missed).length, B = inP.filter(p => p.blip).length;
+    const ofSt = st => inP.filter(p => p.st === st), cnt = st => ofSt(st).length, mArr = ofSt('누락'), pArr = ofSt('밀림'), M = mArr.length, P = pArr.length, R = inP.filter(p => p.st === '노출' && p.missed).length, B = inP.filter(p => p.blip).length;
+    /* 2026-12-26 사용자 "밀림뿐만이 아니라 누락도 아이콘 만들어서 호버하면 … 쇼핑 커넥트 몇 개 몇 프로, 검색용 글 몇 개 몇 프로 … 모바일에서는 클릭하면 나오고": .qi는 00-core.js가 PC 호버·모바일 클릭을 함께 처리한다 */
+    const spct = (k, n) => n ? (k / n * 100).toFixed(1) + '%' : '0.0%';
+    const splitTip = (label, arr) => { const n = arr.length, sh = arr.filter(p => p.shop).length, gen = n - sh;
+      return `<span class="qi" tabindex="0" role="button" aria-label="${label} 글 종류 비율 보기" data-tip="${esc(`${label} ${n}편 구성\n쇼핑커넥트 ${sh}편 (${spct(sh, n)})\n검색용 글 ${gen}편 (${spct(gen, n)})`)}">?</span>`; };
     const hmU = (/(\d{2}:\d{2})$/.exec(MISS.updated || '') || [])[1], ago = hmU && MISS.day ? (Date.now() - new Date(`${MISS.day}T${hmU}:00`)) / 3600000 : 0;
     $('missWhen').innerHTML = esc(`${ymd(from)} ~ ${ymd(last)}` + (MISS.updated ? ' · ' + MISS.updated + ' 확인' : '')) + (ago > 3 ? ` <span class="pill bad">${Math.floor(ago)}시간째 새 확인 없음</span>` : '');
-    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · <span style="color:var(--${P ? 'warn' : 'ink2'});font-weight:500">밀림 ${P}편</span> · 확인 중 ${cnt('확인 중')}편 · 재노출 ${R}편 · 한 번 안 보임 ${B}편 · 색인 전 ${cnt('색인 전')}편` + (older ? `<br><span class="muted">그 전부터 안 보이는 글 ${older}편은 '최근 30일'에 있어요</span>` : '');
+    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span class="nw"><span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span>${splitTip('누락', mArr)}</span> · <span class="nw"><span style="color:var(--${P ? 'warn' : 'ink2'});font-weight:500">밀림 ${P}편</span>${splitTip('밀림', pArr)}</span> · 확인 중 ${cnt('확인 중')}편 · 재노출 ${R}편 · 한 번 안 보임 ${B}편 · 색인 전 ${cnt('색인 전')}편` + (older ? `<br><span class="muted">그 전부터 안 보이는 글 ${older}편은 '최근 30일'에 있어요</span>` : '');
     renderMissDays(blogs.filter(b => MISS_B === 'all' || b.id === MISS_B), from);
     // 2026-11-19 사용자 댓글 "제목 통째로 검색하면 다 첫번째지.. 순번은 제거" → '노출'만
     /* 2026-12-03 사용자 수정 요청 "12/2누락 12/3재노출 이런식으로 표시": 누락이었다가 다시 보인 글(post_missing.py missed·back) */
