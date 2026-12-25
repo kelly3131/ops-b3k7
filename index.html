@@ -1642,6 +1642,14 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .stp-fr{display:block;border-radius:var(--r-l);overflow:hidden}
 .stp-fr img,.stp-none{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--soft)}
 .stp-list.long .stp-fr img{aspect-ratio:16/9}
+.stp-list.guide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.stp-gd{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:20px;align-items:start}
+.stp-gd h3{margin:0;font-size:var(--fs-h);font-weight:700}
+.stp-gd .stp-refs a{padding:6px 0}
+.stp-gf{position:relative;aspect-ratio:9/16;border-radius:var(--r-s);overflow:hidden;background:var(--soft)}
+.stp-gf img{display:block;width:100%;height:100%;object-fit:cover}
+.stp-gf i{position:absolute;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,var(--acc) 78%,transparent);color:#fff;font-style:normal;font-size:var(--fs-s);font-weight:500;line-height:1.5}
+.stp-gf i.soft{background:color-mix(in srgb,var(--acc) 38%,transparent)}
 .stp-none{display:grid;place-items:center;color:var(--muted)}
 .stp-th:hover .stp-fr{box-shadow:var(--shadow)}
 .stp-th:focus-visible{outline:none}
@@ -1694,6 +1702,8 @@ html:has(.stp-dlg[open]){overflow:hidden}
 .stp-act .sb{min-height:44px;padding:8px 20px}
 @media (max-width:700px){
   .stp-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .stp-list.guide,.stp-gd{grid-template-columns:minmax(0,1fr)}
+  .stp-gf{width:min(100%,240px);margin:0 auto}
   .stp-list.long{grid-template-columns:minmax(0,1fr)}
   .stp-dlg{width:calc(100% - 16px);margin-bottom:8px}
   .stp-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
@@ -2434,8 +2444,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
     <section class="wide" aria-labelledby="s-stp" id="stpSec" data-panel="study" data-sub="study:shortstpl" hidden>
       <div class="wh"><h2 id="s-stp">디자인 틀</h2><span class="muted num" id="stpCount"></span></div>
-      <p class="lead ytw-lead">내용만 바꿔 다시 쓰는 영상 템플릿이에요. 그림을 누르면 쓰는 법과 지시문이 나와요.</p>
-      <div class="row stp-bar"><div class="seg" id="stpKind" role="group" aria-label="영상 갈래"><button type="button" data-stp-kind="쇼츠" aria-pressed="true">쇼츠</button><button type="button" data-stp-kind="롱폼" aria-pressed="false">롱폼</button></div><button class="sb" id="stpSkillBtn" type="button" aria-haspopup="dialog" hidden>새 템플릿 만드는 말</button></div>
+      <p class="lead ytw-lead" id="stpLead">내용만 바꿔 다시 쓰는 영상 템플릿이에요. 그림을 누르면 쓰는 법과 지시문이 나와요.</p>
+      <div class="row stp-bar"><div class="seg" id="stpKind" role="group" aria-label="영상 갈래"><button type="button" data-stp-kind="쇼츠" aria-pressed="true">쇼츠</button><button type="button" data-stp-kind="롱폼" aria-pressed="false">롱폼</button><button type="button" data-stp-kind="가이드" aria-pressed="false">가이드</button></div><button class="sb" id="stpSkillBtn" type="button" aria-haspopup="dialog" hidden>새 템플릿 만드는 말</button></div>
       <div class="stp-list" id="stpList"><div class="empty">불러오는 중이에요.</div></div>
     </section>
 
@@ -7159,17 +7169,34 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const pic = x ? `<img src="${x.img}" alt="" loading="lazy">` : '<span class="stp-none">그림 없음</span>';
     return `<button class="stp-th" type="button" aria-haspopup="dialog" data-stp-open="${esc(r.name)}"><span class="stp-fr">${pic}</span><b>${esc(r.name)}</b></button>`;
   }
+  /* 2026-12-25 사용자 "롱폼, 숏폼 이렇게 나눠서 탭 만들었을 거 아니야. 그 옆에 가이드라고 하면 될 것 같은데": 앱이 덮는 자리 안내.
+     자료 guide{text,items[{name,bg(뒤에 깔 틀 이름),zones[{x,y,w,h,t,soft}](1080×1920 픽셀, soft=연한 색),rows[{k,v}],checkTitle,check[],note,src[{t,url}]}]} */
+  function stpGuide(g){
+    const pct = (v, all) => `${(Number(v) || 0) / all * 100}%`;
+    return (g.items || []).map(r => {
+      const bg = (stpRows('').find(x => x.name === r.bg)?.shots || []).find(stpImg);
+      return `<article class="card stp-gd"><div class="stp-gf" role="img" aria-label="${esc(r.name)}에서 가려지는 자리">${bg ? `<img src="${bg.img}" alt="">` : ''}${(r.zones || []).map(z => `<i class="${z.soft ? 'soft' : ''}" style="left:${pct(z.x, 1080)};top:${pct(z.y, 1920)};width:${pct(z.w, 1080)};height:${pct(z.h, 1920)}">${esc(z.t || '')}</i>`).join('')}</div>
+        <div class="stp-card"><h3>${esc(r.name)}</h3>
+          <dl class="stp-slots">${(r.rows || []).map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join('')}</dl>
+          <section><h4>${esc(r.checkTitle || '')}</h4><ul class="stp-chk">${(r.check || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>
+          <p class="muted sm">${esc(r.note || '')}</p>
+          <p class="stp-refs">${(r.src || []).filter(x => /^https:\/\//.test(x.url || '')).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join('')}</p></div></article>`;
+    }).join('');
+  }
+  const stpLead = $('stpLead')?.textContent || '';
   function renderShortsTpl(){
     const box = $('stpList'); if (!box) return;
-    const rows = stpRows(stpKind);
+    const rows = stpRows(stpKind), guide = stpKind === '가이드' ? stpDoc().guide || {} : null;
     $('stpCount').textContent = stpDoc().updated ? `고친 날 ${stpDoc().updated}` : '';
-    $('stpSkillBtn').hidden = !stpDoc().skill;
+    $('stpSkillBtn').hidden = !stpDoc().skill || !!guide;
+    $('stpLead').textContent = guide ? guide.text || '' : stpLead;
     $('stpKind').querySelectorAll('button').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.stpKind === stpKind));
-      b.textContent = `${b.dataset.stpKind} ${stpRows(b.dataset.stpKind).length}`;
+      if (b.dataset.stpKind !== '가이드') b.textContent = `${b.dataset.stpKind} ${stpRows(b.dataset.stpKind).length}`;
     });
     box.classList.toggle('long', stpKind === '롱폼');
-    box.innerHTML = rows.length ? rows.map(stpThumb).join('') : '<div class="empty">아직 넣어 둔 템플릿이 없어요.</div>';
+    box.classList.toggle('guide', !!guide);
+    box.innerHTML = guide ? stpGuide(guide) || '<div class="empty">아직 넣어 둔 가이드가 없어요.</div>' : rows.length ? rows.map(stpThumb).join('') : '<div class="empty">아직 넣어 둔 템플릿이 없어요.</div>';
   }
   function stpOpen(title, html){
     $('stpDlgTitle').textContent = title; $('stpDlgBody').innerHTML = html;
