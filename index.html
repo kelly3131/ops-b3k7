@@ -1904,6 +1904,32 @@ html:has(.stp-dlg[open]){overflow:hidden}
 .nt-card:focus-visible,.nt-row:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:1000px){.nt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.ntest{padding:16px 12px}.nt-grid{gap:8px}.nt-card{padding:12px}.nt-w{display:none}.nt-big b{font-size:var(--fs-d)}.nt-nm{font-size:var(--fs-l)}.nt-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.nt-row .nt-top{grid-column:1/-1}}
+
+/* 2026-12-25 설정·기록 > 글 템플릿(js/45-posttpl.js) */
+.ptpl-b{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;margin-bottom:16px}
+.ptpl-b .tab{flex:none}
+.ptpl-st{margin:0;display:grid;gap:10px;background:var(--accs);border-radius:var(--r-l);padding:16px 18px}
+.ptpl-st div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.ptpl-st dt{font-size:var(--fs-m);color:var(--acct);font-weight:500}
+.ptpl-st dd{margin:0;font-size:var(--fs-l);line-height:1.5;word-break:keep-all}
+.ptpl-k{margin:24px 0 10px;font-size:var(--fs-l);font-weight:700}
+.ptpl-k small{font-size:var(--fs-m);font-weight:400;color:var(--muted);margin-left:6px}
+.ptpl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
+.ptpl-c{border:1px solid var(--line);border-radius:var(--r-l);padding:18px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.ptpl-c.on{border-color:var(--acc)}
+.ptpl-c header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ptpl-c h4{margin:0 4px 0 0;font-size:var(--fs-l);font-weight:700}
+.ptpl-c h5{margin:16px 0 6px;font-size:var(--fs-m);font-weight:500;color:var(--muted)}
+.ptpl-c p{margin:4px 0 0;line-height:1.5}
+.ptpl-n{font-size:var(--fs-l);font-weight:700}
+.ptpl-s{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ptpl-s .pill{font-weight:500;white-space:normal}
+.ptpl-c ol{margin:0;padding-left:20px;display:grid;gap:5px;line-height:1.5}
+.ptpl-r{display:block;color:var(--acct);text-decoration:none;line-height:1.45}
+.ptpl-r b{font-weight:500}
+.ptpl-r small{display:block;color:var(--muted);font-size:var(--fs-s);margin-top:2px}
+.ptpl-f{margin:18px 0 0}
+@media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-c{padding:14px}}
 </style>
 
 <div class="frame">
@@ -2512,6 +2538,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     <div class="tabs sub2" id="setupSub" role="tablist" aria-label="블로그 설정 보기">
       <button class="tab" role="tab" type="button" aria-selected="true" data-stsub="setup">블로그 설정</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="guide">가이드</button>
+      <!-- 2026-12-25 사용자 "각 블로그당 글 구조 템플릿을 내가 보게 하고 싶은데": 자료 docs/post_tpl(post_template.py) -->
+      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="ptpl">글 템플릿</button>
       <!-- 2026-12-10 메뉴 정리: 옛 변경 기록 탭 안 '블로그별 지금 상태'를 규칙 묶음의 탭으로 -->
       <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="now">지금 상태</button>
       <!-- 2026-11-20 사용자 "전부 진행해 … ui도 그렇고 전부"(토스 Timeline Hub 글): 언제 무엇이 바뀌었는지 한 날짜축에서. 자료 db changes/all(python3 changes.py export), 그리는 곳 js/46-changes.js -->
@@ -2578,6 +2606,11 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       </section>
     <!-- 2026-11-15 사용자 "'가이드'탭 하나 만들어서 곰이블로그만의 이 가이드를 적어줘 … 다른 블로그들것도 넣을거니까": 블로그별 가이드. 내용은 db guides/<블로그 id>, 그리는 곳 js/44-guides.js -->
     <!-- 같은 날 사용자 "리스트형식으로하자"(블로그가 쌓이면 길어지고 휴대폰에서 봐야 해서): 블로그 한 줄씩, 누르면 펼침 -->
+    <section class="wide" data-stsubp="ptpl" hidden aria-labelledby="s-ptpl">
+      <div class="wh"><h2 id="s-ptpl">블로그별 글 템플릿</h2><span class="muted" id="ptplWhen"></span></div>
+      <div class="tabs sub2 ptpl-b" id="ptplTabs" role="tablist" aria-label="블로그 고르기"></div>
+      <div id="ptplBody"><div class="empty">불러오는 중이에요.</div></div>
+    </section>
     <section class="wide" data-stsubp="guide" hidden aria-labelledby="s-guide">
       <div class="wh"><h2 id="s-guide">블로그별 가이드</h2><span class="muted" id="guideCnt"></span></div>
       <div id="guideBody" style="display:grid;gap:8px"><div class="empty">불러오는 중이에요.</div></div>
@@ -5130,7 +5163,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행</th><th>블로그</th><th>제목</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`
       : `<div class="empty">${missF === 'all' ? '그 기간에 확인한 글이 없어요.' : '그 기간에 누락된 글이 없어요.'}</div>`;
   }
-  const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', now: 'rule', chg: 'log', ver: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
+  const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
   const stLast = {};
   function showStsub(k){
     const g = ST_GRP[k] || 'rule'; stLast[g] = k;
@@ -5237,6 +5270,33 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       ${(g.src || []).length ? `<p class="gsrc">원본 ${g.src.map(s => `<span class="path">${esc(s)}</span>`).join(' ')}</p>` : ''}</div></details>`; }).join('');
   }
   /* 2주 발행·달력 */
+  /* 설정·기록 > 규칙 > 글 템플릿(2026-12-25 사용자 "각 블로그당 글 구조 템플릿을 내가 보게 … 각 블로그마다 전략이 있어야 되잖아 … 템플릿 1 현재 적용 중 이런 식으로 태그",
+     "그 템플릿으로 쓰인 대표적인 URL을 기재해 놓으면 돼"). 자료 docs/post_tpl = post_template.py export(블로그 전략 tasks/templates/blogs.json + 템플릿 index.json) */
+  let ptplB = 'moodzip81';
+  function renderPostTpl(){
+    const body = $('ptplBody'), d = docs.find(x => x.id === 'post_tpl'); if (!body || !d) return;
+    const today = kst(), blogs = [...(d.blogs || []), {id: 'all', name: '상품 글'}];
+    const md = x => String(x || '').slice(5).replace(/^0/, '').replace(/-0?/, '/');
+    $('ptplWhen').textContent = d.updated ? d.updated.slice(0, 10) + ' 기준' : '';
+    $('ptplTabs').innerHTML = blogs.map(b => `<button class="tab" role="tab" type="button" aria-selected="${b.id === ptplB}" data-ptpl="${esc(b.id)}">${esc(b.name)}</button>`).join('');
+    const b = blogs.find(x => x.id === ptplB) || blogs[0];
+    const line = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
+    const card = (t, r) => {
+      const tr = r.trial && r.trial.no === t.no ? r.trial : null, cur = r.current === t.no;
+      const tag = [cur ? '<span class="pill ok">현재 적용 중</span>' : '', tr && today <= tr.to ? `<span class="pill warn num">${today < tr.from ? '곧 시험' : '시험 중'} ${md(tr.from)}~${md(tr.to)}${tr.note ? ' · ' + esc(tr.note) : ''}</span>` : '', !cur && !(tr && today <= tr.to) ? '<span class="pill">지금 안 씀</span>' : ''].join('');
+      const refs = (t.refs || []).filter(x => /^https:\/\/blog\.naver\.com\//.test(x.url || ''));
+      return `<article class="ptpl-c${cur ? ' on' : ''}"><header><h4>템플릿 <span class="num">${t.no}</span></h4>${tag}</header>
+        <p class="ptpl-n">${esc(t.name)}</p><p class="muted">${esc(t.what)}</p>
+        <div class="ptpl-s">${(t.shape || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
+        <h5>글 순서</h5><ol>${(t.flow || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <h5>대표 글</h5>${refs.length ? refs.map(x => `<a class="ptpl-r" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)} ↗</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</a>`).join('') : '<p class="muted">아직 발행된 글이 없어요.</p>'}</article>`; };
+    const kinds = Object.values(d.kinds || {}).filter(r => b.id === 'all' ? /상품/.test(r.label) : !/상품/.test(r.label) && (r.blogs || []).includes(b.id));
+    const who = r => (r.blogs || []).includes('all') ? '7곳 공통' : (r.blogs || []).map(i => (d.blogs.find(x => x.id === i) || {}).name || i).join(' · ');
+    body.innerHTML = (b.id === 'all' ? '' : `<dl class="ptpl-st">${line('전략', b.strategy)}${line('읽는 사람', b.who)}${line('하루에 쓰는 글', b.mix)}${line('들어오는 길', b.path)}${line('쓰지 않는 것', b.avoid)}${line('목표', b.goal)}</dl>`)
+      + kinds.map(r => `<h3 class="ptpl-k">${esc(r.label)}${b.id === 'all' ? ` <small>${esc(who(r))}</small>` : ''}</h3><div class="ptpl-g">${[...r.templates].sort((x, y) => x.no - y.no).map(t => card(t, r)).join('')}</div>`).join('')
+      + (b.id === 'all' ? '' : '<p class="muted ptpl-f">쇼핑커넥트 상품 글은 위쪽 \'상품 글\'에 따로 있어요.</p>');
+  }
+  $('ptplTabs').addEventListener('click', e => { const b = e.target.closest('[data-ptpl]'); if (b) { ptplB = b.dataset.ptpl; renderPostTpl(); } });
   /* 블로그 설정 > 변경 기록 탭 + 요약 '일별 조회수 추이' 아래 점
      (2026-11-20 사용자 "전부 진행해 … ui도 그렇고 전부", 토스 'New20 Timeline Hub' 글에서 가져옴).
      조회수가 움직인 날 "그날 무엇이 바뀌었지?"를 한 날짜축에서 본다. 날짜는 '기록한 날'이 아니라 '적용 시작일(eff)'.
@@ -5950,8 +6010,9 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (typeof renderYtWatch === 'function') renderYtWatch();
     if (typeof renderAiTools === 'function') renderAiTools();
     if (typeof renderShortsTpl === 'function') renderShortsTpl();
+    renderPostTpl();
     if (typeof renderProj400 === 'function') renderProj400();
-    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'ai_tools' && d.id !== 'shorts_tpl' && d.id !== 'proj400' && d.id !== 'bench_saved' && !WEEKLY.includes(d.id));
+    const docsList = docs.filter(d => d.id !== 'account_directory' && d.id !== 'blog-setup' && d.id !== 'version_log' && d.id !== 'agents' && d.id !== 'skills' && d.id !== 'scripts' && d.id !== 'routine_board' && d.id !== 'yt_watch' && d.id !== 'ai_tools' && d.id !== 'shorts_tpl' && d.id !== 'post_tpl' && d.id !== 'proj400' && d.id !== 'bench_saved' && !WEEKLY.includes(d.id));
     renderWeekly();
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
