@@ -1685,6 +1685,10 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .stp-sw i{width:20px;height:20px;border-radius:50%;border:1px solid var(--faint)}
 .stp-slots{margin:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px}
 .stp-slots dd{margin:0}
+.stp-no{margin-right:8px;color:var(--acct)}
+.bcard ul.stp-refs{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:var(--fs-l);line-height:1.55}
+.stp-refs li>span,.stp-refs a{display:block}
+.stp-refs a{color:var(--acct);overflow-wrap:anywhere}
 .stp-chk{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.55}
 .stp-say{display:grid;gap:10px;border-block:1px solid var(--line);padding:18px 0}
 .stp-say h4{margin:0}
@@ -7111,7 +7115,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      배우기 > 디자인 틀(docs/shorts_tpl = board/testdata/docs/shorts_tpl.json). 틀을 더하려면 items에 하나 더 적는다.
      화면 모양은 pv(세로 쇼츠 글자 모양) 또는 shotsDir(자료 저장소 폴더)+shots[{f,name,do}](그림은 board_build.tpl_shots가 img로 넣음)
      skill{title,name,text,says[{h,say}],note}: 맨 위 안내 상자(2026-12-25 사용자 "상단에 이런 스킬 있으니까 이렇게 얘기해주면 네가 그 스킬 써서 만든다고 해줘"). tall: 장면 그림이 세로일 때
-     항목 칸: name·kind·state·sum·when·topics[]·pv{look(없으면 파우치 모양, remi = 둥근 딱지·하늘색 띠·꽉 찬 장면),badge,title[[{t,c}]],scene,cap,capc,src}·flow[{t,name,do}]·forms[{form,ex}]·formNote·colors[{name,hex}]·slots[{k,v}]·say·check[] */
+     no: 부르는 번호(2026-12-25 사용자 "어떤 번호로 만들어줘"). 한번 붙인 번호는 바꾸거나 다시 쓰지 않고, 새 틀은 가장 큰 번호 다음. refs[{ch,title,url,stat}]: 보고 만든 원본 영상
+     항목 칸: no·refs[]·name·kind·state·sum·when·topics[]·pv{look(없으면 파우치 모양, remi = 둥근 딱지·하늘색 띠·꽉 찬 장면),badge,title[[{t,c}]],scene,cap,capc,src}·flow[{t,name,do}]·forms[{form,ex}]·formNote·colors[{name,hex}]·slots[{k,v}]·say·check[] */
   const stpHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#FFFFFF';
   function stpCard(r, i){
     const pv = r.pv || {}, line = n => ((pv.title || [])[n] || []).map(x => `<span style="color:${stpHex(x.c)}">${esc(x.t)}</span>`).join('');
@@ -7120,7 +7125,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const shot = x => `<figure>${/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.img || '') ? `<img src="${x.img}" alt="${esc(x.name)} 장면" loading="lazy">` : ''}<figcaption><b>${esc(x.name)}</b><span>${esc(x.do)}</span></figcaption></figure>`;
     const shots = r.shots || [], more = shots.slice(6);
     return `<article class="bcard stp-card">
-      <div class="ytw-hd"><div class="ytw-id"><h3>${esc(r.name)}</h3><span class="muted sm">${esc(r.kind || '')}</span></div><span class="pill">${esc(r.state || '')}</span></div>
+      <div class="ytw-hd"><div class="ytw-id"><h3>${r.no ? `<span class="stp-no num">${esc(r.no)}번</span>` : ''}${esc(r.name)}</h3><span class="muted sm">${esc(r.kind || '')}</span></div><span class="pill">${esc(r.state || '')}</span></div>
+      ${sec('보고 만든 원본', has(r.refs) ? `<ul class="stp-refs">${r.refs.filter(x => /^https:\/\//.test(x.url || '')).map(x => `<li><span>${esc(x.ch)} · ${esc(x.title)}${x.stat ? ` <span class="muted">(${esc(x.stat)})</span>` : ''}</span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></li>`).join('')}</ul>` : '')}
       ${sec(`장면 꼴 ${shots.length}가지`, shots.length ? `<div class="stp-shots${r.tall ? ' tall' : ''}">${shots.slice(0, 6).map(shot).join('')}</div>${more.length ? `<details class="stp-more"><summary>나머지 ${more.length}가지 보기</summary><div class="stp-shots${r.tall ? ' tall' : ''}">${more.map(shot).join('')}</div></details>` : ''}` : '')}
       <div class="stp-top${r.pv ? '' : ' solo'}">
         ${r.pv ? `<figure class="stp-pv"><div class="stp-scr${remi ? ' remi' : ''}" role="img" aria-label="${remi ? '검은 바탕에 위부터 둥근 채널 이름, 기울인 흰 제목, 하늘색 띠 제목, 아래까지 꽉 찬 장면과 자막이 놓인 모양' : '검은 바탕에 위부터 두 줄 제목, 정사각형 장면과 자막, 출처가 놓인 모양'}">
