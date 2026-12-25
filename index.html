@@ -1632,7 +1632,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   .ytw-acts .sb{min-height:34px;padding:5px 12px}
 }
 
-/* 2026-12-24 배우기 > 쇼츠 틀(docs/shorts_tpl, js/77-shortstpl.js). 미리보기 자리·글자 비율은 1080×1920 완성본과 같다(cqw = 화면 폭의 1%).
+/* 2026-12-24 배우기 > 디자인 틀(12/25까지 '쇼츠 틀', docs/shorts_tpl, js/77-shortstpl.js). 미리보기 자리·글자 비율은 1080×1920 완성본과 같다(cqw = 화면 폭의 1%).
    미리보기와 색 견본의 색만 영상에 쓰는 실제 색이라 자료에서 온다 */
 .stp-list{display:grid;gap:16px}
 .stp-card{display:grid;gap:20px;padding:20px}
@@ -1640,6 +1640,16 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .stp-card p{margin:0}
 .stp-top{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px 24px;align-items:start}
 .stp-info{display:grid;gap:18px;min-width:0}
+.stp-top.solo{grid-template-columns:minmax(0,1fr)}
+.stp-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.stp-shots figure{margin:0;min-width:0}
+.stp-shots img{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-s)}
+.stp-shots figcaption{margin-top:6px}
+.stp-shots b,.stp-shots span{display:block;font-size:var(--fs-m)}
+.stp-shots b{font-weight:500}
+.stp-shots span{color:var(--muted)}
+.stp-more{margin-top:14px}
+.stp-more summary{cursor:pointer;color:var(--acct);font-size:var(--fs-l);padding:10px 0}
 .stp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .stp-pv{margin:0;width:240px;max-width:100%}
 .stp-pv figcaption{margin-top:8px;font-size:var(--fs-s);color:var(--muted);text-align:center}
@@ -1683,6 +1693,7 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   .stp-card{padding:16px 14px}
   .stp-top{grid-template-columns:minmax(0,1fr)}
   .stp-pv{margin:0 auto}
+  .stp-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .stp-act .sb{flex:1 1 100%}
 }
 
@@ -7092,22 +7103,27 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   $('aitSec')?.addEventListener('click', e => { const b = e.target.closest('[data-ait-st]'); if (b) { aitState = b.dataset.aitSt; renderAiTools(); } });
   $('aitQ')?.addEventListener('input', e => { aitQ = e.target.value.trim(); renderAiTools(); });
   /* 2026-12-24 사용자 "템플릿 이거 운영판에넣자 메뉴만들어야겟지?":
-     배우기 > 쇼츠 틀(docs/shorts_tpl = board/testdata/docs/shorts_tpl.json). 틀을 더하려면 items에 하나 더 적는다.
+     2026-12-25 사용자 "이런 디자인 템플릿 저장해서 다른 데 쓸 수도 있는 거니까 잘 정리하고": '쇼츠 틀' → '디자인 틀', 장면 그림(shots) 더함.
+     배우기 > 디자인 틀(docs/shorts_tpl = board/testdata/docs/shorts_tpl.json). 틀을 더하려면 items에 하나 더 적는다.
+     화면 모양은 pv(세로 쇼츠 글자 모양) 또는 shotsDir(자료 저장소 폴더)+shots[{f,name,do}](그림은 board_build.tpl_shots가 img로 넣음)
      항목 칸: name·kind·state·sum·when·topics[]·pv{look(없으면 파우치 모양, remi = 둥근 딱지·하늘색 띠·꽉 찬 장면),badge,title[[{t,c}]],scene,cap,capc,src}·flow[{t,name,do}]·forms[{form,ex}]·formNote·colors[{name,hex}]·slots[{k,v}]·say·check[] */
   const stpHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#FFFFFF';
   function stpCard(r, i){
     const pv = r.pv || {}, line = n => ((pv.title || [])[n] || []).map(x => `<span style="color:${stpHex(x.c)}">${esc(x.t)}</span>`).join('');
     const sec = (h, body) => body ? `<section><h4>${h}</h4>${body}</section>` : '';
     const has = a => (a || []).length, remi = pv.look === 'remi';
+    const shot = x => `<figure>${/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.img || '') ? `<img src="${x.img}" alt="${esc(x.name)} 장면" loading="lazy">` : ''}<figcaption><b>${esc(x.name)}</b><span>${esc(x.do)}</span></figcaption></figure>`;
+    const shots = r.shots || [], more = shots.slice(6);
     return `<article class="bcard stp-card">
       <div class="ytw-hd"><div class="ytw-id"><h3>${esc(r.name)}</h3><span class="muted sm">${esc(r.kind || '')}</span></div><span class="pill">${esc(r.state || '')}</span></div>
-      <div class="stp-top">
-        <figure class="stp-pv"><div class="stp-scr${remi ? ' remi' : ''}" role="img" aria-label="${remi ? '검은 바탕에 위부터 둥근 채널 이름, 기울인 흰 제목, 하늘색 띠 제목, 아래까지 꽉 찬 장면과 자막이 놓인 모양' : '검은 바탕에 위부터 두 줄 제목, 정사각형 장면과 자막, 출처가 놓인 모양'}">
+      ${sec(`장면 꼴 ${shots.length}가지`, shots.length ? `<div class="stp-shots">${shots.slice(0, 6).map(shot).join('')}</div>${more.length ? `<details class="stp-more"><summary>나머지 ${more.length}가지 보기</summary><div class="stp-shots">${more.map(shot).join('')}</div></details>` : ''}` : '')}
+      <div class="stp-top${r.pv ? '' : ' solo'}">
+        ${r.pv ? `<figure class="stp-pv"><div class="stp-scr${remi ? ' remi' : ''}" role="img" aria-label="${remi ? '검은 바탕에 위부터 둥근 채널 이름, 기울인 흰 제목, 하늘색 띠 제목, 아래까지 꽉 찬 장면과 자막이 놓인 모양' : '검은 바탕에 위부터 두 줄 제목, 정사각형 장면과 자막, 출처가 놓인 모양'}">
           ${pv.badge ? `<div class="stp-bdg">${esc(pv.badge)}</div>` : ''}
           <div class="stp-t1">${line(0)}</div><div class="stp-t2">${line(1)}</div>
           <div class="stp-box">${esc(pv.scene || '장면')}</div>
           <div class="stp-cap" style="color:${stpHex(pv.capc)}">${esc(pv.cap || '')}</div><div class="stp-src">${esc(pv.src || '')}</div>
-        </div><figcaption>화면 모양(예시 글자)</figcaption></figure>
+        </div><figcaption>화면 모양(예시 글자)</figcaption></figure>` : ''}
         <div class="stp-info">
           ${sec('언제 쓰나', `<p>${esc(r.when || r.sum || '')}</p>${has(r.topics) ? `<div class="stp-chips">${r.topics.map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>` : ''}`)}
           ${sec('만드는 순서', has(r.flow) ? `<ol class="stp-flow">${r.flow.map(f => `<li><span class="num">${esc(f.t)}</span><div><b>${esc(f.name)}</b><p>${esc(f.do)}</p></div></li>`).join('')}</ol>` : '')}
@@ -7115,7 +7131,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       </div>
       ${r.say ? `<div class="stp-say"><h4>Claude에게 붙여 넣을 말</h4><pre id="stpSay${i}" tabindex="0">${esc(r.say)}</pre><div class="stp-act"><button class="sb dark" type="button" data-stp-copy="${i}">지시문 복사</button><span class="saved" role="status"></span></div></div>` : ''}
       <div class="stp-cols">
-        ${sec('제목 쓰는 꼴', has(r.forms) ? `<ul class="stp-forms">${r.forms.map(f => `<li><b>${esc(f.form)}</b><span>예: ${esc(f.ex)}</span></li>`).join('')}</ul>${has(r.colors) ? `<div class="stp-sw">${r.colors.map(c => `<span><i style="background:${stpHex(c.hex)}"></i>${esc(c.name)}</span>`).join('')}</div>` : ''}${r.formNote ? `<p class="muted sm" style="margin-top:8px">${esc(r.formNote)}</p>` : ''}` : '')}
+        ${sec(esc(r.lookTitle || '제목 쓰는 꼴'), has(r.forms) ? `<ul class="stp-forms">${r.forms.map(f => `<li><b>${esc(f.form)}</b><span>${r.lookTitle ? '' : '예: '}${esc(f.ex)}</span></li>`).join('')}</ul>${has(r.colors) ? `<div class="stp-sw">${r.colors.map(c => `<span><i style="background:${stpHex(c.hex)}"></i>${esc(c.name)}</span>`).join('')}</div>` : ''}${r.formNote ? `<p class="muted sm" style="margin-top:8px">${esc(r.formNote)}</p>` : ''}` : '')}
         ${sec('편마다 바꿀 칸', has(r.slots) ? `<dl class="stp-slots">${r.slots.map(s => `<dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd>`).join('')}</dl>` : '')}
       </div>
       ${sec('올리기 전 확인', has(r.check) ? `<ul class="stp-chk">${r.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '')}
