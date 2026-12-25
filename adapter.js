@@ -192,13 +192,16 @@ html.dark .fx-chip.ask{color:#e3c27d}
     }
     function sectionOf(el) {
       const H = 'h1,h2,h3,h4,summary';
+      const box = el.closest && el.closest('.cbox');
+      const modal = box && clean(box.querySelector('h2')?.textContent || '', 40);
       for (let n = el; n && n !== document.body; n = n.parentElement) {
         let h = n.matches(H) ? n : null;
         if (!h) for (const c of n.children) { if (c.matches(H)) { h = c; break; } const d = c.matches('header,.head,.hd') && c.querySelector(H); if (d) { h = d; break; } }
-        if (!h && n.matches('.card,section,details,article')) h = n.querySelector(H);
-        if (h && clean(h.textContent, 80)) return clean(h.textContent, 80);
+        if (!h && n.matches('.card,section,details,article,.cbox')) h = n.querySelector(H);
+        const t = h && clean(h.textContent, 80);
+        if (t) return modal && modal !== t ? clean(modal + ' · ' + t, 80) : t;
       }
-      return '';
+      return modal || '';
     }
     function pathOf(el) {
       const parts = [];
