@@ -1554,10 +1554,13 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
 .miss-sum .lead{margin:0;color:var(--ink2);font-size:var(--fs-m)}
 /* 2026-12-23 누락 체크 안내(표시 읽는 법)와 날짜별 표 */
 #missSec h3{margin:0;font-size:var(--fs-l);font-weight:700}
-.miss-guide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:12px 0 0;font-size:var(--fs-m);color:var(--ink2)}
+#qtip.wide{max-width:min(420px,calc(100vw - 16px));white-space:normal}
+#qtip.wide p{margin:8px 0 0;color:var(--ink2)}
+#qtip.wide b{font-weight:700;color:var(--ink)}
+#missSec h2 .qi{width:20px;height:20px;margin-left:8px;vertical-align:3px}
+@media (hover:none){.qi{position:relative;cursor:pointer}.qi::before{content:"";position:absolute;inset:-9px}} /* 2026-12-25 손가락으로 누르기 쉽게 */
+.miss-guide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:start;margin:8px 0 0;color:var(--ink2)}
 .miss-guide dt,.miss-guide dd{margin:0}
-.miss-how{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:var(--fs-m);line-height:1.6;color:var(--ink2)}
-.miss-how b{display:block;font-weight:700;color:var(--ink)}
 .miss-days td{vertical-align:top}
 .miss-days td,.miss-days th{white-space:nowrap}
 @media (max-width:700px){
@@ -1565,8 +1568,6 @@ td{border-left:0;border-right:0;border-bottom:1px solid var(--line)}
   .miss-ctrl .selw{width:100%}
   .miss-segs{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .miss-segs .seg button{padding:5px 11px;font-size:var(--fs-s)}
-  .miss-guide{grid-template-columns:minmax(0,1fr);gap:4px}
-  .miss-guide dd{margin-bottom:8px}
   .miss-days td,.miss-days th{padding-left:0;padding-right:12px}
 }
 /* 2026-12-19 답하기 > 할 일 카드 정렬·가독성 통일 */
@@ -2083,34 +2084,34 @@ html:has(.stp-dlg[open]){overflow:hidden}
     </section>
     <!-- 2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도": 블로그마다 최근 글 10개를 제목 그대로 블로그 탭에서 검색해 노출/누락. 자료는 missing/all(Claude가 따로 올림), 화면은 renderMiss -->
     <section class="wide" aria-labelledby="s-miss" id="missSec" data-psubp="miss" hidden>
-      <div class="wh"><h2 id="s-miss">게시글 누락 체크</h2><span class="muted" id="missWhen"></span></div>
+      <div class="wh"><h2 id="s-miss">게시글 누락 체크<span class="qi" tabindex="0" role="button" aria-label="표시 읽는 법" data-tipel="missGuide">?</span></h2><span class="muted" id="missWhen"></span></div>
+      <!-- 표시 읽는 법(2026-12-23 사용자 "그 설명을 해당페이지에 안내해줘" → 2026-12-25 사용자 "아이콘 같은 거 하나 만들어서 … 툴팁으로", "PC에서는 호버했을 때 띄우고 모바일에서는 클릭했을 때"): 제목 옆 (?)의 말풍선 내용 -->
+      <template id="missGuide">
+        <b>표시 읽는 법</b>
+        <dl class="miss-guide">
+          <dt><span class="pill ok">노출</span></dt><dd>제목을 검색하면 첫 화면에 나와요</dd>
+          <dt><span class="pill warn">밀림</span></dt><dd>제목을 따옴표로 묶으면 나오는데, 그냥 검색하면 첫 화면(약 30개)에 없어요</dd>
+          <dt><span class="pill bad">누락</span></dt><dd>따옴표로 묶어 검색해도 안 나와요</dd>
+          <dt><span class="pill">확인 중</span></dt><dd>한 번 안 보여서 1시간쯤 뒤 다시 볼 글이에요</dd>
+          <dt><span class="pill">재노출</span></dt><dd>안 보이다가 다시 나온 글이에요</dd>
+          <dt><span class="pill">색인 전</span></dt><dd>올린 지 6시간이 안 된 글이에요</dd>
+        </dl>
+        <p><b>보는 때</b> 최근 7일 글은 매일, 누락은 6시간마다, 밀림은 12시간마다, 오래된 글은 5일마다</p>
+        <p><b>블로그 상태 가늠하기</b> 안 보이는 글이 며칠 이어서 줄면 좋아지는 쪽, 한 블로그에서 한꺼번에 늘면 살펴볼 신호예요</p>
+      </template>
       <div class="miss-ctrl">
         <span class="selw"><select id="missSel" aria-label="블로그 고르기"></select></span>
         <div class="miss-segs">
           <div class="seg" id="missD" role="group" aria-label="기간"><button type="button" data-md="7" aria-pressed="true">최근 7일</button><button type="button" data-md="30" aria-pressed="false">최근 30일</button></div>
-          <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button></div>
+          <div class="seg" id="missF" role="group" aria-label="보기"><button type="button" data-mf="all" aria-pressed="true">전체</button><button type="button" data-mf="miss" aria-pressed="false">누락만</button><button type="button" data-mf="push" aria-pressed="false">밀림만</button></div>
         </div>
       </div>
       <div class="miss-sum"><span class="lead num" id="missSum"></span></div>
-      <h3>날짜별 누락과 회복</h3>
-      <p class="foot" style="margin:0">큰 숫자 = 그날 누락 중인 글, % = 최근 30일 글 가운데 비율, 빨간 글씨 = 그날 새로 빠진 글, 초록 글씨 = 그날 돌아온 글. 12/22까지는 예전 기록으로 어림한 값이에요.</p>
-      <div class="tw" id="missDays"></div>
-      <!-- 2026-12-23 사용자 "그 설명을 해당페이지에 안내해줘": 표시 뜻·확인 주기·블로그 지수 읽는 법 -->
-      <details class="acc" open>
-        <summary><h3>표시 읽는 법</h3></summary>
-        <dl class="miss-guide">
-          <dt><span class="pill ok">노출</span></dt><dd>제목을 그대로 검색하면 나오는 글</dd>
-          <dt><span class="pill warn">확인 중 · 12/23 16:49 안 보임</span></dt><dd>한 번 안 보인 글. 1시간쯤 뒤 다시 검색해서 누락인지 정해요</dd>
-          <dt><span class="pill">12/23 한 번 안 보임 · 누락 아님</span></dt><dd>다시 검색하니 보인 글. 잘못 잡힌 것이라 누락으로 세지 않아요</dd>
-          <dt><span class="pill bad">누락 · 12/23부터</span></dt><dd>30분 넘게 띄워 두 번 이어서 안 보인 글</dd>
-          <dt><span class="pill warn">12/18 누락 · 12/19 재노출</span></dt><dd>누락이었다가 다시 나온 글(회복)</dd>
-          <dt><span class="pill">색인 전</span></dt><dd>올린 지 6시간이 안 돼 아직 기다리는 글</dd>
-        </dl>
-        <ul class="miss-how">
-          <li><b>얼마나 자주 보나</b> 매시간 나눠서 봐요. 최근 7일 글은 매일, 누락 글은 6시간마다, 더 오래된 글은 5일마다예요. 한 블로그에서 이틀 사이 2편 이상 빠지거나 돌아오면 그 블로그 글은 그날 전부 다시 봐요.</li>
-          <li><b>'최근 7일'에 나오는 글</b> 7일 안에 올린 글과, 7일 안에 누락이나 회복이 잡힌 오래된 글이에요.</li>
-          <li><b>블로그 지수 가늠하기</b> 네이버는 블로그 지수를 알려 주지 않아요. 위 표에서 누락 비율이 며칠 이어서 줄고 회복이 늘면 좋아지는 쪽, 한 블로그에서 여러 편이 한꺼번에 빠지면 먼저 살펴볼 신호예요. 하루 숫자 하나로 정하지 말고 메인 키워드 노출과 같이 보세요.</li>
-        </ul>
+      <!-- 2026-12-25 사용자 "날짜별 누락과 회복 이 테이블 … 아코디언" -->
+      <details class="acc" id="missDaysAcc">
+        <summary><h3>날짜별 누락과 회복</h3></summary>
+        <p class="foot" style="margin:10px 0">그날 검색에서 안 보인 글 수예요. % = 최근 30일 글 가운데 비율(누락과 밀림을 합친 것), 새 = 그날 새로 안 보인 글, 회복 = 그날 돌아온 글. 12/24까지는 누락과 밀림을 나누지 않은 숫자예요.</p>
+        <div class="tw" id="missDays"></div>
       </details>
       <h3>글 목록</h3>
       <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
@@ -2709,14 +2710,17 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   const qi = (t) => `<span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="${esc(String(t ?? '').replace(/ · /g, '\n'))}">?</span>`;
   (() => { const tip = document.createElement('div'); tip.id = 'qtip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
     let cur = null;
-    const show = el => { cur = el; tip.textContent = el.dataset.tip.replace(/ · /g, '\n'); tip.hidden = false; const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    /* data-tipel = 말풍선에 넣을 <template> id(표처럼 꾸민 설명). 2026-12-25 사용자 "PC에서는 호버했을 때 띄우고 모바일에서는 클릭했을 때": 손가락으로 누를 때는 mouseover·focus로 먼저 떴다가 바로 닫히지 않게 click만 본다 */
+    let touch = false, open = false;
+    const show = el => { cur = el; const src = el.dataset.tipel && $(el.dataset.tipel); tip.classList.toggle('wide', !!src); if (src) tip.innerHTML = src.innerHTML; else tip.textContent = (el.dataset.tip || '').replace(/ · /g, '\n'); tip.hidden = false; const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
       const x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)); let y = r.bottom + 8; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
       tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
     const hide = () => { cur = null; tip.hidden = true; };
-    document.addEventListener('mouseover', e => { const q = e.target.closest && e.target.closest('.qi'); if (q) { if (q !== cur) show(q); } else if (cur && document.activeElement !== cur) hide(); });
-    document.addEventListener('focusin', e => { const q = e.target.closest && e.target.closest('.qi'); if (q) show(q); });
+    document.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; const q = e.target.closest && e.target.closest('.qi'); open = !!q && q === cur && !tip.hidden; if (touch && !q && cur) hide(); }, true);
+    document.addEventListener('mouseover', e => { if (touch) return; const q = e.target.closest && e.target.closest('.qi'); if (q) { if (q !== cur) show(q); } else if (cur && document.activeElement !== cur) hide(); });
+    document.addEventListener('focusin', e => { if (touch) return; const q = e.target.closest && e.target.closest('.qi'); if (q) show(q); });
     document.addEventListener('focusout', e => { if (e.target === cur) hide(); });
-    document.addEventListener('click', e => { const q = e.target.closest && e.target.closest('.qi'); if (q) { e.preventDefault(); e.stopPropagation(); if (cur === q && !tip.hidden && e.detail) hide(); else show(q); } else if (cur) hide(); }, true);
+    document.addEventListener('click', e => { const q = e.target.closest && e.target.closest('.qi'); if (q) { e.preventDefault(); e.stopPropagation(); if (touch ? open : cur === q && !tip.hidden && e.detail) hide(); else show(q); } else if (cur) hide(); }, true);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) hide(); });
     window.addEventListener('scroll', () => { if (cur) hide(); }, true); })();
 
@@ -5093,6 +5097,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
 
   /* 게시글 누락 체크(2026-11-12 사용자 "bland.kr '게시글 누락 체크'를 우리 운영판에도"). 글 제목을 그대로 블로그 탭에서 검색해 그 글이 있으면 노출, 없으면 누락.
+     2026-12-25 사용자 "누락은 … 따옴표 했을 때 아예 안 뜨는 거고 밀림으로 할까?": 안 보이는 글을 둘로 나눔. 밀림 = 제목을 따옴표로 묶으면 나옴, 누락 = 그래도 안 나옴(q_at = 따옴표로 본 때, was = 돌아오기 전에 둘 중 무엇이었나).
      2026-12-10 사용자 "블로그별 인기글 탭의 ui와 동일하게 맞추고, 추적기간도 최근7일 최근30일로 구분해줘", "'전체'셀렉트옵션도 넣어줘":
      블로그 고르기(전체 포함) + 기간(최근 7·30일, 발행일 기준) + 표 하나. 자료는 post_missing.py가 30일치 장부에서 만든다.
      missing/all = {updated:"12/10 16:10", day:"2026-12-10", blogs:[{id, name, at, posts:[{d:"12.09", date:"2026-12-09", title, url, st:"노출"|"누락"|"색인 전"|"같은 제목 중복", chk:"2026-12-10"(마지막으로 검색한 날),
@@ -5100,7 +5105,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   let MISS = null, missF = 'all', MISS_B = 'all', MISS_D = 7;
   try { const v = localStorage.getItem('board.missb'); if (v) MISS_B = v; const n = +localStorage.getItem('board.missd'); if (n === 7 || n === 30) MISS_D = n; } catch (e) {}
   /* 날짜별 누락과 회복(2026-12-23 사용자 "놓치는날 없게", "이걸 봐야 암묵적인 블로그지수가 오르는지 가늠할수있어"). MISS.days = post_missing.py days.json:
-     [{d, at, used, runs, left(그날 못 본 글), est(12/23 전, 장부에 남은 날짜로 어림), blogs:{id:{n(확인하는 글), miss(누락 중), new(그날 새 누락), back(그날 회복)}}}]. 기록이 없는 날은 '확인 못 함'으로 드러낸다 */
+     [{d, at, used, runs, left(그날 못 본 글), est(12/23 전, 장부에 남은 날짜로 어림), blogs:{id:{n(확인하는 글), miss(누락 중), push(밀림 중. 없는 날은 miss가 둘을 합친 수), new(그날 새 누락), back(그날 회복)}}}]. 기록이 없는 날은 '확인 못 함'으로 드러낸다 */
   function renderMissDays(blogs, from){
     const box = $('missDays'); if (!box) return;
     const by = Object.fromEntries(((MISS && MISS.days) || []).map(r => [r.d, r])), keys = Object.keys(by).sort();
@@ -5111,7 +5116,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       if (d < from || d < keys[0]) break;
       out.push([d, by[d]]);
     }
-    const cell = c => !c ? '<td class="muted">–</td>' : `<td class="num nw"><b>${c.miss}</b>${c.n ? ` <span class="muted sm">${(c.miss / c.n * 100).toFixed(1)}%</span>` : ''}`
+    const pct = c => c.n ? ` <span class="muted sm">${((c.miss + (c.push || 0)) / c.n * 100).toFixed(1)}%</span>` : '';
+    const cell = c => !c ? '<td class="muted">–</td>' : '<td class="num nw">' + (c.push == null ? `<b>${c.miss}</b>${pct(c)}` : c.miss || c.push ? `<div>누락 <b>${c.miss}</b></div><div>밀림 <b>${c.push}</b>${pct(c)}</div>` : '<b>0</b>')
       + `${c.new ? `<div class="sm" style="color:var(--bad)">새 ${c.new}</div>` : ''}${c.back ? `<div class="sm" style="color:var(--ok)">회복 ${c.back}</div>` : ''}</td>`;
     const chk = (d, r) => !r ? '<span class="pill bad">확인 못 함</span>' : r.est ? '<span class="muted sm">예전 기록</span>'
       : d === MISS.day ? (r.left ? `<span class="muted sm">${r.left}편 남음</span>` : '<span class="pill ok">다 봄</span>')
@@ -5136,16 +5142,16 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const all = []; blogs.forEach(b => { if (MISS_B === 'all' || b.id === MISS_B) (b.posts || []).forEach(p => all.push({...p, date: dOf(p), bid: b.id, bname: b.name || b.id})); });
     const last = MISS.day || all.map(p => p.date).sort().pop() || iso(new Date());
     const t = new Date(last + 'T00:00:00'); t.setDate(t.getDate() - (MISS_D - 1)); const from = iso(t);
-    /* 2026-12-23 사용자 "그렇게해": 발행일이 기간 밖이어도 그 기간에 누락·재노출·한 번 안 보임이 잡힌 글은 같이 보인다. 살펴볼 글(누락 → 확인 중 → 재노출 → 한 번 안 보임)이 위로 온다 */
+    /* 2026-12-23 사용자 "그렇게해": 발행일이 기간 밖이어도 그 기간에 누락·재노출·한 번 안 보임이 잡힌 글은 같이 보인다. 살펴볼 글(누락 → 밀림 → 확인 중 → 재노출 → 한 번 안 보임)이 위로 온다 */
     const inW = d => !!d && String(d).slice(0, 10) >= from && String(d).slice(0, 10) <= last;
-    const hot = p => p.st === '누락' ? 0 : p.st === '확인 중' ? 1 : p.missed ? 2 : p.blip ? 3 : 4;
+    const hot = p => p.st === '누락' ? 0 : p.st === '밀림' ? 1 : p.st === '확인 중' ? 2 : p.missed ? 3 : p.blip ? 4 : 5, gone = p => p.st === '누락' || p.st === '밀림';
     const inP = all.filter(p => inW(p.date) || p.st === '확인 중' || [p.since, p.missed, p.back, p.blip].some(inW))
       .sort((a, b) => hot(a) - hot(b) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-    const older = all.filter(p => p.st === '누락').length - inP.filter(p => p.st === '누락').length;
-    const cnt = st => inP.filter(p => p.st === st).length, M = cnt('누락'), R = inP.filter(p => p.st === '노출' && p.missed).length, B = inP.filter(p => p.blip).length;
+    const older = all.filter(gone).length - inP.filter(gone).length;
+    const cnt = st => inP.filter(p => p.st === st).length, M = cnt('누락'), P = cnt('밀림'), R = inP.filter(p => p.st === '노출' && p.missed).length, B = inP.filter(p => p.blip).length;
     const hmU = (/(\d{2}:\d{2})$/.exec(MISS.updated || '') || [])[1], ago = hmU && MISS.day ? (Date.now() - new Date(`${MISS.day}T${hmU}:00`)) / 3600000 : 0;
     $('missWhen').innerHTML = esc(`${ymd(from)} ~ ${ymd(last)}` + (MISS.updated ? ' · ' + MISS.updated + ' 확인' : '')) + (ago > 3 ? ` <span class="pill bad">${Math.floor(ago)}시간째 새 확인 없음</span>` : '');
-    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · 확인 중 ${cnt('확인 중')}편 · 재노출 ${R}편 · 한 번 안 보임 ${B}편 · 색인 전 ${cnt('색인 전')}편` + (older ? `<br><span class="muted">그 전부터 누락 중인 글 ${older}편은 '최근 30일'에 있어요</span>` : '');
+    $('missSum').innerHTML = `확인한 글 ${inP.length}편 · <span style="color:var(--${M ? 'bad' : 'ok'});font-weight:500">누락 ${M}편</span> · <span style="color:var(--${P ? 'warn' : 'ink2'});font-weight:500">밀림 ${P}편</span> · 확인 중 ${cnt('확인 중')}편 · 재노출 ${R}편 · 한 번 안 보임 ${B}편 · 색인 전 ${cnt('색인 전')}편` + (older ? `<br><span class="muted">그 전부터 안 보이는 글 ${older}편은 '최근 30일'에 있어요</span>` : '');
     renderMissDays(blogs.filter(b => MISS_B === 'all' || b.id === MISS_B), from);
     // 2026-11-19 사용자 댓글 "제목 통째로 검색하면 다 첫번째지.. 순번은 제거" → '노출'만
     /* 2026-12-03 사용자 수정 요청 "12/2누락 12/3재노출 이런식으로 표시": 누락이었다가 다시 보인 글(post_missing.py missed·back) */
@@ -5156,17 +5162,17 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
        시각은 post_missing.py가 적은 "2026-12-23 16:49" 꼴. miss_n이 없는 재노출은 이 규칙 전 기록 */
     const mdT = s => mdS(s) + (/ \d{2}:\d{2}/.test(String(s || '')) ? ' ' + String(s).slice(11, 16) : '');
     const tipQ = (...a) => { const t = a.filter(Boolean).join('\n'); return t ? qi(t) : ''; };
-    const backTip = p => p.miss_n ? `${mdS(p.missed)}부터 ${p.miss_n}번 이어서 안 보임\n${mdT(p.back_at || p.back)}에 다시 보임\n진짜 빠졌다가 회복된 글` : '전에 적은 기록이라 몇 번 확인했는지 남아 있지 않아요';
-    const blipC = p => p.blip ? ` <span class="pill sm num">${esc(mdS(p.blip))} 한 번 안 보임 · 누락 아님</span>${tipQ(`${mdT(p.blip)} 검색에 안 보임`, `${mdT(p.blip_back)} 다시 검색하니 보임`, '두 번 이어서 안 보여야 누락으로 적어요')}` : '';
-    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="누락으로 잡혔다가 다시 검색에 보인 글">${esc(mdS(p.missed))} 누락 · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}${tipQ(p.why, p.missed && backTip(p))}${blipC(p)}`
-      : p.st === '누락' ? `<span class="pill bad num">누락${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>${tipQ(p.why, p.ok && `${mdS(p.ok)} 확인 때는 보였어요`, p.nf && !p.nf_old && `${mdT(p.nf_at)}부터 ${p.nf}번 이어서 안 보임`)}`
-      : p.st === '확인 중' ? `<span class="pill warn num">확인 중 · ${esc(mdT(p.nf_at))} 안 보임</span>${tipQ('한 번 안 보였어요', '1시간쯤 뒤 다시 검색해서 또 없으면 누락, 보이면 누락 아님으로 적어요')}`
+    const backTip = p => p.miss_n ? `${mdS(p.missed)}부터 ${p.miss_n}번 이어서 안 보임\n${mdT(p.back_at || p.back)}에 다시 보임` + (p.was ? '' : '\n누락과 밀림을 나누기 전 기록') : '전에 적은 기록이라 몇 번 확인했는지 남아 있지 않아요';
+    const blipC = p => p.blip ? ` <span class="pill sm num">${esc(mdS(p.blip))} 한 번 안 보임 · 이상 없음</span>${tipQ(`${mdT(p.blip)} 검색에 안 보임`, `${mdT(p.blip_back)} 다시 검색하니 보임`, '두 번 이어서 안 보여야 누락이나 밀림으로 적어요')}` : '';
+    const stCell = p => p.st === '노출' ? `<span class="pill ok">노출</span>${p.missed ? ` <span class="pill warn sm num" title="안 보이다가 다시 검색에 보인 글">${esc(mdS(p.missed))} ${esc(p.was || '안 보임')} · ${esc(mdS(p.back) || '?')} 재노출</span>` : ''}${tipQ(p.why, p.missed && backTip(p))}${blipC(p)}`
+      : gone(p) ? `<span class="pill ${p.st === '누락' ? 'bad' : 'warn'} num">${p.st}${p.since ? ' · ' + esc(mdS(p.since)) + '부터' : ''}</span>${tipQ(p.why, p.q_at && `${mdT(p.q_at)} 따옴표로 검색하니 ${p.st === '누락' ? '안 나옴' : '나옴(순위만 밀림)'}`, p.ok && `${mdS(p.ok)} 확인 때는 보였어요`, p.nf && !p.nf_old && `${mdT(p.nf_at)}부터 ${p.nf}번 이어서 안 보임`)}`
+      : p.st === '확인 중' ? `<span class="pill num">확인 중 · ${esc(mdT(p.nf_at))} 안 보임</span>${tipQ('한 번 안 보였어요', '1시간쯤 뒤 다시 검색해서 또 없으면 따옴표 검색으로 누락인지 밀림인지 정해요')}`
       : `<span class="pill">${esc(p.st || '색인 전')}</span>`;
     const row = p => { const ok = /^https?:\/\//.test(String(p.url || ''));
-      return `<tr><td class="num nw muted">${esc(p.d || '')}</td><td>${bIcon(p.bid, p.bname)}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener" title="새 창에서 글 열기">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent(p.title || '')}" target="_blank" rel="noopener"${p.chk ? ` title="${esc(mdS(p.chk))} 확인"` : ''}>검색 결과</a></td></tr>`; };
-    const rows = inP.filter(p => missF === 'all' || p.st === '누락');
+      return `<tr><td class="num nw muted">${esc(p.d || '')}</td><td>${bIcon(p.bid, p.bname)}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener" title="새 창에서 글 열기">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent(p.title || '')}" target="_blank" rel="noopener"${p.chk ? ` title="${esc(mdS(p.chk))} 확인"` : ''}>검색 결과</a>${gone(p) ? ` · <a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent('"' + (p.title || '').replace(/["“”]/g, ' ') + '"')}" target="_blank" rel="noopener" title="제목을 따옴표로 묶어 검색">따옴표 검색</a>` : ''}</td></tr>`; };
+    const rows = inP.filter(p => missF === 'all' || p.st === (missF === 'push' ? '밀림' : '누락'));
     box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행</th><th>블로그</th><th>제목</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`
-      : `<div class="empty">${missF === 'all' ? '그 기간에 확인한 글이 없어요.' : '그 기간에 누락된 글이 없어요.'}</div>`;
+      : `<div class="empty">${missF === 'all' ? '그 기간에 확인한 글이 없어요.' : missF === 'push' ? '그 기간에 밀린 글이 없어요.' : '그 기간에 누락된 글이 없어요.'}</div>`;
   }
   const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
   const stLast = {};
