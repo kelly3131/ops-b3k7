@@ -2508,7 +2508,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
     <section class="wide" aria-labelledby="s-goni" data-panel="study" data-sub="study:goni" hidden>
       <div class="wh"><h2 id="s-goni">고니카페</h2><span class="muted" id="goniCount"></span></div>
-      <p class="lead">고니 드림 챌린지 카페 글을 카페 메뉴·제목 그대로 모았어요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="글을 누르면 Claude·제미나이가 학습해 정리한 파일과, 카페에서 받아 둔 원본(글·첨부·풀린 압축·영상 자막·캡처) 파일 이름이 나와요. 파일은 옵시디언 업무용 저장소에 있어요.">?</span></p>
+      <p class="lead">고니 드림 챌린지 카페 글을 카페 메뉴·제목 그대로 모았어요. 유튜브 유료 회원 전용 라이브는 맨 끝 '유튜브 회원 라이브'에 있어요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="글을 누르면 Claude·제미나이가 학습해 정리한 파일과, 카페에서 받아 둔 원본(글·첨부·풀린 압축·영상 자막·캡처) 파일 이름이 나와요. 파일은 옵시디언 업무용 저장소에 있어요.">?</span></p>
       <div class="tabs" id="goniMenus" role="tablist" aria-label="카페 메뉴"></div>
       <div class="study" id="goniBox"><div class="nlist" id="goniList"><div class="empty">불러오는 중이에요.</div></div><div class="nview" id="goniView"></div></div>
     </section>
@@ -6379,7 +6379,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     $('goniList').innerHTML = arts.map(a => {
       const L = (a.learned || []).length, S = (a.saved || []).length;
       return `<button class="nitem" type="button" data-gart="${esc(a.id)}" aria-current="${a.id === goniCur}">
-        <span class="nk"><b class="num">${esc(a.id)}</b><i class="${L ? '' : 'tip'}">${L ? '학습함' : S ? '저장만' : '아직'}</i>${a.date ? `<span class="num">${esc(a.date)}</span>` : ''}</span>
+        <span class="nk"><b class="num">${esc(a.len || a.id)}</b><i class="${L ? '' : 'tip'}">${L ? '학습함' : S ? '저장만' : '아직'}</i>${a.date ? `<span class="num">${esc(a.date)}</span>` : ''}</span>
         <b>${esc(a.title)}</b>${a.lead ? `<small>${esc(a.lead)}</small>` : ''}</button>`;
     }).join('') || '<div class="empty">이 메뉴 글 목록을 아직 못 받았어요.</div>';
     const wide = !matchMedia('(max-width:700px)').matches;
@@ -6387,11 +6387,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     box.classList.toggle('open', !!(goniCur && a));
     if (!a) { $('goniView').innerHTML = ''; return; }
     if (wide && !goniCur) $('goniList').querySelector('.nitem')?.setAttribute('aria-current', 'true');
-    const url = GONI.cafe ? `${GONI.cafe}/articles/${encodeURIComponent(a.id)}` : '';
+    const yt = menus[goniMenu].kind === 'youtube'; /* 2026-12-25 유튜브 유료 회원 전용 라이브(goni_yt.py) */
+    const url = a.url ? a.url : GONI.cafe ? `${GONI.cafe}/articles/${encodeURIComponent(a.id)}` : '';
     $('goniView').innerHTML = `<button class="sb nback" type="button" data-gback>← 목록</button>
       <h3>${esc(a.title)}</h3>
-      <div class="docmeta"><span>${esc(menus[goniMenu].name)}</span><span class="num">글 ${esc(a.id)}</span>${a.date ? `<span class="num">${esc(a.date)}</span>` : ''}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">카페 원문 ↗</a>` : ''}</div>
+      <div class="docmeta"><span>${esc(menus[goniMenu].name)}</span><span class="num">${yt ? `길이 ${esc(a.len || '')}` : `글 ${esc(a.id)}`}</span>${a.date ? `<span class="num">${esc(a.date)}</span>` : ''}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${yt ? '유튜브에서 보기' : '카페 원문'} ↗</a>` : ''}</div>
       ${a.lead ? `<p>${esc(a.lead)}</p>` : ''}
+      ${menus[goniMenu].note ? `<p class="muted">${esc(menus[goniMenu].note)}</p>` : ''}
       <h4 class="gch">학습한 파일 <span class="num">${(a.learned || []).length}</span></h4>${goniFileList(a.learned, '아직 학습 정리가 없어요.')}
       <h4 class="gch">저장한 파일 <span class="num">${(a.saved || []).length}</span></h4>${goniFileList(a.saved, '아직 저장한 파일이 없어요.')}`;
   }
