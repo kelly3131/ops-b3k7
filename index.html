@@ -2345,7 +2345,7 @@ html:has(.stp-dlg[open]){overflow:hidden}
     <!-- 2026-10-18 사용자 댓글: 통검 노출 확인이 중요해서 '글별 노출과 조회수'를 쇼커 탭 맨 위에 → 10/19부터 첫 안쪽 탭. 블로그 고르기 줄도 이 탭으로(묶음 분석 숫자도 같이 바뀜) -->
     <!-- 2026-11-07 사용자: 키워드 생존 기록 화면(사진)처럼, 블로그별로. 칸은 지금 모으는 2시간·하루·사흘 세 번 -->
     <section class="wide ksv" aria-labelledby="s-sccond" data-scsubp="cond" hidden>
-      <div class="wh"><div><h2 id="s-sccond">어떤 조건에서 통검에 떴나</h2><p class="lead" style="margin-top:4px" id="scCondN"></p></div>
+      <div class="wh"><div><h2 id="s-sccond">어떤 조건에서 통검에 떴나</h2><p class="lead" style="margin-top:4px" id="scCondN"></p><!-- 2026-12-25 사용자 "업데이트 된 날짜를 적어줘": 조건 표가 언제 것인지 --><p class="muted num" id="scCondU" style="font-size:var(--fs-m);margin-top:4px"></p></div>
         <div class="seg" id="scRange2" role="group" aria-label="기간"><button type="button" data-scr="7">7일</button><button type="button" data-scr="30">30일</button><button type="button" data-scr="0">전체</button></div></div>
       <div id="scCond" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))"></div>
     </section>
@@ -4534,6 +4534,9 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         const A = SC.filter(r => (cut == null || (t0(r.reserved) ?? 0) >= cut) && (t0(r.reserved) ?? 0) <= now).map(r => ({r, L: life(r)})).filter(x => x.L.last);
         const E = A.filter(x => x.L.ever);
         $('scCondN').textContent = `모든 계정 · ${scRange ? '지난 ' + scRange + '일' : '모든 기간'} · 노출 읽은 글 ${A.length}편 중 통검 진입 ${E.length}편${A.length ? ' (' + Math.round(E.length / A.length * 100) + '%)' : ''}`;
+        /* 2026-12-25 사용자 "업데이트 된 날짜를 적어줘": 모든 글에서 가장 늦은 노출 확인 시각 + 운영판에 올린 때 */
+        const upAt = SC.reduce((m, r) => Object.values(r.checks || {}).reduce((a, c) => c && c.at && c.at > a ? c.at : a, m), '');
+        $('scCondU').textContent = upAt ? `업데이트 ${ymd(upAt)}${SCU ? ' · 운영판에 올린 때 ' + SCU : ''}` : '확인 기록 없음';
         const cellOf = (x, k) => x.L.cells[SCST.findIndex(s => s[0] === k)];
         const tbl = (title, note, keyOf, order) => {
           const by = {}; A.forEach(x => { const k = keyOf(x.r); (by[k] = by[k] || []).push(x); });
