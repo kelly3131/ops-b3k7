@@ -2325,27 +2325,23 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 
   <div data-panel="ins" hidden style="display:grid;gap:18px">
     <div class="tabs" id="insSub" role="tablist" aria-label="분석 종류">
-      <!-- 2026-12-26 사용자 요청: '답하기' 메뉴의 3탭(답 기다리는 것·고민 메모·할 일)을 '분석' 안에 통합 -->
+      <!-- 2026-12-26 사용자 요청: '답하기' 메뉴의 3탭을 '분석' 안에 통합, 키워드 탭 제거 -->
       <button class="tab" role="tab" aria-selected="false" data-isub="weekly">주간 보고</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="ask">답 기다리는 것<span class="cnt num" data-replycnt hidden></span></button>
       <button class="tab" role="tab" aria-selected="false" data-isub="memo">고민 메모</button>
-      <button class="tab" role="tab" aria-selected="true" data-isub="kw">키워드</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="ours">정기분석</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="visit">요청분석</button>
       <!-- 2026-12-10 메뉴 정리: 옛 탐색 > 문서를 여기로 -->
       <button class="tab" role="tab" aria-selected="false" data-isub="docs">문서</button>
     </div>
     <div data-isubp="ask" hidden style="display:grid;gap:18px">
+      <!-- 2026-12-26 사용자 요청: '답 기다리는 것'과 '조회수 분석과 제안'을 한 목록(10개씩 쪽 나눔) + 팝업(이전/다음)으로 통합 -->
       <section class="wide" aria-labelledby="s-chgopen">
-        <div class="wh"><h2 id="s-chgopen">답 기다리는 것 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="여쭤보고 답을 못 받은 것, 확인 없이 Claude가 정해 둔 값, 직접 하실 일을 모아 둔 곳이에요. 줄을 열어 답을 적고 제출하면 다음 확인 때 기록하고 목록에서 빠져요. 채팅에서 답하셔도 돼요.">?</span></h2><span class="muted" id="chgOpenCnt"></span></div>
+        <div class="wh"><h2 id="s-chgopen">답 기다리는 것 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="여쭤보고 답을 못 받은 것, 확인 없이 Claude가 정해 둔 값, 직접 하실 일, 조회수 분석과 제안을 모아 둔 곳이에요. 줄을 누르면 팝업이 열려 이전·다음으로 넘기며 답하거나 채택·보류·기각할 수 있어요.">?</span></h2><span class="muted" id="chgOpenCnt"></span></div>
         <div class="seg chg-seg" id="chgOpenF" role="group" aria-label="종류"></div>
-        <div id="chgOpen" style="display:grid;gap:8px"><div class="empty">불러오는 중이에요.</div></div>
-      </section>
-      <!-- 2026-12-26 사용자 요청: 정기분석의 '조회수 분석과 제안'을 '답 기다리는 것' 탭으로 이동 -->
-      <section class="wide" aria-labelledby="s-ins">
-        <div class="wh"><h2 id="s-ins">조회수 분석과 제안 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="매주 월요일에 Claude가 우리가 올린 글·클립의 실제 통계를 보고 올리는 제안이에요. 채택한 것만 다음 글에 반영해요.">?</span></h2><span class="muted">우리가 올린 글·클립의 실제 숫자를 보고 적어요</span></div>
-        <div class="tabs" id="insTabs" role="tablist" aria-label="제안 상태로 거르기"></div>
-        <div class="ins" id="insights"><div class="empty">아직 올라온 제안이 없어요.</div></div>
+        <div class="tabs sub2" id="insTabs" role="tablist" aria-label="제안 상태로 거르기" hidden></div>
+        <div id="chgOpenBar"></div>
+        <div class="ask-list" id="chgOpen"><div class="empty">불러오는 중이에요.</div></div>
       </section>
     </div>
     <div data-isubp="memo" hidden style="display:grid;gap:18px">
@@ -2380,21 +2376,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <section class="wide" aria-labelledby="s-va">
       <div class="wh"><h2 id="s-va">요청분석 목록 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="부탁하신 분석을 날짜순으로 모아요. 무엇이 잘된다는 분석에는 쇼핑커넥트 구매와 애드포스트 클릭으로 이어졌는지도 같이 적어요.">?</span></h2><span class="muted" id="vaCnt"></span></div>
       <div id="vaList" style="display:grid;gap:8px"><div class="empty">분석을 불러오는 중이에요.</div></div>
-    </section>
-    </div>
-    <div data-isubp="kw" style="display:grid;gap:18px">
-    <section class="wide" aria-labelledby="s-kw">
-      <details class="acc">
-        <summary><div class="wh" style="display:inline-flex;width:calc(100% - 28px)"><h2 id="s-kw">① 이번 주 키워드 통계 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="매주 월요일 새벽에 데이터랩 쇼핑인사이트(분야별 인기 검색어 순위)와 네이버플러스스토어 베스트를 읽어 고른 키워드예요. 막대 = 데이터랩에서 지난주보다 오른 계단 수.">?</span></h2><span class="muted" id="kwWhen"></span></div></summary>
-        <div style="display:grid;gap:12px;margin-top:12px">
-          <div class="kwsum" id="kwSum"></div>
-          <div class="tw" id="kwStats"><div class="empty">월요일 키워드 보고서가 올라오면 여기에 보여요.</div></div>
-        </div>
-      </details>
-    </section>
-    <section class="wide" aria-labelledby="s-prod">
-      <div class="wh"><h2 id="s-prod">② 키워드스팟 상품 리스트</h2><span class="muted">날마다 블로그별로 고른 키워드와 쇼핑커넥트 상품 · 그만하라고 하실 때까지</span></div>
-      <div id="kwsList" style="display:grid;gap:12px"><div class="empty">리스트를 불러오는 중이에요.</div></div>
     </section>
     </div>
     <div data-isubp="ours" hidden style="display:grid;gap:18px">
@@ -2889,6 +2870,24 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   <div class="cbox">
     <div class="wh stp-dh"><h2 id="stpDlgTitle"></h2><button class="sb" id="stpClose" type="button">닫기</button></div>
     <div id="stpDlgBody"></div>
+  </div>
+</div>
+
+<!-- 2026-12-26 답 기다리는 것 + 조회수 분석 제안 통합 팝업(js/46-changes.js) -->
+<div class="cmodal ask-dlg" id="askModal" hidden role="dialog" aria-modal="true" aria-labelledby="askDlgTitle">
+  <div class="cbox ask-box">
+    <div class="ask-dh">
+      <div class="ask-dh-l">
+        <div class="ask-dh-top" id="askDlgMeta"></div>
+        <h2 id="askDlgTitle"></h2>
+      </div>
+      <div class="ask-dh-r">
+        <button class="sb" id="askPrev" type="button" aria-label="이전 항목">‹ 이전</button>
+        <button class="sb" id="askNext" type="button" aria-label="다음 항목">다음 ›</button>
+        <button class="sb" id="askClose" type="button" aria-label="닫기">닫기</button>
+      </div>
+    </div>
+    <div class="ask-dbody" id="askDlgBody"></div>
   </div>
 </div>
 
@@ -6404,7 +6403,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
   $('insSub').addEventListener('click', e => { const b = e.target.closest('[data-isub]'); if (b) showIsub(b.dataset.isub); });
   /* 2026-12-10 메뉴 정리: 주간 보고가 맨 앞·기본, 문서(옛 탐색 > 문서) 탭 추가 */
-  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['kw', 'ours', 'visit', 'weekly', 'docs', 'ask', 'memo'].includes(k0) ? k0 : 'weekly'); }
+  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['ours', 'visit', 'weekly', 'docs', 'ask', 'memo'].includes(k0) ? k0 : 'weekly'); }
 
   /* 일 방문자 수(2026-10-10 사용자: 운영판에 넣어). visits/all = {updated, rows:[{date, blog, uv}]}, visits_export.py가 만든다 */
   /* 평균 사용 시간(2026-10-17 사용자): 같은 visits/all 문서의 dur = [{date, blog, sec}](네이버 통계 '평균 사용 시간'의 전체 칸, 초). 버튼으로 방문자 수와 바꿔 본다 */
@@ -6510,34 +6509,11 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   function renderInsights(){
     const pend = insights.filter(i => !i.status || i.status === 'pending').length;
     document.querySelectorAll('[data-insbadge]').forEach(e => { e.textContent = pend; e.hidden = pend === 0; });
-    $('navIns').textContent = pend; $('navIns').hidden = pend === 0;
-    if (!insights.length) return;
-    /* 2026-11-16 사용자 댓글 "pagenation을 만들고 한 리스트에 10개 있게해줘. 채택,보류,기각 탭을 만들어서 필터링해줘": 상태 탭(전체·판단 대기·채택·보류·기각) + 10개씩 쪽 넘김. 고른 탭은 이 브라우저에 기억 */
-    const stOf = i => i.status || 'pending';
-    const cnt = k => k === 'all' ? insights.length : insights.filter(i => stOf(i) === k).length;
-    $('insTabs').innerHTML = INS_TABS.map(([k, t]) => `<button class="tab" type="button" role="tab" data-insf="${k}" aria-selected="${k === INS_F}">${t} <span class="num muted">${cnt(k)}</span></button>`).join('');
-    const all = [...insights].sort((a,b) => String(b.week).localeCompare(String(a.week)) || (a.status==='pending'?-1:1));
-    const filtered = INS_F === 'all' ? all : all.filter(i => stOf(i) === INS_F);
-    const pages = Math.max(1, Math.ceil(filtered.length / INS_PER)); if (INS_PG > pages) INS_PG = pages;
-    const list = filtered.slice((INS_PG - 1) * INS_PER, INS_PG * INS_PER);
-    const pager = pages > 1 ? `<nav class="pager" aria-label="제안 쪽"><button class="tab" type="button" data-inspg="${INS_PG - 1}" ${INS_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${Array.from({length: pages}, (_, i) => `<button class="tab num" type="button" data-inspg="${i + 1}" aria-selected="${i + 1 === INS_PG}"${i + 1 === INS_PG ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button class="tab" type="button" data-inspg="${INS_PG + 1}" ${INS_PG === pages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${filtered.length}개</span></nav>` : '';
-    if (!list.length) { $('insights').innerHTML = `<div class="empty">${INS_TABS.find(t => t[0] === INS_F)[1]} 상태인 제안이 없어요.</div>`; fitSoon(); return; }
-    $('insights').innerHTML = list.map(i => `<article class="card ${i.status&&i.status!=='pending'?i.status:''}" data-id="${esc(i.id)}" style="--tint:${STT[i.status||'pending']}">
-      <div class="row"><span class="chip">${esc(i.week||'')}</span>${insDate(i) ? `<time class="chip" datetime="${insDate(i).replace(/\./g,'-')}" title="이 분석이 올라온 날">${insDate(i)} 올림</time>` : ''}<span class="chip" title="이 분석은 매주 월요일 7일에 한 건씩 올라와요">7일에 한 건 · 매주 월요일</span><span class="chip st-${i.status||'pending'}">${STATUS[i.status||'pending']}</span><span class="lbl">근거 강도 <b style="color:${CONF[i.confidence]||'var(--muted)'}">${esc(i.confidence||'-')}</b></span></div>
-      <h3>${esc(i.title)}</h3>
-      ${moreBox(`<div class="mgrid"><div><div class="lbl">발견한 것</div><p>${esc(i.finding)}</p></div>
-      <div><div class="lbl">근거 (숫자)</div><p class="muted">${esc(i.evidence)}</p></div>
-      <div><div class="lbl">제안</div><p>${esc(i.proposal)}</p></div></div>`, '9.6em')}
-      <div class="btns">${['adopt','hold','reject'].map(s => `<button class="b ${s} ${i.status===s?'on':''}" data-act="${s}" ${canWrite?'':'disabled'}>${STATUS[s]}</button>`).join('')}</div>
-      <label class="lbl" for="n-${esc(i.id)}">메모 (왜 그렇게 판단했는지)</label>
-      <textarea id="n-${esc(i.id)}" ${canWrite?'':'disabled'}>${esc(i.note||'')}</textarea>
-      <div class="row"><button class="b" data-act="note" ${canWrite?'':'disabled'}>메모 저장</button><span class="saved" data-msg></span></div>
-      ${i.noteSync==='pending' ? `<p class="muted" style="font-size:var(--fs-m);margin:6px 0 0">가이드 반영 기다리는 중 (다음 확인 때 Claude가 가이드·로직에 옮겨요)</p>` : i.noteSync==='done' && i.noteApplied ? `<p class="muted" style="font-size:var(--fs-m);margin:6px 0 0">가이드 반영${i.noteAppliedAt?' '+esc(String(i.noteAppliedAt).slice(5,10).replace('-','/')):''}: ${esc(i.noteApplied)}</p>` : i.noteSync==='ask' && i.noteApplied ? `<p style="font-size:var(--fs-m);margin:6px 0 0;color:var(--warn,#b45309)">반영 보류: ${esc(i.noteApplied)}</p>` : ''}
-    </article>`).join('') + pager;
-    fitSoon();
+    if ($('navIns')) { $('navIns').textContent = pend; $('navIns').hidden = pend === 0; }
+    if (typeof renderChanges === 'function') renderChanges();
   }
-  $('insTabs').addEventListener('click', e => { const b = e.target.closest('[data-insf]'); if (!b) return; INS_F = b.dataset.insf; INS_PG = 1; try { localStorage.setItem('board.insf', INS_F); } catch (err) {} renderInsights(); });
-  $('insights').addEventListener('click', e => { const p = e.target.closest('[data-inspg]'); if (!p || p.disabled) return; e.stopPropagation(); INS_PG = +p.dataset.inspg; renderInsights(); $('s-ins').scrollIntoView({block: 'start'}); });
+  const insTabsEl = $('insTabs');
+  if (insTabsEl) insTabsEl.addEventListener('click', e => { const b = e.target.closest('[data-insf]'); if (!b) return; INS_F = b.dataset.insf; try { localStorage.setItem('board.insf', INS_F); } catch (err) {} if (typeof chgResetPg === 'function') chgResetPg(); if (typeof renderChanges === 'function') renderChanges(); });
 
   /* 2026-12-02 사용자 "블로그마다 어떤 글이 인기가 많은지 보고싶어. 그런 글 또 써야하니까": 글별 조회 > '블로그별 인기 글' 탭.
      자료 = daily(아침 통계·stats_backfill의 글별 조회수). 고른 블로그·기간(최근 7·30일, 자료 마지막 날 기준)에서 제목별 조회수를 더해 상위 20개.
@@ -6587,7 +6563,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   const bchip = id => { const b = BNAME[id]; return `<span class="bchip"><span class="sw" style="background:${b ? b.key : 'var(--muted)'}"></span>${esc(id)}</span>`; };
   const lastWeek = arr => [...new Set(arr.map(x => x.week))].sort().pop();
   function renderKeywords(){
-    if (!kws.length) return;
+    if (!kws.length || !$('kwWhen')) return;
     const wk = lastWeek(kws), list = kws.filter(k => k.week === wk).sort((a,b) => a.rank - b.rank);
     $('kwWhen').textContent = wk + ' 주 보고서' + (list[0] && list[0].period ? ' · 데이터랩 ' + list[0].period : '');
     const maxMove = Math.max(10, ...list.map(k => k.move || 0));
