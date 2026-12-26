@@ -1143,6 +1143,8 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .askbar i{font-style:normal;margin-left:auto;color:var(--acct);font-weight:700;font-size:var(--fs-m)}
 .askbar .ask-arr{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:auto;color:var(--acct)}
 .askbar .ask-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ytSum .yt-kv{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;gap:2px}
+#ytSum .yt-ksub{font-size:var(--fs-s);color:var(--muted);white-space:nowrap;margin-top:2px}
 /* 2026-12-10 답 기다리는 것: 답 제출 칸(고민 메모 칸과 같은 모양) · 정리 후보 묶음 */
 .chg-ans{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--edge)}
 .chg-ans textarea{min-height:64px}
@@ -2234,7 +2236,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
   </div>
   <div class="home-askrow" data-panel="home" data-sub="home:main">
     <button type="button" class="askbar" id="homeAsk" data-go="ins-ask" hidden></button>
-    <button type="button" class="askbar home-wkbar" id="homeWeekly" data-go="ins-weekly"><b>주간 보고</b><span>블로그 7곳 일주일 정리</span><i class="ask-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></i></button>
+    <button type="button" class="askbar home-wkbar" id="homeWeekly" data-go="ins-weekly"><b>주간 보고</b><i class="ask-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></i></button>
   </div>
   <div data-panel="home" data-sub="home:main" style="display:grid;gap:18px">
     <div class="crumb" id="crumb" aria-label="블로그"></div>
@@ -4810,8 +4812,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   ];
 
   let YT_CLOSED = new Set();
-  try { YT_CLOSED = new Set(JSON.parse(localStorage.getItem('board3.ytclosed') || '[]')); } catch (e) {}
-  function ytSaveClosed(){ try { localStorage.setItem('board3.ytclosed', JSON.stringify([...YT_CLOSED])); } catch (e) {} }
+  try { YT_CLOSED = new Set(JSON.parse(localStorage.getItem('board3.ytclosed.v2') || '[]')); } catch (e) {}
+  function ytSaveClosed(){ try { localStorage.setItem('board3.ytclosed.v2', JSON.stringify([...YT_CLOSED])); } catch (e) {} }
   function ytToggle(id, open){
     if (open == null) open = YT_CLOSED.has(id);
     if (open) YT_CLOSED.delete(id); else YT_CLOSED.add(id);
@@ -4863,10 +4865,10 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       cp: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>',
     };
     sumBox.innerHTML =
-      `<div class="kpi"><span class="ki">${IC.ch}</span><div><div class="kt">운영 · 준비 채널<small>쉬는·끝난 채널 ${paused.length}개 별도</small></div><div class="kv num">${active.length}<small>개</small></div></div></div>` +
-      `<div class="kpi"><span class="ki">${IC.vid}</span><div><div class="kt">공개 영상 · 쇼츠<small>운영·준비 채널 합계</small></div><div class="kv num">${totalPub}<small>편</small></div></div></div>` +
-      `<div class="kpi"><span class="ki">${IC.sub}</span><div><div class="kt">확인된 구독자<small>코코 5 · 뭐떴썰 1 (12/26 실측)</small></div><div class="kv num">${totalSubs.toLocaleString()}<small>명</small></div></div></div>` +
-      `<div class="kpi"><span class="ki">${IC.cp}</span><div><div class="kt">코코 쿠팡 클릭 · 주문<small>${esc(cp.date)}</small></div><div class="kv num">${cp.clicks.toLocaleString()}회<small>/ 주문 ${cp.orders.toLocaleString()}건</small></div>${cp.commission != null ? `<div class="muted num" style="font-size:var(--fs-s);margin-top:2px">수익 ${cp.commission.toLocaleString()}원</div>` : ''}</div></div>`;
+      `<div class="kpi"><span class="ki">${IC.ch}</span><div><div class="kt">운영 · 준비 채널<small>쉬는·끝난 채널 ${paused.length}개 별도</small></div><div class="kv num yt-kv">${active.length}<small>개</small></div></div></div>` +
+      `<div class="kpi"><span class="ki">${IC.vid}</span><div><div class="kt">공개 영상 · 쇼츠<small>운영·준비 채널 합계</small></div><div class="kv num yt-kv">${totalPub}<small>편</small></div></div></div>` +
+      `<div class="kpi"><span class="ki">${IC.sub}</span><div><div class="kt">확인된 구독자<small>코코 5 · 뭐떴썰 1 (12/26 실측)</small></div><div class="kv num yt-kv">${totalSubs.toLocaleString()}<small>명</small></div></div></div>` +
+      `<div class="kpi"><span class="ki">${IC.cp}</span><div><div class="kt">코코 쿠팡 클릭 · 주문<small>${esc(cp.date)}</small></div><div class="kv num yt-kv">${cp.clicks.toLocaleString()}<small>회</small></div><div class="yt-ksub num">주문 ${cp.orders.toLocaleString()}건${cp.commission != null ? ` · 수익 ${cp.commission.toLocaleString()}원` : ''}</div></div></div>`;
 
     cardBox.innerHTML = [...active, ...paused].map(c => {
       const closed = YT_CLOSED.has(c.id);
@@ -6220,7 +6222,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (hb) {
       hb.dataset.empty = needTotal || stn ? '' : '1';
       hb.hidden = !(needTotal || stn) || curPanel !== 'home' || SUB_CUR.home !== 'main';
-      hb.innerHTML = `<b>답 기다리는 것 ${needOpen}개</b>${needIns ? `<span>분석 제안 ${needIns}개</span>` : ''}${stn ? `<span>정리 후보 ${stn}개</span>` : ''}<i class="ask-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></i>`;
+      hb.innerHTML = `<b>답 기다리는 것 ${needTotal}개</b><i class="ask-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></i>`;
     }
     const rowHtml = item => {
       if (item.kind === 'open') {
@@ -8490,7 +8492,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const sg = e.target.closest('[data-subgo]');
     if (sg) { const [p, k] = sg.dataset.subgo.split(':'); showSub(p, k); return; }
     const nav = e.target.closest('[data-go]');
-    if (nav) { go(nav.dataset.go, true); return; }
+    if (nav) {
+      const dest = nav.dataset.go;
+      if (dest === 'ins-ask' || dest === 'reply') { go('ins', true); if (typeof showIsub === 'function') showIsub('ask'); return; }
+      if (dest === 'ins-weekly') { go('ins', true); if (typeof showIsub === 'function') showIsub('weekly'); return; }
+      go(dest, true);
+      return;
+    }
     /* 2026-12-05 '유튜브' 메뉴: 로그인한 뒤에만 Firestore pages/youtube에서 학습 노트 html을 읽어 새 창(blob 주소)으로 연다.
        공개 저장소에 파일로 두지 않는다(남의 프롬프트 원문이 들어 있음). 창은 누른 순간 먼저 열어야 팝업 차단을 안 당한다. */
     if (e.target.closest('[data-ytnote]')) {
