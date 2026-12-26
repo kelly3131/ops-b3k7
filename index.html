@@ -2330,16 +2330,20 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     </div>
     <div data-isubp="ask" hidden style="display:grid;gap:18px">
       <section class="wide" aria-labelledby="s-chgopen">
-        <div class="wh"><h2 id="s-chgopen">답 기다리는 것</h2><span class="muted" id="chgOpenCnt"></span></div>
-        <p class="lead">여쭤보고 답을 못 받은 것, 확인 없이 Claude가 정해 둔 값, 직접 하실 일을 모아 둔 곳이에요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="줄을 눌러 열면 답 칸이 나와요. 고르거나 적어서 '답 제출'을 누르면 Claude가 다음 확인 때 기록하고 목록에서 빠져요. 채팅에서 답하셔도 돼요.">?</span> 줄을 열어 답을 적고 제출하면 돼요.</p>
+        <div class="wh"><h2 id="s-chgopen">답 기다리는 것 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="여쭤보고 답을 못 받은 것, 확인 없이 Claude가 정해 둔 값, 직접 하실 일을 모아 둔 곳이에요. 줄을 열어 답을 적고 제출하면 다음 확인 때 기록하고 목록에서 빠져요. 채팅에서 답하셔도 돼요.">?</span></h2><span class="muted" id="chgOpenCnt"></span></div>
         <div class="seg chg-seg" id="chgOpenF" role="group" aria-label="종류"></div>
         <div id="chgOpen" style="display:grid;gap:8px"><div class="empty">불러오는 중이에요.</div></div>
+      </section>
+      <!-- 2026-12-26 사용자 요청: 정기분석의 '조회수 분석과 제안'을 '답 기다리는 것' 탭으로 이동 -->
+      <section class="wide" aria-labelledby="s-ins">
+        <div class="wh"><h2 id="s-ins">조회수 분석과 제안 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="매주 월요일에 Claude가 우리가 올린 글·클립의 실제 통계를 보고 올리는 제안이에요. 채택한 것만 다음 글에 반영해요.">?</span></h2><span class="muted">우리가 올린 글·클립의 실제 숫자를 보고 적어요</span></div>
+        <div class="tabs" id="insTabs" role="tablist" aria-label="제안 상태로 거르기"></div>
+        <div class="ins" id="insights"><div class="empty">아직 올라온 제안이 없어요.</div></div>
       </section>
     </div>
     <div data-isubp="memo" hidden style="display:grid;gap:18px">
       <section class="wide" aria-labelledby="s-memo">
-        <div class="wh"><h2 id="s-memo">고민 메모</h2></div>
-        <p class="lead">분석이 엉뚱한 쪽으로 가면 여기에 적어 주세요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="Claude가 다음 분석 전에 먼저 읽어요.">?</span></p>
+        <div class="wh"><h2 id="s-memo">고민 메모 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="분석이 엉뚱한 쪽으로 가면 여기에 적어 주세요. Claude가 다음 분석 전에 먼저 읽어요.">?</span></h2></div>
         <label for="memoText" class="lbl">새 메모</label>
         <textarea id="memoText" placeholder="예: 조회수보다 쇼핑커넥트 클릭을 더 중요하게 봐 줘"></textarea>
         <div class="row"><button class="b" id="memoSave">메모 남기기</button><span id="memoMsg" class="saved"></span></div>
@@ -2356,30 +2360,26 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     </div>
     <div data-isubp="weekly" hidden style="display:grid;gap:18px">
     <section class="wide" aria-labelledby="s-wk">
-      <div class="wh"><h2 id="s-wk">주간 보고</h2><span class="muted" id="wkUpd"></span></div>
-      <p class="lead" style="margin:0"><b>올리는 때: 매주 토요일 새벽 6시</b>에 Claude가 지난 7일(어제까지)을 그 전 7일과 견주어 분석을 시작해요. 다 올리면 Slack <b>#project-news</b>로 알려 드려요. 토요일 아침에 일어나서 보시면 돼요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="잘된 글·안 된 글, 다음 주 글 비중 제안, 후속 글 후보, 공부 탭 근거로 본 앞으로 방향을 적어요. 비중 제안은 채택하실 때만 반영해요.">?</span></p>
+      <div class="wh"><h2 id="s-wk">주간 보고 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="매주 토요일 새벽 6시에 지난 7일(어제까지)을 그 전 7일과 견주어 분석하고 Slack #project-news로 알려 드려요. 잘된 글·안 된 글, 다음 주 글 비중 제안, 후속 글 후보, 공부 탭 근거 방향을 적어요.">?</span></h2><span class="muted" id="wkUpd"></span></div>
       <div id="wkBody" style="display:grid;gap:8px"><div class="empty">보고를 불러오는 중이에요.</div></div>
     </section>
     </div>
     <div data-isubp="visit" hidden style="display:grid;gap:18px">
     <!-- 2026-12-03 사용자 "지금 이거 운영판 어딘가에 적어놓고 추적해보자": 애드포스트 하루 5,000원 시험 추적(adtrack/all, js/50-home.js renderAdTrack) -->
     <section class="wide" aria-labelledby="s-adt" id="adtSec" hidden>
-      <div class="wh"><h2 id="s-adt">애드포스트 하루 5,000원 추적</h2><span class="muted" id="adtUpd"></span></div>
-      <p class="lead" style="margin:0">시험 12/08~12/21 · 1주차 목표 하루 4,300원, 2주차 5,000원. 계획은 아래 목록의 '애드포스트 하루 5,000원 만들기'에 있어요.</p>
+      <div class="wh"><h2 id="s-adt">애드포스트 하루 5,000원 추적 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="시험 12/08~12/21 · 1주차 목표 하루 4,300원, 2주차 5,000원. 계획은 아래 목록의 '애드포스트 하루 5,000원 만들기'에 있어요.">?</span></h2><span class="muted" id="adtUpd"></span></div>
       <div id="adtBox" style="display:grid;gap:12px"></div>
     </section>
     <section class="wide" aria-labelledby="s-va">
-      <div class="wh"><h2 id="s-va">요청분석 목록</h2><span class="muted" id="vaCnt"></span></div>
-      <p class="lead" style="margin:0">부탁하신 분석을 날짜순으로 모아요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="무엇이 잘된다는 분석에는 쇼핑커넥트 구매와 애드포스트 클릭으로 이어졌는지도 같이 적어요.">?</span></p>
+      <div class="wh"><h2 id="s-va">요청분석 목록 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="부탁하신 분석을 날짜순으로 모아요. 무엇이 잘된다는 분석에는 쇼핑커넥트 구매와 애드포스트 클릭으로 이어졌는지도 같이 적어요.">?</span></h2><span class="muted" id="vaCnt"></span></div>
       <div id="vaList" style="display:grid;gap:8px"><div class="empty">분석을 불러오는 중이에요.</div></div>
     </section>
     </div>
     <div data-isubp="kw" style="display:grid;gap:18px">
     <section class="wide" aria-labelledby="s-kw">
       <details class="acc">
-        <summary><div class="wh" style="display:inline-flex;width:calc(100% - 28px)"><h2 id="s-kw">① 이번 주 키워드 통계</h2><span class="muted" id="kwWhen"></span></div></summary>
+        <summary><div class="wh" style="display:inline-flex;width:calc(100% - 28px)"><h2 id="s-kw">① 이번 주 키워드 통계 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="매주 월요일 새벽에 데이터랩 쇼핑인사이트(분야별 인기 검색어 순위)와 네이버플러스스토어 베스트를 읽어 고른 키워드예요. 막대 = 데이터랩에서 지난주보다 오른 계단 수.">?</span></h2><span class="muted" id="kwWhen"></span></div></summary>
         <div style="display:grid;gap:12px;margin-top:12px">
-          <p class="lead">매주 월요일 새벽에 데이터랩 쇼핑인사이트(분야별 인기 검색어 순위)와 네이버플러스스토어 베스트를 읽어 고른 키워드예요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="막대 = 데이터랩에서 지난주보다 오른 계단 수.">?</span></p>
           <div class="kwsum" id="kwSum"></div>
           <div class="tw" id="kwStats"><div class="empty">월요일 키워드 보고서가 올라오면 여기에 보여요.</div></div>
         </div>
@@ -2396,19 +2396,10 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <div class="wh"><h2 id="s-citecorr">AI 브리핑 인용수 상관 분석</h2><span class="muted" id="citeCorrUpd"></span></div>
       <div id="citeCorrBox"><div class="empty">아침 통계 실행 후 상관 분석 결과가 여기에 보여요.</div></div>
     </section>
-    <!-- 2026-11-14 사용자 댓글 "'조회수 분석과 제안'은 타이틀이 영역 밖 … ui 통일 … 합칠 순 없어?": 두 구역을 한 상자(.wide)로 합침. 위 = 매주 월요일 제안(insights), 아래 = 그때그때 부탁해서 쓴 분석(analysis, tab 없는 것). 11/14 사용자 "요청분석 탭으로 두개 다 옮겨": 부탁해서 쓴 분석은 모두 '요청분석' 탭 목록으로 -->
-    <section class="wide" aria-labelledby="s-ins">
-      <div class="wh"><h2 id="s-ins">조회수 분석과 제안</h2><span class="muted">우리가 올린 글·클립의 실제 숫자를 보고 적어요</span></div>
-      <p class="lead">매주 월요일에 Claude가 통계를 보고 올리는 제안이에요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="채택한 것만 다음 글에 반영해요.">?</span></p>
-      <!-- 2026-11-16 사용자 댓글 "pagenation을 만들고 한 리스트에 10개 있게해줘. 채택,보류,기각 탭을 만들어서 필터링해줘": 상태 탭 + 10개씩 쪽 넘김 -->
-      <div class="tabs" id="insTabs" role="tablist" aria-label="제안 상태로 거르기"></div>
-      <div class="ins" id="insights"><div class="empty">아직 올라온 제안이 없어요.</div></div>
-    </section>
     </div>
     <div data-isubp="docs" hidden style="display:grid;gap:18px">
     <section class="wide" aria-labelledby="s-docs">
-      <div class="wh"><h2 id="s-docs">문서</h2></div>
-      <p class="lead">바뀐 것과 검토한 것을 Claude가 정리해 둔 문서예요. <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="원본은 옵시디언 자료 저장소에 있고, 내용이 바뀌면 여기에도 같이 올라와요.">?</span></p>
+      <div class="wh"><h2 id="s-docs">문서 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="바뀐 것과 검토한 것을 Claude가 정리해 둔 문서예요. 원본은 옵시디언 자료 저장소에 있고, 내용이 바뀌면 여기에도 같이 올라와요.">?</span></h2></div>
       <div class="tabs" role="tablist" id="docTabs"></div>
       <div id="docBody" style="display:grid;gap:8px"><div class="empty">문서를 불러오는 중이에요.</div></div>
     </section>
