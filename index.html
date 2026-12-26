@@ -8547,7 +8547,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (card) {
       const id = card.dataset.id, act = btn.dataset.act; const msg = card.querySelector('[data-msg]');
       try {
-        if (act === 'note') await save('insights', id, {note: card.querySelector('textarea').value, noteAt: new Date().toISOString(), noteSync: 'pending'});
+        if (act === 'note') { await save('insights', id, {note: card.querySelector('textarea').value, noteAt: new Date().toISOString(), noteSync: 'pending'}); if (typeof INS_DRAFT !== 'undefined') delete INS_DRAFT[id]; }
         else await save('insights', id, {status: act, decidedAt: new Date().toISOString()});
         if (msg) msg.textContent = '저장했어요';
       } catch (err) { if (msg) msg.textContent = '저장하지 못했어요 (' + (err.code||'오류') + ')'; }
