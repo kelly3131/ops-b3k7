@@ -677,11 +677,11 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 #ytCards .yt-links .lnk:hover{filter:brightness(.96)}
 /* 2026-12-26 apple-design 기준 탭 위계: 2단계(블로그|유튜브) = 동심 알약(999px) 세그먼트 스위치, 3단계(수익 현황·예약 현황·시험 중) = 얇은 밑줄 탭 */
 [data-subbar="home"]{display:inline-flex;width:fit-content;max-width:100%;gap:2px;padding:4px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink) 6%,var(--bg));border:0;box-shadow:none}
-[data-subbar="home"] .tab{border:0;background:transparent;box-shadow:none;border-radius:var(--r-pill);padding:8px 22px;font-size:var(--fs-m);font-weight:500;color:var(--muted);transition:background .2s ease-out,color .2s ease-out,box-shadow .2s ease-out}
+[data-subbar="home"] .tab{border:0;background:transparent;box-shadow:none;border-radius:var(--r-pill);padding:8px 24px;font-size:var(--fs-base);font-weight:500;color:var(--muted);transition:background .2s ease-out,color .2s ease-out,box-shadow .2s ease-out}
 [data-subbar="home"] .tab[aria-selected="true"]{background:var(--solid);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05),0 3px 10px rgba(0,0,0,.04)}
 [data-subbar="home"] .tab:hover:not([aria-selected="true"]){color:var(--ink)}
-#blogSub{margin-bottom:-4px;gap:4px;padding:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
-#blogSub .tab{position:relative;border:0;background:transparent;box-shadow:none;border-radius:0;padding:8px 14px 11px;font-size:var(--fs-m);font-weight:400;color:var(--muted);transition:color .2s ease-out}
+#blogSub{margin-bottom:-4px;gap:6px;padding:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#blogSub .tab{position:relative;border:0;background:transparent;box-shadow:none;border-radius:0;padding:10px 14px 12px;font-size:var(--fs-base);font-weight:400;color:var(--muted);transition:color .2s ease-out}
 #blogSub .tab[aria-selected="true"]{background:transparent;color:var(--ink);font-weight:700;box-shadow:none}
 #blogSub .tab[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:var(--r-pill);background:var(--acc)}
 #blogSub .tab:hover:not([aria-selected="true"]){color:var(--ink)}
