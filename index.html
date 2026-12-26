@@ -2045,13 +2045,18 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
   content:"";position:absolute;left:0;right:0;bottom:-1px;
   height:2px;border-radius:0;background:var(--ink);
 }
-/* 2026-12-26 홈 화면 카드 테두리 덜어내기: 선으로 감싼 상자 반복 느낌 제거 */
+/* 2026-12-26 홈 화면 카드 테두리 덜어내기: 선으로 감싼 상자 반복 느낌 제거 + 블로그별 목표 카드 하단 바로가기 칩 */
 [data-panel="home"] .kpi,
 [data-panel="home"] .gcard2,
 [data-panel="home"] .wide:not(.flat){
   border-color:transparent;
   box-shadow:0 1px 3px rgba(0,0,0,.04);
 }
+#goals .g-links{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;margin-top:4px;border-top:1px solid var(--line)}
+#goals .g-links .lnk{font-size:var(--fs-s);padding:4px 10px;border-radius:var(--r-pill);background:var(--tint,var(--t5));color:var(--key);text-decoration:none;white-space:nowrap;line-height:1.35}
+#goals .g-links .lnk:hover{filter:brightness(.95)}
+#links .lnk{color:var(--acct);text-decoration:none}
+#links .lnk:hover{text-decoration:underline}
 
 @media (max-width:700px){
   [data-subbar="home"]{width:100%}
@@ -2177,10 +2182,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
         <div id="uvBox" class="tw"><div class="empty">방문자 기록을 불러오는 중이에요.</div></div>
       </section>
     </div>
-    <section class="wide" aria-labelledby="s-links">
-      <div class="wh"><h2 id="s-links">바로가기</h2><span class="muted">실적·수익은 그 계정으로 로그인돼 있어야 열려요</span></div>
-      <div class="lgrid" id="links"></div>
-    </section>
+    <div class="fnote" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center"><span class="muted" style="font-size:var(--fs-s)">공통 도구</span><span id="links" style="display:inline-flex;flex-wrap:wrap;gap:6px 12px;font-size:var(--fs-s)"></span></div>
     </div>
     <section class="wide" aria-labelledby="s-newb" data-bsubp="rsv" hidden>
       <div class="wh"><h2 id="s-newb">예약 확인</h2><span class="muted" id="nbWhen"></span></div>
@@ -3793,6 +3795,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       const ci = b ? citeOf(g.id, cur ? null : m) : null;
       const citeRow = ci ? `<div class="grow"><span class="gl">AI 브리핑 인용 (메이트)</span><span class="gv num">${ci.last.month ? ci.last.month + '월 ' : ''}${esc(citeTxt(ci.last.month_cites, ci.last.month_txt))} <small class="muted">· 누적 ${esc(citeTxt(ci.last.total, ci.last.total_txt))}${ci.diff == null ? '' : ' · 전날 ' + (ci.diff >= 0 ? '+' : '') + ci.diff.toLocaleString()}</small></span></div>` : '';
       const nx = n2 ? [n2.main].concat(n2.sub || []).map(x => GK[x.k].replace('(28일)', '') + ' <b>' + gshort(x.k, x.t) + '</b>').join(' · ') + (b ? ' · 쇼핑 클릭 하루 <b>' + (N.clicks_day || 200) + '회</b>' : '') : '아직 없음';
+      /* 2026-12-26 사용자 요청: 바로가기 섹션 링크를 각 블로그별 목표 카드 하단에 통합 */
+      const gLinks = b ? (
+        `<a class="lnk" href="https://m.blog.naver.com/${esc(b.addr)}" target="_blank" rel="noopener">블로그 ↗</a>` +
+        (b.clip ? `<a class="lnk" href="https://clip.naver.com/@${esc(b.clip)}" target="_blank" rel="noopener">클립 ↗</a>` : '') +
+        (b.bc ? `<a class="lnk" href="https://brandconnect.naver.com/${esc(b.bc)}/affiliate/sales-dashboard" target="_blank" rel="noopener">쇼커 실적 ↗</a>` : '') +
+        (b.adpost ? `<a class="lnk" href="https://adpost.naver.com/" target="_blank" rel="noopener">애드포스트 ↗</a>` : '')
+      ) : '';
       return `<article class="gcard2${closed ? ' closed' : ''}${paused ? ' paused' : ''}" style="--tint:${tint};--key:${key}" data-gid="${esc(g.id)}">
         <button type="button" class="gh" data-gtog="${esc(g.id)}" aria-expanded="${!closed}"><span class="ghl"><span class="itile" style="color:${key}">${b ? b.ini : 'W'}</span><span style="display:block"><b>${esc(b ? b.name : g.name)}</b><small>${esc(b ? b.id : (g.sub_name || ''))}</small></span></span><span class="ghr">${paused ? `<span class="pausechip">${esc(paused)}</span>` : ''}<span class="role">${esc(ROLE_FIX[g.id] || g.role || '')}</span></span></button>
         <div class="gmain"><span class="gk">${mLabel(m)} ${GK[topK].replace(/ 수익$/, '')}</span>
@@ -3800,7 +3809,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
           ${topT ? gbar(gpc(topV, topT)) : (topK === 'gsc' && topV == null ? '<span class="muted sm">서치 콘솔을 연결하면 숫자가 들어와요</span>' : '')}</div>
         <div class="gdet">
         <div class="mom ${mm.c}">${esc(mm.t)}</div>
-        ${ydRow}${subs}${convRow}${citeRow}<!-- 2026-11-04 사용자 댓글 '제거해': 발행 달성률 줄 뺐 -->
+        ${ydRow}${subs}${convRow}${citeRow}${gLinks ? `<div class="g-links">${gLinks}</div>` : ''}<!-- 2026-11-04 사용자 댓글 '제거해': 발행 달성률 줄 뺐 -->
         <!-- 2026-11-04 사용자 댓글 '제거': 카드 아래 다음 달 목표 줄 뺐(다음 달 합계는 위 숫자 카드에 그대로) -->
         </div>
       </article>`;
@@ -5610,9 +5619,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       (b.adpost ? `<a href="https://adpost.naver.com/" target="_blank" rel="noopener">애드포스트</a>` : '') + `</div></div>`;
     /* 2026-12-04 사용자 수정 요청(바로가기 onedayitem74·everydaykit73 카드 '삭제', findandpick85 카드 '저품질난애들 삭제해'): 그 두 곳과 저품질로 멈춘 곳(GPAUSED) 카드는 바로가기에서 뺀다 */
     const LINK_HIDE = b => b.id === 'onedayitem74' || b.id === 'everydaykit73' || /저품질/.test(GPAUSED[b.id] || '');
-    $('links').innerHTML = ALL.filter(b => !GPAUSED[b.id] && !LINK_HIDE(b)).map(lcard).join('') +
-      `<div class="lcard" style="--tint:var(--t6);--key:var(--k6)"><div class="lt"><span class="itile">관</span><div>관리 화면<small>네이버 도구</small></div></div><div class="go"><a href="https://clipcreators.naver.com/web" target="_blank" rel="noopener">클립 크리에이터</a><a href="https://creator-advisor.naver.com" target="_blank" rel="noopener">크리에이터 어드바이저</a></div></div>` +
-      ALL.filter(b => GPAUSED[b.id] && !LINK_HIDE(b)).sort((a, b) => pRank(a.id) - pRank(b.id)).map(lcard).join('');
+    if ($('links')) $('links').innerHTML = `<a class="lnk" href="https://clipcreators.naver.com/web" target="_blank" rel="noopener">클립 크리에이터 ↗</a> <a class="lnk" href="https://creator-advisor.naver.com" target="_blank" rel="noopener">크리에이터 어드바이저 ↗</a>`;
     renderBench();
     /* 2026-11-12 'ui 통일·긴 글 접기': 블로그 12곳 목표를 늘어놓던 줄은 접는 줄 안으로 */
     $('pubNote').innerHTML = '<p class="foot">벽돌 하나 = 발행된 글 한 편 · 점선 = 하루 목표 합계 ' + qi('하루 목표 = ' + ALL.map(b => b.id + ' ' + b.goal).join(', ') + ' · 예약 글은 발행된 뒤에 잡혀요.') + '</p>';
