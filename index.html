@@ -1604,6 +1604,13 @@ textarea,.inp,.nsearch,.nwrite input,.prd-d input,.selw>select,.ktools .selw sel
 textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:focus-visible,.prd-d input:focus-visible,.selw>select:focus-visible,.ktools .selw select:focus-visible,#scgSel:focus-visible,#chgBlog:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
 .nwrite,.nmemo{background:var(--soft);border:0;border-radius:var(--r-card)}
 .nwrite input,.nwrite textarea,.nmemo textarea{background:var(--solid)}
+/* 2026-12-26 수정 요청: 답 기다리는 것 아코디언(--soft) 안의 버튼·입력 칸이 같은 색이라 영역이 안 보이던 문제 */
+.chg-ans textarea{background:var(--solid);border:1px solid var(--edge)}
+.chg-ans .sb,.chg-ans button.b,.chg-stale-in>.row button.b{background:var(--solid);border:1px solid var(--edge)}
+.chg-ans .sb:hover,.chg-ans button.b:hover,.chg-stale-in>.row button.b:hover{background:color-mix(in srgb,var(--ink) 5%,var(--solid));border-color:var(--edge)}
+.chg-ans .sb:disabled,.chg-ans button.b:disabled,.chg-stale-in>.row button.b:disabled{opacity:.55}
+.chg-ch .sb[aria-pressed="true"]{background:var(--accs);color:var(--acct);border-color:color-mix(in srgb,var(--acc) 35%,transparent);font-weight:700}
+.chg-ch .sb[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--acc) 14%,var(--accs));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 @media (min-width:701px){.kstarget{border:0;background:var(--soft)}}
 .prd{border:0;background:var(--soft)}
 .prd-d input{background:var(--solid)}
