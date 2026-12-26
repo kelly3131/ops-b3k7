@@ -1145,10 +1145,11 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .askbar .ask-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ytSum .yt-kv{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;gap:2px}
 #ytSum .yt-ksub{font-size:var(--fs-s);color:var(--muted);white-space:nowrap;margin-top:2px}
-.gcard2[data-ytid] .gh{align-items:flex-start;text-align:left;width:100%}
-.gcard2[data-ytid] .ghl{flex:1 1 auto;min-width:0;align-items:flex-start;text-align:left}
-.yt-ghr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;margin-left:auto;text-align:right}
-.yt-phone-ok{font-size:var(--fs-xs);font-weight:500;color:var(--ok);white-space:nowrap;padding:1px 7px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ok) 12%,var(--solid))}
+#ytCards .gcard2 .gh{align-items:flex-start;text-align:left;width:100%;gap:8px}
+#ytCards .gcard2 .gh .ghl{flex:1 1 auto;min-width:0;align-items:center;text-align:left}
+#ytCards .gcard2 .gh .ghr.yt-ghr{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;height:auto;max-width:none;gap:4px;flex:none;margin-left:auto;text-align:left}
+#ytCards .gcard2 .gh .ghr.yt-ghr .role,#ytCards .gcard2 .gh .ghr.yt-ghr .pausechip{margin:0;white-space:nowrap;text-align:left}
+.yt-phone-ok{display:inline-flex;align-items:center;font-size:var(--fs-xs);font-weight:500;color:var(--ok);white-space:nowrap;padding:2px 8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ok) 12%,var(--solid))}
 /* 2026-12-10 답 기다리는 것: 답 제출 칸(고민 메모 칸과 같은 모양) · 정리 후보 묶음 */
 .chg-ans{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--edge)}
 .chg-ans textarea{min-height:64px}
