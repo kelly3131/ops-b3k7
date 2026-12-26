@@ -1141,6 +1141,8 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .home-wkbar i{font-style:normal;margin-left:auto;color:var(--acct);font-weight:500;font-size:var(--fs-m);white-space:nowrap}
 .askbar span{color:var(--muted);font-size:var(--fs-m)}
 .askbar i{font-style:normal;margin-left:auto;color:var(--acct);font-weight:700;font-size:var(--fs-m)}
+.askbar .ask-arr{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:auto;color:var(--acct)}
+.askbar .ask-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 2026-12-10 답 기다리는 것: 답 제출 칸(고민 메모 칸과 같은 모양) · 정리 후보 묶음 */
 .chg-ans{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--edge)}
 .chg-ans textarea{min-height:64px}
@@ -2232,7 +2234,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
   </div>
   <div class="home-askrow" data-panel="home" data-sub="home:main">
     <button type="button" class="askbar" id="homeAsk" data-go="ins-ask" hidden></button>
-    <button type="button" class="askbar home-wkbar" id="homeWeekly" data-go="ins-weekly"><b>주간 보고</b><span>블로그 7곳 일주일 정리</span><i>보러 가기 →</i></button>
+    <button type="button" class="askbar home-wkbar" id="homeWeekly" data-go="ins-weekly"><b>주간 보고</b><span>블로그 7곳 일주일 정리</span><i class="ask-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></i></button>
   </div>
   <div data-panel="home" data-sub="home:main" style="display:grid;gap:18px">
     <div class="crumb" id="crumb" aria-label="블로그"></div>
@@ -6218,7 +6220,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (hb) {
       hb.dataset.empty = needTotal || stn ? '' : '1';
       hb.hidden = !(needTotal || stn) || curPanel !== 'home' || SUB_CUR.home !== 'main';
-      hb.innerHTML = `<b>답 기다리는 것 ${needOpen}개</b>${needIns ? `<span>분석 제안 ${needIns}개</span>` : ''}${stn ? `<span>정리 후보 ${stn}개</span>` : ''}<i>보러 가기 →</i>`;
+      hb.innerHTML = `<b>답 기다리는 것 ${needOpen}개</b>${needIns ? `<span>분석 제안 ${needIns}개</span>` : ''}${stn ? `<span>정리 후보 ${stn}개</span>` : ''}<i class="ask-arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></i>`;
     }
     const rowHtml = item => {
       if (item.kind === 'open') {
