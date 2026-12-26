@@ -2754,6 +2754,12 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   ];
   /* 벤치마킹(2026-10-23 사용자, 2026-12-15 SNS·세부 태그 필터 추가). sns: 네이버 블로그·유튜브 쇼츠·유튜브·스레드·인스타·틱톡·네이버 프리미엄·다음 콘텐츠뷰·워드프레스 등(생략 시 주소·태그로 자동 분류). took = 우리 규칙에 가져온 것, notes = 본 것 */
   const BENCH = [
+    /* 2026-12-26 사용자: 유튜브 쇼츠(@shindakoong) → 리틀리(litt.ly/da_koong_) → '착장 정보는 여기루' → curators.shop/da_koong_ 경로. 쇼핑커넥트·크리에이터샵 벤치마킹 */
+    {name:'신다쿵 (da_koong_) 크리에이터샵', url:'https://curators.shop/da_koong_', sns:'크리에이터샵', tags:['쇼핑커넥트','착장','유튜브 쇼츠','패션'], since:'2026-12-26',
+     notes:["사용자 12/26: 앞으로 유행할 것 같고 우리도 쇼츠에 집중하면서 이 방향으로 준비해 볼 만해 크리에이터샵 벤치마킹 탭을 새로 만들어 저장",
+            "[유입 경로] 유튜브 쇼츠(youtube.com/shorts/6p9MyTopVSs, '[한번쯤 이런 적 있잖아..?]🥵🥲', 28초, 12/03) → 채널(@shindakoong) 리틀리(litt.ly/da_koong_) → '착장 정보는 여기루𓂃♡' 버튼 → curators.shop/da_koong_ ('Archive of @da_koong_')",
+            "[참고] 실제 이동 주소는 네이버 크리에이터샵이 아니라 curators.shop(큐레이터스 샵)이며, 같은 리틀리 페이지에 쿠팡 파트너스 링크(link.coupang.com/a/…)와 인스타(@da_koong_)도 함께 연결됨"],
+     took:[]},
     /* 2026-12-26 파브 주간 분석(bench_week): 투데잇슈·곰이 검색어 상위에 반복 등장한 검증 블로그 2곳 */
     {name:'비교봄 (bigyobom)', url:'https://blog.naver.com/bigyobom/224526788659', tags:['투데잇슈','리빙·가전'], since:'2026-12-26',
      notes:["12/26 주간 bench_week에서 투데잇슈 리빙·가전 검색어 3회 상위 진입(하루 방문 1,362명)",
@@ -3227,11 +3233,12 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      notes:['네이버 추천검색어 "먼작귀 굿즈 구매 후기"에 뜬 클립', '같은 검색어의 다른 클립은 조회수 50 이하인데 이 클립만 5.2만(사용자가 10/31 본 숫자)'], took:[]},
   ];
   const benchCard = b => benchCardHtml(b, false);
-  const BENCH_SNS_ORDER = ['네이버 블로그', '유튜브 쇼츠', '유튜브', '스레드', '인스타', '틱톡', '네이버 프리미엄', '다음 콘텐츠뷰', '워드프레스', 'X', '기타'];
+  const BENCH_SNS_ORDER = ['네이버 블로그', '유튜브 쇼츠', '유튜브', '크리에이터샵', '스레드', '인스타', '틱톡', '네이버 프리미엄', '다음 콘텐츠뷰', '워드프레스', 'X', '기타'];
   const benchSnsOf = b => {
     if (b.sns) return b.sns;
     const u = String(b.url || '').toLowerCase();
     const t = Array.isArray(b.tags) ? b.tags : [];
+    if (/curators\.shop/.test(u) || t.includes('크리에이터샵')) return '크리에이터샵';
     if (/youtube\.com\/[^?#]*\/shorts\b|youtube\.com\/shorts\//.test(u) || t.includes('유튜브 쇼츠')) return '유튜브 쇼츠';
     if (/youtube\.com|youtu\.be/.test(u) || t.includes('유튜브')) return '유튜브';
     if (/threads\.(com|net)/.test(u) || t.includes('스레드')) return '스레드';
@@ -3246,6 +3253,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   };
   const benchSnsCls = s => s === '네이버 블로그' ? 'u-blog'
     : (s === '유튜브 쇼츠' || s === '유튜브') ? 'u-yt'
+    : s === '크리에이터샵' ? 'u-reels'
     : s === '스레드' ? 'u-threads'
     : s === '인스타' ? 'u-ig'
     : s === '틱톡' ? 'u-tt'
