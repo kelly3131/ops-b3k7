@@ -2334,7 +2334,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <div class="tabs" id="postsSub" role="tablist" aria-label="글별 조회 보기">
       <button class="tab" role="tab" type="button" aria-selected="true" data-psub="views">글별 조회수</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-psub="miss">게시글 누락 체크</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-psub="idx">글 등록 추적</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-psub="pop">블로그별 인기 글</button>
     </div>
     <section class="wide" aria-labelledby="s-posts" data-psubp="views">
@@ -2383,33 +2382,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       </details>
       <h3>글 목록</h3>
       <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
-    </section>
-    <!-- 2026-12-26 사용자 "글 등록할 때마다 추적을 하는 페이지를 만들어 줘": 발행 후 네이버 검색 첫 노출까지 걸린 시간 추적 -->
-    <section class="wide" aria-labelledby="s-idx" id="idxSec" data-psubp="idx" hidden>
-      <div class="wh"><h2 id="s-idx">글 등록 추적<span class="qi" tabindex="0" role="button" aria-label="추적 기준 보기" data-tipel="idxGuide">?</span></h2><span class="muted" id="idxWhen"></span></div>
-      <template id="idxGuide">
-        <b>글 등록 추적 읽는 법</b>
-        <dl class="miss-guide">
-          <dt><span class="pill ok">정상</span></dt><dd>발행 후 60분 안에 제목 검색에 노출됐어요</dd>
-          <dt><span class="pill warn">1시간 초과</span></dt><dd>60분~120분 사이에 처음 노출됐어요 (주의 신호)</dd>
-          <dt><span class="pill bad">2시간 초과</span></dt><dd>120분 넘게 걸려 노출됐어요 (방어 고려)</dd>
-          <dt><span class="pill">색인 중</span></dt><dd>아직 첫 노출 전이에요. 30분 간격으로 우선 확인해요</dd>
-          <dt><span class="muted sm">측정 전</span></dt><dd>추적 기능을 켜기 전에 이미 검사하던 글이에요</dd>
-        </dl>
-        <p><b>기록 방법</b> 매시간 도는 누락 체크 회차가 새 글을 맨 먼저 확인해 발행 시각과 첫 노출 시각의 차이(분)를 적어요.</p>
-      </template>
-      <div class="miss-ctrl">
-        <span class="selw"><select id="idxSel" aria-label="블로그 고르기"></select></span>
-        <div class="miss-segs">
-          <div class="seg" id="idxD" role="group" aria-label="기간"><button type="button" data-id="7" aria-pressed="true">최근 7일</button><button type="button" data-id="30" aria-pressed="false">최근 30일</button></div>
-          <div class="seg" id="idxF" role="group" aria-label="보기"><button type="button" data-if="all" aria-pressed="true">전체</button><button type="button" data-if="slow" aria-pressed="false">1시간 초과</button><button type="button" data-if="wait" aria-pressed="false">색인 중</button></div>
-        </div>
-      </div>
-      <div class="miss-sum"><span class="lead num" id="idxSum"></span></div>
-      <div class="tw" id="idxBlogSum"></div>
-      <h3>글별 등록 시간</h3>
-      <div class="tw" id="idxBox"><div class="empty">아직 추적 기록이 없어요.</div></div>
-      <p class="foot">걸린 시간 = RSS 발행 시각부터 네이버 블로그 탭 제목 검색에 처음 잡힌 시각까지의 차이(분) · 이전 기록은 소급 계산하지 않고 새로 발행되는 글부터 자동 측정해요</p>
     </section>
   </div>
 
@@ -2486,12 +2458,14 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <!-- 2026-12-10 메뉴 정리: 탭 8개를 4묶음으로. 묶음을 누르면 그 안의 탭만 아래 줄에 보인다(js/40 SC_GRP) -->
     <div class="tabs" id="scGrp" role="tablist" aria-label="쇼핑 수익 묶음">
       <button class="tab" role="tab" type="button" aria-selected="true" data-scgrp="list">글별 노출·조회</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-scgrp="idx">글 등록 추적</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-scgrp="earn">수익</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-scgrp="review">리뷰 글</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-scgrp="more">더 보기</button>
     </div>
     <div class="tabs sub2" id="scSub" role="tablist" aria-label="쇼커 보기">
       <button class="tab" role="tab" aria-selected="true" data-scsub="list">글별 노출과 조회수</button>
+      <button class="tab" role="tab" aria-selected="false" data-scsub="idx">글 등록 추적</button>
       <!-- 2026-11-16 사용자 "'글별노출과 조회수' 탭 옆에 '노출과매출' 탭을 만들어서, 통검노출 대비 쇼커 수익 … 그래프로": 38-expo.js -->
       <button class="tab" role="tab" aria-selected="false" data-scsub="expo">노출과매출</button>
       <!-- 2026-11-11 사용자 "'글별 노출과 조회수'옆에 탭하나 만들어서 쇼커에 있는 그래프 표현해줘. 전체 평균과 계정별그래프. 선택은 셀렉트박스로" --> <!-- 2026-11-17 사용자 댓글 '노출과매출 탭 옆에 그래프 탭 놔줘' -->
@@ -2507,6 +2481,33 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <button class="tab" role="tab" aria-selected="false" data-scsub="pos">노출 위치별 조회수</button>
       <button class="tab inactive" role="tab" aria-selected="false" data-scsub="links" title="현재 미사용">링크 창고</button>
     </div>
+    <!-- 2026-12-26 사용자 "쇼핑 수익 탭에 글별 노출·조회 탭 옆에다가 만들어": 발행 후 네이버 제목 따옴표 검색 첫 노출까지 걸린 시간 추적 -->
+    <section class="wide" aria-labelledby="s-idx" id="idxSec" data-scsubp="idx" hidden>
+      <div class="wh"><h2 id="s-idx">글 등록 추적<span class="qi" tabindex="0" role="button" aria-label="추적 기준 보기" data-tipel="idxGuide">?</span></h2><span class="muted" id="idxWhen"></span></div>
+      <template id="idxGuide">
+        <b>글 등록 추적 읽는 법</b>
+        <dl class="miss-guide">
+          <dt><span class="pill ok">정상</span></dt><dd>발행 후 60분 안에 제목 따옴표 검색("제목")에 노출됐어요</dd>
+          <dt><span class="pill warn">1시간 초과</span></dt><dd>60분~120분 사이에 처음 노출됐어요 (저품질 전단계 주의)</dd>
+          <dt><span class="pill bad">2시간 초과</span></dt><dd>120분 넘게 걸려 노출됐어요 (쇼핑 글 중단·일반 글 전환 고려)</dd>
+          <dt><span class="pill">색인 중</span></dt><dd>아직 첫 노출 전이에요. 10분 간격으로 자동 확인해요</dd>
+          <dt><span class="muted sm">측정 전</span></dt><dd>추적 기능을 켜기 전에 이미 검사하던 글이에요</dd>
+        </dl>
+        <p><b>기록 방법</b> AI 없이 파이썬 스크립트가 10분마다 7개 블로그 RSS를 확인해 예약 발행된 새 글이 뜨면 바로 제목 따옴표 검색("제목")으로 첫 노출 시각을 적어요.</p>
+      </template>
+      <div class="miss-ctrl">
+        <span class="selw"><select id="idxSel" aria-label="블로그 고르기"></select></span>
+        <div class="miss-segs">
+          <div class="seg" id="idxD" role="group" aria-label="기간"><button type="button" data-id="7" aria-pressed="true">최근 7일</button><button type="button" data-id="30" aria-pressed="false">최근 30일</button></div>
+          <div class="seg" id="idxF" role="group" aria-label="보기"><button type="button" data-if="all" aria-pressed="true">전체</button><button type="button" data-if="slow" aria-pressed="false">1시간 초과</button><button type="button" data-if="wait" aria-pressed="false">색인 중</button></div>
+        </div>
+      </div>
+      <div class="miss-sum"><span class="lead num" id="idxSum"></span></div>
+      <div class="tw" id="idxBlogSum"></div>
+      <h3>글별 등록 시간</h3>
+      <div class="tw" id="idxBox"><div class="empty">아직 추적 기록이 없어요.</div></div>
+      <p class="foot">걸린 시간 = RSS 발행 시각부터 네이버 블로그 탭 제목 따옴표 검색("제목")에 처음 잡힌 시각까지의 차이(분) · 10분마다 자동 확인해요</p>
+    </section>
     <!-- 2026-11-08 사용자 "신규블로그용 쇼핑커넥트 발급은 its_real_no1, samjungli에서30개, 20개씩 …", "운영판에도 리스트 만들어놔. 나도 보게". shoplinks/all = shop_stock.py board -->
     <section class="wide" aria-labelledby="s-sclinks" data-scsubp="links" hidden>
       <div class="wh"><h2 id="s-sclinks">쇼핑커넥트 링크 창고</h2><span class="muted" id="linksWhen"></span></div>
@@ -5750,7 +5751,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   window.addEventListener('resize', () => { clearTimeout(exRT); exRT = setTimeout(renderExpo, 200); });
   /* 쇼커 안쪽 탭(2026-10-19 사용자: 세 섹션을 탭으로) */
   /* 2026-12-10 메뉴 정리: 탭 8개를 4묶음으로(글별 노출·조회 · 수익 · 리뷰 글 · 더 보기). 묶음 줄(#scGrp) 아래에는 그 묶음의 탭만, 탭이 하나뿐이면 아랫줄을 숨긴다 */
-  const SC_GRP = {list: 'list', expo: 'earn', graph: 'earn', sold: 'earn', review: 'review', cond: 'more', pos: 'more', links: 'more'};
+  const SC_GRP = {list: 'list', idx: 'idx', expo: 'earn', graph: 'earn', sold: 'earn', review: 'review', cond: 'more', pos: 'more', links: 'more'};
   const scGLast = {};
   function showScsub(k){
     const g = SC_GRP[k] || 'list'; scGLast[g] = k;
@@ -5765,7 +5766,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   $('scGrp').addEventListener('click', e => { const b = e.target.closest('[data-scgrp]'); if (!b) return; const g = b.dataset.scgrp;
     const t = document.querySelector('[data-scsub="' + (scGLast[g] || Object.keys(SC_GRP).find(k => SC_GRP[k] === g)) + '"]'); if (t) t.click(); });
   { let k9 = null; try { k9 = localStorage.getItem('board.scsub'); } catch (e) {} showScsub('list'); try { if (k9) localStorage.setItem('board.scsub', k9); } catch (e) {} }
-  try { const k0 = localStorage.getItem('board.scsub'); if (k0 === 'expo') { showScsub(k0); setTimeout(renderExpo, 0); } if (k0 === 'earn') showScsub('graph'); /* 2026-11-16 '30일 수익' 탭을 그래프 탭에 합침 */ if (k0 === 'sold' || k0 === 'pos' || k0 === 'links' || k0 === 'graph' || k0 === 'cond' || k0 === 'review') showScsub(k0); } catch (e) {}
+  try { const k0 = localStorage.getItem('board.scsub'); if (k0 === 'expo') { showScsub(k0); setTimeout(renderExpo, 0); } if (k0 === 'earn') showScsub('graph'); /* 2026-11-16 '30일 수익' 탭을 그래프 탭에 합침 */ if (k0 === 'idx' || k0 === 'sold' || k0 === 'pos' || k0 === 'links' || k0 === 'graph' || k0 === 'cond' || k0 === 'review') showScsub(k0); } catch (e) {}
   const scgSet = v => { scgBlog = v; try { localStorage.setItem('board.scgblog', v); } catch (er) {} renderScGraph(); };
   $('scgSel').addEventListener('change', e => scgSet(e.target.value));
   prdInit('scg', 'scgPrd', () => renderScGraph());
@@ -6034,7 +6035,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     try { localStorage.setItem('board.psub', k); } catch (e) {}
   }
   $('postsSub').addEventListener('click', e => { const b = e.target.closest('[data-psub]'); if (b) showPsub(b.dataset.psub); });
-  try { const k = localStorage.getItem('board.psub'); if (k === 'miss' || k === 'idx' || k === 'pop') showPsub(k); } catch (e) {}
+  try { const k = localStorage.getItem('board.psub'); if (k === 'miss' || k === 'pop') showPsub(k); } catch (e) {}
   $('missF').addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (!b) return; missF = b.dataset.mf; renderMiss(); });
   $('missSel').addEventListener('change', e => { MISS_B = e.target.value; try { localStorage.setItem('board.missb', MISS_B); } catch (err) {} renderMiss(); });
   $('missD').addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (!b) return; MISS_D = +b.dataset.md; try { localStorage.setItem('board.missd', MISS_D); } catch (err) {} renderMiss(); });
