@@ -1275,7 +1275,10 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .wk-title{flex:1 1 auto;min-width:0;font-size:var(--fs-base);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk-date{flex:none;font-size:var(--fs-m);white-space:nowrap}
 .wk-arrow{flex:none;font-size:18px;line-height:1}
-.wk-detail{background:var(--solid);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 20px;display:grid;gap:12px}
+.wk-detail{background:var(--solid);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 20px;display:grid;gap:12px;width:100%;min-width:0}
+.wk-detail .md{max-width:none;width:100%;min-width:0}
+.wk-meta-list{display:grid;gap:6px}
+.wk-detail .docmeta .path{word-break:break-all}
 .wk-detail-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .wk-nav{margin-left:auto;display:flex;gap:6px}
 .wk-detail-bar .sb:disabled{opacity:.4;cursor:default}
@@ -7002,12 +7005,24 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       + `<button type="button" data-wkfilter="weekly_trend" aria-pressed="${WK_FILTER === 'weekly_trend'}">주간 추세 ${trendCnt}</button>`
       + `</div>`;
 
+    const WK_VIDS = {
+      '2026-12-26': [
+        ['소개판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261226_소개/final.mp4'],
+        ['라디오판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261226_라디오/final.mp4'],
+      ],
+      '2026-12-19': [
+        ['소개판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261219_소개_쪼단장풍/final.mp4'],
+        ['라디오판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261219_라디오/final.mp4'],
+      ],
+    };
     if (WK_SEL) {
       const idx = filtered.findIndex(x => x.uid === WK_SEL);
       const item = idx >= 0 ? filtered[idx] : allItems.find(x => x.uid === WK_SEL);
       if (item) {
         const prevItem = idx >= 0 && idx + 1 < filtered.length ? filtered[idx + 1] : null;
         const nextItem = idx > 0 ? filtered[idx - 1] : null;
+        const vids = WK_VIDS[item.date] || [];
+        const vidHtml = vids.map(([lbl, vp]) => `<div class="docmeta"><span>${esc(lbl)}</span><span class="path">${esc(vp)}</span><button class="sb" type="button" data-copy>위치 복사</button><span class="saved" data-copymsg></span></div>`).join('');
         box.innerHTML = tabs
           + `<div class="wk-detail">`
           + `<div class="wk-detail-bar">`
@@ -7018,7 +7033,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
           + `<button class="sb" type="button" data-wkopen="${nextItem ? esc(nextItem.uid) : ''}" ${nextItem ? '' : 'disabled'}>‹ 다음 주</button>`
           + `<button class="sb" type="button" data-wkopen="${prevItem ? esc(prevItem.uid) : ''}" ${prevItem ? '' : 'disabled'}>이전 주 ›</button>`
           + `</span></div>`
-          + `<div class="docmeta"><span>파일 위치</span><span class="path">${esc(item.path)}</span><button class="sb" type="button" data-copy>위치 복사</button><span class="saved" data-copymsg></span></div>`
+          + `<div class="wk-meta-list"><div class="docmeta"><span>파일 위치</span><span class="path">${esc(item.path)}</span><button class="sb" type="button" data-copy>위치 복사</button><span class="saved" data-copymsg></span></div>${vidHtml}</div>`
           + `<article class="md">${mdToHtml(item.md)}</article>`
           + `</div>`;
         return;
@@ -8555,9 +8570,10 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const tab = e.target.closest('[data-doc]');
     if (tab) { curDoc = tab.dataset.doc; try { localStorage.setItem('board.doc', curDoc); } catch (err) {} renderDocs(); return; }
     if (e.target.closest('[data-copy]')) {
-      const row = e.target.closest('.vabody'), pe = row.querySelector('.path'), msg = row.querySelector('[data-copymsg]'), p = pe.textContent;
-      try { await navigator.clipboard.writeText(p); msg.textContent = '복사했어요'; }
-      catch (err) { const r = document.createRange(); r.selectNodeContents(pe); const s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '선택해 두었어요. ⌘C로 복사하세요'; }
+      const row = e.target.closest('.docmeta') || e.target.closest('.vabody'), pe = row && row.querySelector('.path'), msg = row && row.querySelector('[data-copymsg]'), p = pe ? pe.textContent : '';
+      if (!p) return;
+      try { await navigator.clipboard.writeText(p); if (msg) msg.textContent = '복사했어요'; }
+      catch (err) { const r = document.createRange(); r.selectNodeContents(pe); const s = getSelection(); s.removeAllRanges(); s.addRange(r); if (msg) msg.textContent = '선택해 두었어요. ⌘C로 복사하세요'; }
       return;
     }
     const btn = e.target.closest('button'); if (!btn || !db) return;
