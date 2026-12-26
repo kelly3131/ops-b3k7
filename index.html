@@ -2064,6 +2064,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <div class="tabs" id="postsSub" role="tablist" aria-label="글별 조회 보기">
       <button class="tab" role="tab" type="button" aria-selected="true" data-psub="views">글별 조회수</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-psub="miss">게시글 누락 체크</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-psub="idx">글 등록 추적</button>
       <button class="tab" role="tab" type="button" aria-selected="false" data-psub="pop">블로그별 인기 글</button>
     </div>
     <section class="wide" aria-labelledby="s-posts" data-psubp="views">
@@ -2112,6 +2113,33 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       </details>
       <h3>글 목록</h3>
       <div class="tw" id="missBox"><div class="empty">아직 확인한 기록이 없어요.</div></div>
+    </section>
+    <!-- 2026-12-26 사용자 "글 등록할 때마다 추적을 하는 페이지를 만들어 줘": 발행 후 네이버 검색 첫 노출까지 걸린 시간 추적 -->
+    <section class="wide" aria-labelledby="s-idx" id="idxSec" data-psubp="idx" hidden>
+      <div class="wh"><h2 id="s-idx">글 등록 추적<span class="qi" tabindex="0" role="button" aria-label="추적 기준 보기" data-tipel="idxGuide">?</span></h2><span class="muted" id="idxWhen"></span></div>
+      <template id="idxGuide">
+        <b>글 등록 추적 읽는 법</b>
+        <dl class="miss-guide">
+          <dt><span class="pill ok">정상</span></dt><dd>발행 후 60분 안에 제목 검색에 노출됐어요</dd>
+          <dt><span class="pill warn">1시간 초과</span></dt><dd>60분~120분 사이에 처음 노출됐어요 (주의 신호)</dd>
+          <dt><span class="pill bad">2시간 초과</span></dt><dd>120분 넘게 걸려 노출됐어요 (방어 고려)</dd>
+          <dt><span class="pill">색인 중</span></dt><dd>아직 첫 노출 전이에요. 30분 간격으로 우선 확인해요</dd>
+          <dt><span class="muted sm">측정 전</span></dt><dd>추적 기능을 켜기 전에 이미 검사하던 글이에요</dd>
+        </dl>
+        <p><b>기록 방법</b> 매시간 도는 누락 체크 회차가 새 글을 맨 먼저 확인해 발행 시각과 첫 노출 시각의 차이(분)를 적어요.</p>
+      </template>
+      <div class="miss-ctrl">
+        <span class="selw"><select id="idxSel" aria-label="블로그 고르기"></select></span>
+        <div class="miss-segs">
+          <div class="seg" id="idxD" role="group" aria-label="기간"><button type="button" data-id="7" aria-pressed="true">최근 7일</button><button type="button" data-id="30" aria-pressed="false">최근 30일</button></div>
+          <div class="seg" id="idxF" role="group" aria-label="보기"><button type="button" data-if="all" aria-pressed="true">전체</button><button type="button" data-if="slow" aria-pressed="false">1시간 초과</button><button type="button" data-if="wait" aria-pressed="false">색인 중</button></div>
+        </div>
+      </div>
+      <div class="miss-sum"><span class="lead num" id="idxSum"></span></div>
+      <div class="tw" id="idxBlogSum"></div>
+      <h3>글별 등록 시간</h3>
+      <div class="tw" id="idxBox"><div class="empty">아직 추적 기록이 없어요.</div></div>
+      <p class="foot">걸린 시간 = RSS 발행 시각부터 네이버 블로그 탭 제목 검색에 처음 잡힌 시각까지의 차이(분) · 이전 기록은 소급 계산하지 않고 새로 발행되는 글부터 자동 측정해요</p>
     </section>
   </div>
 
@@ -5141,7 +5169,9 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      missing/all = {updated:"12/10 16:10", day:"2026-12-10", blogs:[{id, name, at, posts:[{d:"12.09", date:"2026-12-09", title, url, st:"노출"|"누락"|"색인 전"|"같은 제목 중복", chk:"2026-12-10"(마지막으로 검색한 날),
        since(누락일 때, 처음 누락으로 잡힌 날), missed·back(누락이었다가 다시 보인 글: 누락 잡힌 날·다시 보인 날)}]}]} */
   let MISS = null, missF = 'all', MISS_B = 'all', MISS_D = 7;
+  let IDX_B = 'all', IDX_D = 7, idxF = 'all';
   try { const v = localStorage.getItem('board.missb'); if (v) MISS_B = v; const n = +localStorage.getItem('board.missd'); if (n === 7 || n === 30) MISS_D = n; } catch (e) {}
+  try { const v = localStorage.getItem('board.idxb'); if (v) IDX_B = v; const n = +localStorage.getItem('board.idxd'); if (n === 7 || n === 30) IDX_D = n; } catch (e) {}
   /* 날짜별 누락과 회복(2026-12-23 사용자 "놓치는날 없게", "이걸 봐야 암묵적인 블로그지수가 오르는지 가늠할수있어"). MISS.days = post_missing.py days.json:
      [{d, at, used, runs, left(그날 못 본 글), est(12/23 전, 장부에 남은 날짜로 어림), blogs:{id:{n(확인하는 글), miss(누락 중), push(밀림 중. 없는 날은 miss가 둘을 합친 수), new(그날 새 누락), back(그날 회복)}}}]. 기록이 없는 날은 '확인 못 함'으로 드러낸다 */
   function renderMissDays(blogs, from){
@@ -5216,6 +5246,96 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행</th><th>블로그</th><th>제목</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`
       : `<div class="empty">${missF === 'all' ? '그 기간에 확인한 글이 없어요.' : missF === 'push' ? '그 기간에 밀린 글이 없어요.' : '그 기간에 누락된 글이 없어요.'}</div>`;
   }
+  /* 글 등록 추적(2026-12-26 사용자 "글 등록할 때마다 추적을 하는 페이지를 만들어 줘"):
+     새 글 발행 시각(pub_ts / pub_at)부터 네이버 블로그 탭 제목 검색 첫 노출 시각(first_seen_ts)까지 걸린 시간(idx_min)을 표로 보여 준다. */
+  function fmtDur(m){
+    if (m == null || isNaN(m)) return '–';
+    m = Math.max(0, Math.round(m));
+    return m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`;
+  }
+  function fmtTs(ts){
+    if (!ts) return '';
+    const d = new Date(ts * 1000), p = n => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function renderIdx(){
+    const box = $('idxBox'); if (!box) return;
+    const blogs = (MISS && MISS.blogs) || [];
+    const sel = $('idxSel');
+    const opts = '<option value="all">전체</option>' + blogs.map(b => `<option value="${esc(b.id)}">${esc(b.name || b.id)} (${esc(b.id)})</option>`).join('');
+    if (sel.dataset.o !== opts) { sel.innerHTML = opts; sel.dataset.o = opts; }
+    if (IDX_B !== 'all' && !blogs.some(b => b.id === IDX_B)) IDX_B = 'all';
+    sel.value = IDX_B;
+    document.querySelectorAll('#idxD [data-id]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.id === IDX_D));
+    document.querySelectorAll('#idxF [data-if]').forEach(b => b.setAttribute('aria-pressed', b.dataset.if === idxF));
+    if (!blogs.length) { $('idxWhen').textContent = ''; $('idxSum').textContent = ''; const sb = $('idxBlogSum'); if (sb) sb.innerHTML = ''; box.innerHTML = '<div class="empty">아직 추적 기록이 없어요.</div>'; return; }
+    const pad = n => String(n).padStart(2, '0'), iso = t => `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+    const dOf = p => p.date || (/^\d\d\.\d\d$/.test(p.d || '') ? `${(MISS.day || iso(new Date())).slice(0, 4)}-${p.d.replace('.', '-')}` : '');
+    const all = [];
+    blogs.forEach(b => (b.posts || []).forEach(p => all.push({...p, date: dOf(p), bid: b.id, bname: b.name || b.id})));
+    const last = MISS.day || all.map(p => p.date).sort().pop() || iso(new Date());
+    const t = new Date(last + 'T00:00:00'); t.setDate(t.getDate() - (IDX_D - 1)); const from = iso(t);
+    const inW = d => !!d && String(d).slice(0, 10) >= from && String(d).slice(0, 10) <= last;
+    const nowSec = Date.now() / 1000;
+    const kind = p => {
+      if (p.idx_min != null) return p.idx_min > 120 ? 'bad' : p.idx_min > 60 ? 'warn' : 'ok';
+      if (p.first_chk_ts && !p.first_seen_ts) return 'wait';
+      return 'pre';
+    };
+    const inP = all.filter(p => (IDX_B === 'all' || p.bid === IDX_B) && (inW(p.date) || kind(p) === 'wait'))
+      .sort((a, b) => (b.pub_ts || 0) - (a.pub_ts || 0) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    const measured = inP.filter(p => p.idx_min != null);
+    const okN = measured.filter(p => p.idx_min <= 60).length;
+    const warnN = measured.filter(p => p.idx_min > 60 && p.idx_min <= 120).length;
+    const badN = measured.filter(p => p.idx_min > 120).length;
+    const waitN = inP.filter(p => kind(p) === 'wait').length;
+    const avgMin = measured.length ? Math.round(measured.reduce((s, p) => s + p.idx_min, 0) / measured.length) : null;
+    $('idxWhen').textContent = `${ymd(from)} ~ ${ymd(last)}` + (MISS.updated ? ` · ${MISS.updated} 확인` : '');
+    $('idxSum').innerHTML = `측정된 글 ${measured.length}편 · <span style="color:var(--ok);font-weight:500">정상 ${okN}</span> · <span style="color:var(--warn);font-weight:500">1시간 초과 ${warnN}</span> · <span style="color:var(--bad);font-weight:500">2시간 초과 ${badN}</span> · 색인 중 ${waitN}편` + (avgMin != null ? ` · 평균 ${fmtDur(avgMin)}` : '');
+    const sb = $('idxBlogSum');
+    if (sb) {
+      const bRows = blogs.filter(b => IDX_B === 'all' || b.id === IDX_B).map(b => {
+        const bp = all.filter(p => p.bid === b.id && (inW(p.date) || kind(p) === 'wait'));
+        const bm = bp.filter(p => p.idx_min != null);
+        const bw = bm.filter(p => p.idx_min > 60).length;
+        const bwait = bp.filter(p => kind(p) === 'wait').length;
+        const bavg = bm.length ? Math.round(bm.reduce((s, p) => s + p.idx_min, 0) / bm.length) : null;
+        return `<tr><td>${bIcon(b.id, b.name)}</td><td class="num">${bm.length}편</td><td class="num">${bavg != null ? fmtDur(bavg) : '–'}</td><td class="num">${bw ? `<span class="pill ${bm.some(p => p.idx_min > 120) ? 'bad' : 'warn'}">${bw}편</span>` : '0'}</td><td class="num">${bwait ? `<span class="pill">${bwait}편</span>` : '0'}</td></tr>`;
+      }).join('');
+      sb.innerHTML = `<table class="mtbl"><thead><tr><th>블로그</th><th>측정 글</th><th>평균 노출</th><th>1시간 초과</th><th>색인 중</th></tr></thead><tbody>${bRows}</tbody></table>`;
+    }
+    const logTip = p => {
+      const lines = [];
+      if (p.pub_ts) lines.push(`${fmtTs(p.pub_ts)} 발행`);
+      (p.idx_checks || []).forEach(([ts, em, found]) => lines.push(`${fmtTs(ts)} ${found ? '노출 확인' : '안 보임'} (${fmtDur(em)})`));
+      return lines.length ? qi(lines.join('\n')) : '';
+    };
+    const stCell = p => {
+      const k = kind(p);
+      if (k === 'ok') return `<span class="pill ok">정상</span>${logTip(p)}`;
+      if (k === 'warn') return `<span class="pill warn">1시간 초과</span>${logTip(p)}`;
+      if (k === 'bad') return `<span class="pill bad">2시간 초과</span>${logTip(p)}`;
+      if (k === 'wait') {
+        const el = p.pub_ts ? Math.max(0, Math.round((nowSec - p.pub_ts) / 60)) : null;
+        return `<span class="pill num">색인 중${el != null ? ' · ' + esc(fmtDur(el)) + '째' : ''}</span>${logTip(p)}`;
+      }
+      return `<span class="muted sm">측정 전</span>`;
+    };
+    const rows = inP.filter(p => {
+      const k = kind(p);
+      return idxF === 'all' || (idxF === 'slow' && (k === 'warn' || k === 'bad')) || (idxF === 'wait' && k === 'wait');
+    });
+    const tr = p => {
+      const ok = /^https?:\/\//.test(String(p.url || ''));
+      const pubTxt = p.pub_ts ? fmtTs(p.pub_ts) : (p.d || '');
+      const seenTxt = p.first_seen_ts ? fmtTs(p.first_seen_ts) : '–';
+      const durTxt = p.idx_min != null ? fmtDur(p.idx_min) : (kind(p) === 'wait' && p.pub_ts ? fmtDur((nowSec - p.pub_ts) / 60) : '–');
+      const kTag = p.shop ? '<span class="pill sm">상품</span>' : '<span class="muted sm">일반</span>';
+      return `<tr><td class="num nw muted">${esc(pubTxt)}</td><td>${bIcon(p.bid, p.bname)}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}</td><td class="nw">${kTag}</td><td class="num nw">${esc(seenTxt)}</td><td class="num nw">${esc(durTxt)}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent('"' + (p.title || '').replace(/["“”]/g, ' ') + '"')}" target="_blank" rel="noopener">따옴표 검색</a></td></tr>`;
+    };
+    box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행 시각</th><th>블로그</th><th>제목</th><th>구분</th><th>첫 노출</th><th>걸린 시간</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(tr).join('')}</tbody></table>`
+      : `<div class="empty">${idxF === 'all' ? '그 기간에 글이 없어요.' : idxF === 'slow' ? '1시간 초과로 측정된 글이 아직 없어요.' : '지금 색인 중인 글이 없어요.'}</div>`;
+  }
   const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
   const stLast = {};
   function showStsub(k){
@@ -5240,11 +5360,15 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     try { localStorage.setItem('board.psub', k); } catch (e) {}
   }
   $('postsSub').addEventListener('click', e => { const b = e.target.closest('[data-psub]'); if (b) showPsub(b.dataset.psub); });
-  try { const k = localStorage.getItem('board.psub'); if (k === 'miss' || k === 'pop') showPsub(k); } catch (e) {}
+  try { const k = localStorage.getItem('board.psub'); if (k === 'miss' || k === 'idx' || k === 'pop') showPsub(k); } catch (e) {}
   $('missF').addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (!b) return; missF = b.dataset.mf; renderMiss(); });
   $('missSel').addEventListener('change', e => { MISS_B = e.target.value; try { localStorage.setItem('board.missb', MISS_B); } catch (err) {} renderMiss(); });
   $('missD').addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (!b) return; MISS_D = +b.dataset.md; try { localStorage.setItem('board.missd', MISS_D); } catch (err) {} renderMiss(); });
+  $('idxF').addEventListener('click', e => { const b = e.target.closest('[data-if]'); if (!b) return; idxF = b.dataset.if; renderIdx(); });
+  $('idxSel').addEventListener('change', e => { IDX_B = e.target.value; try { localStorage.setItem('board.idxb', IDX_B); } catch (err) {} renderIdx(); });
+  $('idxD').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; IDX_D = +b.dataset.id; try { localStorage.setItem('board.idxd', IDX_D); } catch (err) {} renderIdx(); });
   renderMiss();
+  renderIdx();
 
   let KW = [], KWU = '';
   const kwn = v => (v === null || v === undefined) ? '-' : Number(v).toLocaleString('ko-KR');
@@ -7560,7 +7684,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     db.collection('answers').onSnapshot(s => { CHG_ANS = {}; s.docs.forEach(d => { CHG_ANS[d.id] = d.data(); }); renderChanges(); });
     db.collection('guides').onSnapshot(s => { GUIDES = s.docs.map(d => ({id:d.id, ...d.data()})); renderGuides(); });
     db.collection('notices').onSnapshot(s => { NOTICES = s.docs.map(d => ({id:d.id, ...d.data()})); renderNotices(); });
-    db.collection('missing').onSnapshot(s => { MISS = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderMiss(); });
+    db.collection('missing').onSnapshot(s => { MISS = s.docs.map(d => ({id:d.id, ...d.data()})).find(d => d.id === 'all') || null; renderMiss(); renderIdx(); });
     /* 2026-12-11 배우기 > 고니카페(goni_cafe_export.py) */
     db.collection('gonicafe').onSnapshot(s => { GONI = s.docs.map(d => d.data()).find(d => d && d.menus) || null; renderGoni(); });
     db.collection('snslearn').onSnapshot(s => vacodeCatalog.load(s.docs.find(d => d.id === 'all')?.data()));
