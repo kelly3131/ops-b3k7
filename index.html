@@ -1988,7 +1988,8 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 
   <!-- 2026-12-10 메뉴 정리: '오늘' = 현황판 + 예약(옛 대메뉴 '예약'). 안쪽 탭은 data-subgo="<메뉴>:<탭>" ↔ data-sub (js/42 showSub) -->
   <div class="tabs" data-panel="home" data-subbar="home" role="tablist" aria-label="오늘 보기">
-    <button class="tab" role="tab" type="button" aria-selected="true" data-subgo="home:main">현황판</button>
+    <button class="tab" role="tab" type="button" aria-selected="true" data-subgo="home:main">블로그</button>
+    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:yt">유튜브</button>
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:rsv">예약<span class="cnt num" id="navNb" hidden></span></button>
   </div>
   <button type="button" class="askbar" id="homeAsk" data-panel="home" data-sub="home:main" data-go="reply" hidden></button>
@@ -2040,6 +2041,17 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <section class="wide" aria-labelledby="s-links">
       <div class="wh"><h2 id="s-links">바로가기</h2><span class="muted">실적·수익은 그 계정으로 로그인돼 있어야 열려요</span></div>
       <div class="lgrid" id="links"></div>
+    </section>
+  </div>
+
+  <!-- 2026-12-26 사용자 요청: 오늘 메뉴 아래 블로그 | 유튜브 | 예약 탭 구성. 블로그별 목표 카드와 같은 모양(.ggrid/.gcard2) -->
+  <div data-panel="home" data-sub="home:yt" hidden style="display:grid;gap:18px">
+    <div class="kpis" id="ytSum"><div class="empty">유튜브 현황을 불러오는 중이에요.</div></div>
+    <section class="wide flat" aria-labelledby="s-yt">
+      <div class="ghead"><div class="row"><h2 id="s-yt">유튜브 채널별 현황</h2><span class="muted" id="ytNote" style="font-size:var(--fs-m)"></span></div>
+        <div class="row"><button class="sb dark" type="button" data-go="coupang">쿠파스 · 머닝링크</button><button class="sb" id="ytAllTog" type="button">전체 접기</button></div></div>
+      <div class="ggrid" id="ytCards"></div>
+      <div class="fnote"><p class="foot">채널·구독자·조회수는 옵시디언 <code>Youtube_upload/메인보드.md</code> 기준(2026.12.23~26) · 코코 쿠팡 클릭·주문은 수집된 최신 쿠파스 자료가 있으면 자동으로 바뀌어요.</p></div>
     </section>
   </div>
 
@@ -4308,6 +4320,262 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     try { localStorage.setItem('board3.cprange', cpRange); } catch (er) {}
     renderCoupang();
   });
+  /* 2026-12-26 사용자 요청: 오늘 > 유튜브 서브탭 — 블로그별 목표(.ggrid/.gcard2)와 같은 카드로 유튜브 채널별 현황 표시.
+     기준 자료: 옵시디언 업무용/Youtube_upload/메인보드.md (2026-12-23~26) + 실시간 COUPANG(코코 머닝링크·쿠팡 실적). */
+  const YT_ASOF = '2026-12-26';
+  const YT_CHANNELS = [
+    {
+      id: 'coco',
+      ini: '코',
+      name: '코코의 여행노트',
+      handle: '@cocotripnote',
+      url: 'https://www.youtube.com/@cocotripnote',
+      role: '숙소 제휴 쇼츠',
+      status: '운영 중',
+      key: 'var(--k1)',
+      tint: 'var(--t1)',
+      subs: 4,
+      pubVideos: 10,
+      privNote: '비공개 12~17편',
+      views: '69~1,002회',
+      viewsTop: '속초 1,002 · 남해 901 · 인천 580',
+      profile: 'Profile 18 · ukenglish3131',
+      extra: '틱톡 @cocotripnote(12/28부터 매일 18시) · 카톡 _VwSDX',
+      next: '정리형 3편 제목·썸네일 확정, 12~15편 공개 여부',
+      links: [
+        ['채널', 'https://www.youtube.com/@cocotripnote'],
+        ['머닝링크', 'https://moneying.biz/link/suckso'],
+      ],
+      coupangLink: true,
+    },
+    {
+      id: 'mwotteot',
+      ini: '뭐',
+      name: '뭐떴썰',
+      handle: '@뭐떴썰',
+      url: 'https://www.youtube.com/@%EB%AD%90%EB%96%B4%EC%8D%B0',
+      role: '카드뉴스 · 웃긴 쇼츠',
+      status: '운영 중',
+      key: 'var(--k2)',
+      tint: 'var(--t2)',
+      subs: 1,
+      pubVideos: 4,
+      privNote: '카드뉴스 3편 게시(12/20~21)',
+      views: '최고 2,125회',
+      viewsTop: '쇼츠 4편(10월) · 카드뉴스 반응 미확인',
+      profile: 'Profile 1 · patienceee',
+      extra: '웃긴 쇼츠(주황 띠) 후보 20개 중 선택 대기',
+      next: '후보 번호 선택 후 쇼츠 제작 · 카드뉴스 예약 확인',
+      links: [
+        ['채널', 'https://www.youtube.com/@%EB%AD%90%EB%96%B4%EC%8D%B0'],
+      ],
+    },
+    {
+      id: 'storyunbox',
+      ini: '스',
+      name: '스토리언박싱',
+      handle: '@story-unboxing00',
+      url: 'https://www.youtube.com/@story-unboxing00',
+      role: '영화·예능 비하인드',
+      status: '1편 공개 대기',
+      key: 'var(--k3)',
+      tint: 'var(--t3)',
+      subs: 0,
+      pubVideos: 0,
+      privNote: '1편 비공개 업로드(iojOsGgH02Y)',
+      views: '공개 전',
+      viewsTop: '범죄도시 싱글이야 투샷 수정본 · 저작권 이상 없음',
+      profile: 'Profile 17 · lucky.us0000',
+      extra: '전화번호 인증 완료 · 맞춤 썸네일 적용 · 참고 인생잼(@lifejam0)',
+      next: '수정본 공개 전환 및 이전 비공개본 삭제 여부',
+      links: [
+        ['채널', 'https://www.youtube.com/@story-unboxing00'],
+      ],
+    },
+    {
+      id: 'moneypsy',
+      ini: '돈',
+      name: '돈과 소비 심리학',
+      handle: '채널 미개설',
+      url: '',
+      role: '심리 · 옛날이야기',
+      status: '준비 중',
+      key: 'var(--k4)',
+      tint: 'var(--t4)',
+      subs: null,
+      pubVideos: 0,
+      privNote: '쇼츠 1편 · 롱폼 맛보기 30초 완성',
+      views: '올린 영상 없음',
+      viewsTop: '지식DB 60개 · 소재 100개 준비',
+      profile: '미정 (브랜드 계정 생성 예정)',
+      extra: '롱폼(아껴 쓰는 사람들) · 옛날이야기(거위 줄거리) 검토',
+      next: '채널 이름·개설 및 첫 방향(심리/옛날이야기) 결정',
+      links: [],
+    },
+    {
+      id: 'aisignal',
+      ini: 'AI',
+      name: 'ai-signal',
+      handle: '@ai-signal-news',
+      url: 'https://www.youtube.com/@ai-signal-news',
+      role: 'AI 뉴스 · 설명 쇼츠',
+      status: '운영 중',
+      key: 'var(--k5)',
+      tint: 'var(--t5)',
+      subs: null,
+      pubVideos: 1,
+      privNote: '직접 업로드',
+      views: '139회',
+      viewsTop: '곰이 설명 쇼츠 1편 공개',
+      profile: '직접 관리',
+      extra: '픽셀 곰이 쇼츠 틀(챗GPT 스위치 끄기) 시험작 후보',
+      next: '다음 편 계획 확인 · 픽셀 곰이 편 업로드 여부',
+      links: [
+        ['채널', 'https://www.youtube.com/@ai-signal-news'],
+      ],
+    },
+    {
+      id: 'forsenior',
+      ini: '포',
+      name: '포시니어',
+      handle: '@for-senior60',
+      url: 'https://www.youtube.com/@for-senior60',
+      role: '시니어 정보',
+      status: '멈춤',
+      paused: '멈춤 · 10/10',
+      key: 'var(--k6)',
+      tint: 'var(--t6)',
+      subs: null,
+      pubVideos: 2,
+      privNote: '재개 지시 전 제작 금지',
+      views: '가로 324 · 쇼츠 53회',
+      viewsTop: '10/10 사용자 결정으로 중단',
+      profile: '보관',
+      extra: '',
+      next: '',
+      links: [
+        ['채널', 'https://www.youtube.com/@for-senior60'],
+      ],
+    },
+    {
+      id: 'moneypocket_yt',
+      ini: '머',
+      name: '머니포켓',
+      handle: '@sammi-0011',
+      url: 'https://www.youtube.com/@sammi-0011',
+      role: '재테크',
+      status: '끝',
+      paused: '끝 · 11/27',
+      key: 'var(--k7)',
+      tint: 'var(--t7)',
+      subs: null,
+      pubVideos: 0,
+      privNote: '영상 전체 삭제 · 업로드 금지',
+      views: '–',
+      viewsTop: '11/27 사용자 결정으로 종료',
+      profile: '보관',
+      extra: '',
+      next: '',
+      links: [],
+    },
+  ];
+
+  let YT_CLOSED = new Set();
+  try { YT_CLOSED = new Set(JSON.parse(localStorage.getItem('board3.ytclosed') || '[]')); } catch (e) {}
+  function ytSaveClosed(){ try { localStorage.setItem('board3.ytclosed', JSON.stringify([...YT_CLOSED])); } catch (e) {} }
+  function ytToggle(id, open){
+    if (open == null) open = YT_CLOSED.has(id);
+    if (open) YT_CLOSED.delete(id); else YT_CLOSED.add(id);
+    ytSaveClosed();
+    const el = document.querySelector('.gcard2[data-ytid="' + CSS.escape(id) + '"]');
+    if (!el) return;
+    el.classList.toggle('closed', !open);
+    const t = el.querySelector('[data-yttog]');
+    if (t) t.setAttribute('aria-expanded', open);
+    ytAllLabel();
+  }
+  function ytAllLabel(){
+    const b = $('ytAllTog'); if (!b) return;
+    const anyOpen = [...document.querySelectorAll('.gcard2[data-ytid]')].some(el => !el.classList.contains('closed'));
+    b.textContent = anyOpen ? '전체 접기' : '전체 펼치기';
+  }
+
+  function ytCoupangSummary(){
+    if (typeof COUPANG === 'undefined' || !COUPANG) return {clicks: 40, orders: 0, commission: null, date: '12/23 기준'};
+    const cp = COUPANG.coupang || null;
+    if (cp && Array.isArray(cp.daily) && cp.daily.length) {
+      const s = cp.daily.reduce((a, r) => ({
+        clicks: a.clicks + (r.clicks || 0),
+        orders: a.orders + (r.orders || 0),
+        commission: a.commission + (r.commission || 0),
+      }), {clicks: 0, orders: 0, commission: 0});
+      const last = cp.daily[cp.daily.length - 1].date || '';
+      return {clicks: s.clicks, orders: s.orders, commission: s.commission, date: last ? cpMd(last) + '까지 누적' : '수집 자료 기준'};
+    }
+    return {clicks: 40, orders: 0, commission: null, date: '12/23 기준'};
+  }
+
+  function renderYoutube(){
+    const sumBox = $('ytSum'), cardBox = $('ytCards'), noteEl = $('ytNote'), headEl = $('s-yt');
+    if (!sumBox || !cardBox) return;
+    const active = YT_CHANNELS.filter(c => !c.paused);
+    const paused = YT_CHANNELS.filter(c => c.paused);
+    const totalPub = active.reduce((a, c) => a + (c.pubVideos || 0), 0);
+    const totalSubs = active.reduce((a, c) => a + (c.subs || 0), 0);
+    const cp = ytCoupangSummary();
+
+    if (headEl) headEl.textContent = '유튜브 채널별 현황 · ' + active.length + '개 운영·준비';
+    if (noteEl) noteEl.textContent = '메인보드 ' + ymd(YT_ASOF) + ' 기준 (쉬는·끝난 채널 ' + paused.length + '개 뒤쪽)';
+
+    const IC = {
+      ch: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>',
+      vid: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+      sub: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>',
+      cp: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>',
+    };
+    sumBox.innerHTML =
+      `<div class="kpi"><span class="ki">${IC.ch}</span><div><div class="kt">운영 · 준비 채널<small>쉬는·끝난 채널 ${paused.length}개 별도</small></div><div class="kv num">${active.length}<small>개</small></div></div></div>` +
+      `<div class="kpi"><span class="ki">${IC.vid}</span><div><div class="kt">공개 영상 · 쇼츠<small>운영·준비 채널 합계</small></div><div class="kv num">${totalPub}<small>편</small></div></div></div>` +
+      `<div class="kpi"><span class="ki">${IC.sub}</span><div><div class="kt">확인된 구독자<small>코코 4 · 뭐떴썰 1 (12/23 기준)</small></div><div class="kv num">${totalSubs.toLocaleString()}<small>명</small></div></div></div>` +
+      `<div class="kpi"><span class="ki">${IC.cp}</span><div><div class="kt">코코 쿠팡 클릭 · 주문<small>${esc(cp.date)}</small></div><div class="kv num">${cp.clicks.toLocaleString()}회<small>/ 주문 ${cp.orders.toLocaleString()}건</small></div>${cp.commission != null ? `<div class="muted num" style="font-size:var(--fs-s);margin-top:2px">수익 ${cp.commission.toLocaleString()}원</div>` : ''}</div></div>`;
+
+    cardBox.innerHTML = [...active, ...paused].map(c => {
+      const closed = YT_CLOSED.has(c.id);
+      const bigVal = c.pubVideos > 0 ? c.pubVideos + '편' : (c.paused ? '–' : '0편');
+      const linkRow = (c.links || []).map(([lbl, url]) => `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">${esc(lbl)} ↗</a>`).join(' ')
+        + (c.coupangLink ? ` <button type="button" class="lnk" data-go="coupang">쿠파스 실적 →</button>` : '');
+      const row = (l, v) => v ? `<div class="grow"><span class="gl">${l}</span><span class="gv">${v}</span></div>` : '';
+      return `<article class="gcard2${closed ? ' closed' : ''}${c.paused ? ' paused' : ''}" style="--tint:${c.tint};--key:${c.key}" data-ytid="${esc(c.id)}">
+        <button type="button" class="gh" data-yttog="${esc(c.id)}" aria-expanded="${!closed}"><span class="ghl"><span class="itile" style="color:${c.key}">${esc(c.ini)}</span><span style="display:block"><b>${esc(c.name)}</b><small>${esc(c.handle)}</small></span></span><span class="ghr">${c.paused ? `<span class="pausechip">${esc(c.paused)}</span>` : `<span class="role">${esc(c.role)}</span>`}</span></button>
+        <div class="gmain"><span class="gk">${esc(c.status)} · 공개 영상</span>
+          <div class="gbig num">${esc(bigVal)}<small>${c.subs != null ? '구독 ' + c.subs.toLocaleString() + '명' : '구독 미확인'}</small></div>
+        </div>
+        <div class="gdet">
+          ${row('조회수', esc(c.views))}
+          ${row('세부 현황', esc(c.viewsTop))}
+          ${row('비공개 · 작업', esc(c.privNote))}
+          ${c.coupangLink ? row('쿠팡 실적', `<span class="num">클릭 ${cp.clicks.toLocaleString()}회 · 주문 ${cp.orders.toLocaleString()}건</span> <small class="muted">(${esc(cp.date)})</small>`) : ''}
+          ${row('브라우저 · 계정', esc(c.profile))}
+          ${row('부가 채널 · 메모', esc(c.extra))}
+          ${row('다음 할 일', esc(c.next))}
+          ${linkRow ? `<div class="grow" style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px">${linkRow}</div>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+    ytAllLabel();
+  }
+
+  $('ytCards')?.addEventListener('click', e => {
+    const t = e.target.closest('[data-yttog]');
+    if (t) ytToggle(t.dataset.yttog);
+  });
+  $('ytAllTog')?.addEventListener('click', () => {
+    const els = [...document.querySelectorAll('.gcard2[data-ytid]')];
+    const open = !els.some(el => !el.classList.contains('closed'));
+    els.forEach(el => ytToggle(el.dataset.ytid, open));
+    ytAllLabel();
+  });
+  setTimeout(renderYoutube, 0);
   /* 2026-11-16 사용자 "지금 이 그래프랑, 그래프 탭에있는 그래프에.. 쇼핑커넥트에 있는 조회기간 설정과 같이 만들어줘".
      쇼핑커넥트 판매 실적 화면의 '조회 기간 설정'과 같은 모양: [최근 30일][전체 누적][직접 선택] · 기간 [시작일] ~ [끝일] · [조회하기][초기화].
      기간 버튼이나 날짜를 바꾼 뒤 '조회하기'를 눌러야 그래프가 바뀌어요(쇼핑커넥트와 같음). '초기화' = 최근 30일. 고른 기간은 이 브라우저에 기억.
@@ -5388,6 +5656,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     document.querySelectorAll('[data-subgo^="' + p + ':"]').forEach(b => b.setAttribute('aria-selected', b.dataset.subgo === p + ':' + k));
     document.querySelectorAll('[data-sub^="' + p + ':"]').forEach(el => { el.hidden = curPanel !== p || el.dataset.sub !== p + ':' + k || el.dataset.empty === '1'; });
     if (p === 'home' && k === 'main' && curPanel === 'home' && daily.length) setTimeout(() => { renderChart(); placeGoal(); }, 0);
+    if (p === 'home' && k === 'yt' && curPanel === 'home' && typeof renderYoutube === 'function') setTimeout(renderYoutube, 0);
     if (typeof fitSoon === 'function') fitSoon();
   }
   function go(name, push){
@@ -7640,7 +7909,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     db.collection('pubcount').onSnapshot(s => { pubs = s.docs.map(d => d.data()); renderPub(); renderGoals(); });
     db.collection('routine_status').onSnapshot(s => { RSTATUS = s.docs.map(d => d.data()).find(d => d && d.days) || null; renderRoutineStatus(); });
     db.collection('usage').onSnapshot(s => { USAGE = s.docs.map(d => d.data()).find(d => d && d.rows) || null; renderUsage(); });
-    db.collection('coupang').onSnapshot(s => { COUPANG = s.docs.map(d => d.data()).find(d => d && (d.coupang || d.moneying || d.updated)) || null; renderCoupang(); });
+    db.collection('coupang').onSnapshot(s => { COUPANG = s.docs.map(d => d.data()).find(d => d && (d.coupang || d.moneying || d.updated)) || null; renderCoupang(); if (typeof renderYoutube === 'function') renderYoutube(); });
     db.collection('wpgsc').onSnapshot(s => { WPG = s.docs.map(d => d.data()).find(d => d && d.sites) || null; renderGoals(); });
     db.collection('goals').onSnapshot(s => { GOALDOCS = {}; s.docs.forEach(d => { const x = d.data(); if (x && x.month) GOALDOCS[x.month] = x; }); renderGoals(); });
     db.collection('cite').onSnapshot(s => {
