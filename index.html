@@ -1669,6 +1669,24 @@ textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:f
   #chgOpenF button{min-height:38px}
 }
 @media (min-width:701px){.kstarget{border:0;background:var(--soft)}}
+/* 2026-12-26 맥 설정 스타일: PC는 좌측 세로 메뉴(4묶음 소제목 + 항목), 모바일은 드롭다운 */
+.st-shell{display:grid;grid-template-columns:208px minmax(0,1fr);gap:20px;align-items:start}
+.st-shell[hidden]{display:none}
+.st-nav{position:sticky;top:calc(var(--topbar-h,56px) + 16px);display:grid;gap:14px;padding:14px 10px;border-radius:var(--r-card);background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow)}
+.st-grp{display:grid;gap:2px}
+.st-gh{padding:0 10px 4px;font-size:var(--fs-xs);font-weight:700;color:var(--muted);letter-spacing:.02em}
+.st-it{display:flex;align-items:center;width:100%;text-align:left;font:inherit;font-size:var(--fs-l);font-weight:500;color:var(--ink2);background:transparent;border:0;border-radius:var(--r-s);padding:8px 10px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.st-it:hover{background:var(--soft);color:var(--ink)}
+.st-it[aria-current="page"]{background:var(--accs);color:var(--acct);font-weight:700}
+.st-mob{display:none}
+.st-main{display:grid;gap:18px;min-width:0}
+@media (max-width:900px){
+  .st-shell{grid-template-columns:minmax(0,1fr);gap:12px}
+  .st-nav{display:none}
+  .st-mob{display:block}
+  .st-mob .selw{display:flex;width:100%}
+  .st-mob .selw>select{background:var(--solid);box-shadow:var(--shadow-s);min-height:42px}
+}
 .prd{border:0;background:var(--soft)}
 .prd-d input{background:var(--solid)}
 
@@ -2166,7 +2184,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <button class="nav" data-go="home">홈</button>
       <button class="nav" data-go="posts">글 성과</button>
       <button class="nav" data-go="shocon">쇼핑 수익</button>
-      <button class="nav" data-go="ins">분석<span class="cnt num" data-replycnt hidden></span><span class="cnt num" id="navIns" hidden></span></button>
+      <button class="nav" data-go="ins">분석<span class="cnt num" data-replycnt hidden></span></button>
       <button class="nav" data-go="study">배우기</button>
       <button class="nav" data-go="setup">설정</button>
       <button class="nav" data-go="proj400">400</button>
@@ -2388,8 +2406,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <button class="tab" role="tab" aria-selected="false" data-isub="memo">고민 메모</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="ours">정기분석</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="visit">요청분석</button>
-      <!-- 2026-12-10 메뉴 정리: 옛 탐색 > 문서를 여기로 -->
-      <button class="tab" role="tab" aria-selected="false" data-isub="docs">문서</button>
     </div>
     <div data-isubp="ask" hidden style="display:grid;gap:18px">
       <!-- 2026-12-26 사용자 요청: '답 기다리는 것'과 '조회수 분석과 제안'을 한 목록(10개씩 쪽 나눔) + 팝업(이전/다음)으로 통합 -->
@@ -2440,13 +2456,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <section class="wide" id="citeCorrSec" aria-labelledby="s-citecorr">
       <div class="wh"><h2 id="s-citecorr">AI 브리핑 인용수 상관 분석</h2><span class="muted" id="citeCorrUpd"></span></div>
       <div id="citeCorrBox"><div class="empty">아침 통계 실행 후 상관 분석 결과가 여기에 보여요.</div></div>
-    </section>
-    </div>
-    <div data-isubp="docs" hidden style="display:grid;gap:18px">
-    <section class="wide" aria-labelledby="s-docs">
-      <div class="wh"><h2 id="s-docs">문서 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="바뀐 것과 검토한 것을 Claude가 정리해 둔 문서예요. 원본은 옵시디언 자료 저장소에 있고, 내용이 바뀌면 여기에도 같이 올라와요.">?</span></h2></div>
-      <div class="tabs" role="tablist" id="docTabs"></div>
-      <div id="docBody" style="display:grid;gap:8px"><div class="empty">문서를 불러오는 중이에요.</div></div>
     </section>
     </div>
   </div>
@@ -2769,35 +2778,65 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
   <!-- 2026-11-03 사용자: 블로그마다 카테고리·포스팅 규칙·벤치마킹을 보는 대메뉴. 내용은 db docs/blog-setup -->
   <!-- 2026-11-13 사용자 댓글 "'블로그 설정'메뉴에 탭으로 넣어 '제미 계정'으로": 요약 맨 위 '꼭 기억할 것'(notices 컬렉션)을 블로그 설정의 '제미 계정' 탭으로 옮김 -->
-  <div id="setup" data-panel="setup" hidden style="display:grid;gap:18px">
-    <div class="tabs" id="setupGrp" role="tablist" aria-label="설정·기록 묶음">
-      <button class="tab" role="tab" type="button" aria-selected="true" data-stgrp="usage">사용량</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="rule">규칙</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="log">기록</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="auto">자동화 소개</button>
+  <div id="setup" data-panel="setup" hidden class="st-shell">
+    <!-- 2026-12-26 맥 설정 스타일: PC는 좌측 세로 메뉴(4묶음 소제목 + 항목), 모바일은 묶음별 드롭다운 -->
+    <nav class="st-nav" id="setupNav" aria-label="설정·기록 메뉴">
+      <div class="st-grp">
+        <span class="st-gh">사용량</span>
+        <button class="st-it" type="button" data-stsub="usage" aria-current="page">주간 사용량</button>
+      </div>
+      <div class="st-grp">
+        <span class="st-gh">규칙</span>
+        <button class="st-it" type="button" data-stsub="setup">블로그 설정</button>
+        <button class="st-it" type="button" data-stsub="guide">가이드</button>
+        <button class="st-it" type="button" data-stsub="ptpl">글 템플릿</button>
+        <button class="st-it" type="button" data-stsub="now">지금 상태</button>
+      </div>
+      <div class="st-grp">
+        <span class="st-gh">기록</span>
+        <button class="st-it" type="button" data-stsub="chg">변경 기록</button>
+        <button class="st-it" type="button" data-stsub="ver">버전 기록</button>
+        <button class="st-it" type="button" data-stsub="docs">문서</button>
+        <button class="st-it" type="button" data-stsub="accounts">계정</button>
+        <button class="st-it" type="button" data-stsub="gemi">계정 정지</button>
+      </div>
+      <div class="st-grp">
+        <span class="st-gh">자동화 소개</span>
+        <button class="st-it" type="button" data-stsub="agents">에이전트 소개</button>
+        <button class="st-it" type="button" data-stsub="skills">스킬 소개</button>
+        <button class="st-it" type="button" data-stsub="scripts">스크립트 소개</button>
+        <button class="st-it" type="button" data-stsub="routine">회차 표</button>
+      </div>
+    </nav>
+    <div class="st-mob">
+      <span class="selw">
+        <select id="setupSel" aria-label="설정 항목 고르기">
+          <optgroup label="사용량">
+            <option value="usage">주간 사용량</option>
+          </optgroup>
+          <optgroup label="규칙">
+            <option value="setup">블로그 설정</option>
+            <option value="guide">가이드</option>
+            <option value="ptpl">글 템플릿</option>
+            <option value="now">지금 상태</option>
+          </optgroup>
+          <optgroup label="기록">
+            <option value="chg">변경 기록</option>
+            <option value="ver">버전 기록</option>
+            <option value="docs">문서</option>
+            <option value="accounts">계정</option>
+            <option value="gemi">계정 정지</option>
+          </optgroup>
+          <optgroup label="자동화 소개">
+            <option value="agents">에이전트 소개</option>
+            <option value="skills">스킬 소개</option>
+            <option value="scripts">스크립트 소개</option>
+            <option value="routine">회차 표</option>
+          </optgroup>
+        </select>
+      </span>
     </div>
-    <div class="tabs sub2" id="setupSub" role="tablist" aria-label="블로그 설정 보기">
-      <button class="tab" role="tab" type="button" aria-selected="true" data-stsub="setup">블로그 설정</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="guide">가이드</button>
-      <!-- 2026-12-25 사용자 "각 블로그당 글 구조 템플릿을 내가 보게 하고 싶은데": 자료 docs/post_tpl(post_template.py) -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="ptpl">글 템플릿</button>
-      <!-- 2026-12-10 메뉴 정리: 옛 변경 기록 탭 안 '블로그별 지금 상태'를 규칙 묶음의 탭으로 -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="now">지금 상태</button>
-      <!-- 2026-11-20 사용자 "전부 진행해 … ui도 그렇고 전부"(토스 Timeline Hub 글): 언제 무엇이 바뀌었는지 한 날짜축에서. 자료 db changes/all(python3 changes.py export), 그리는 곳 js/46-changes.js -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="chg">변경 기록</button>
-      <!-- 2026-11-21 사용자 "업데이트 패치기록같은거 … 탭하나 만들어서 업데이트할때마다 거기에도 기록해줘", "버전기록말이야": 자료 db docs/version_log(python3 version_log.py add), 그리는 곳 js/70-study.js renderDocs -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="ver">버전 기록</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="accounts">계정</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="gemi">계정 정지</button>
-      <!-- 2026-12-03 사용자 "운영판 블로그설정에 너를 소개하는 란을 만들어. 다른애들도 만들거야": 자료 board/testdata/docs/agents.json(docs/agents)의 agents 목록, 그리는 곳 js/70-study.js renderAgents -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="agents">에이전트 소개</button>
-      <!-- 2026-12-04 사용자 "우리가 스킬 만든거, 블로그설정 - 에이전트소개탭 옆에 스킬소개탭을 만들어서 설명해줘": 자료 board/testdata/docs/skills.json(docs/skills), 그리는 곳 js/70-study.js renderSkills. 스킬을 만들거나 바꾸면 이 파일도 고친다 -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="skills">스킬 소개</button>
-      <!-- 2026-12-04 사용자 "운영판 스킬소개 옆에 스크립트 소개. 탭도 만들어서 만든거랑 설명 적어줘", "전부": 자료 docs/scripts(script_board.py가 올릴 때마다 다시 만듦, 설명은 그 파일의 NOTES), 그리는 곳 js/70-study.js renderScripts -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="scripts">스크립트 소개</button>
-      <!-- 2026-12-04 사용자 "블로그설정쪽에 각 시간회차마다 네가 무슨일하는지 적어놔. 변경되면 변경된거 업데이트해": 자료 docs/routine_board(routine_board.py가 data/routine_plan.json의 desc·naver로 만듦), 그리는 곳 js/70-study.js renderRoutine -->
-      <button class="tab" role="tab" type="button" aria-selected="false" data-stsub="routine">회차 표</button>
-    </div>
+    <div class="st-main">
     <section class="wide" data-stsubp="usage" hidden aria-labelledby="s-usage">
       <div class="wh"><h2 id="s-usage">주간 사용량</h2><span class="muted num" id="usageCount"></span></div>
       <div class="tabs" id="usageTabs" role="tablist" aria-label="서비스별 사용량" hidden></div>
@@ -2880,12 +2919,18 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <div class="wh"><h2 id="s-ver">버전 기록</h2><span class="muted" id="verUpd"></span></div>
       <div id="verBody"><div class="empty">불러오는 중이에요.</div></div>
     </section>
+    <section class="wide" data-stsubp="docs" hidden aria-labelledby="s-docs">
+      <div class="wh"><h2 id="s-docs">문서 <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="바뀐 것과 검토한 것을 Claude가 정리해 둔 문서예요. 원본은 옵시디언 자료 저장소에 있고, 내용이 바뀌면 여기에도 같이 올라와요.">?</span></h2></div>
+      <div class="tabs" role="tablist" id="docTabs"></div>
+      <div id="docBody" style="display:grid;gap:8px"><div class="empty">문서를 불러오는 중이에요.</div></div>
+    </section>
     <div data-stsubp="gemi" hidden style="display:grid;gap:18px">
       <section class="wide" aria-labelledby="s-notices" id="noticesSec" hidden>
         <div class="wh"><h2 id="s-notices">계정 정지</h2><span class="muted" id="noticesWhen"></span></div>
         <div id="noticesBox" style="display:grid;gap:12px"></div>
       </section>
       <p class="empty" id="noticesNone">적어 둔 내용이 없어요.</p>
+    </div>
     </div>
   </div>
 
@@ -5921,23 +5966,20 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행 시각</th><th>블로그</th><th>제목</th><th>구분</th><th>첫 노출</th><th>걸린 시간</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(tr).join('')}</tbody></table>`
       : `<div class="empty">${idxF === 'all' ? '그 기간에 글이 없어요.' : idxF === 'slow' ? '1시간 초과로 측정된 글이 아직 없어요.' : '지금 색인 중인 글이 없어요.'}</div>`;
   }
-  const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
-  const stLast = {};
+  const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', docs: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
   function showStsub(k){
-    const g = ST_GRP[k] || 'rule'; stLast[g] = k;
-    $('setupSub').hidden = g === 'usage';
-    if (g === 'usage') renderUsage();
-    document.querySelectorAll('[data-stgrp]').forEach(b => b.setAttribute('aria-selected', b.dataset.stgrp === g));
-    document.querySelectorAll('[data-stsub]').forEach(b => { b.hidden = (ST_GRP[b.dataset.stsub] || 'rule') !== g; });
-    document.querySelectorAll('[data-stsub]').forEach(b => b.setAttribute('aria-selected', b.dataset.stsub === k));
+    if (!ST_GRP[k]) k = 'usage';
+    if (k === 'usage') renderUsage();
+    document.querySelectorAll('#setupNav [data-stsub]').forEach(b => {
+      if (b.dataset.stsub === k) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    const sel = $('setupSel'); if (sel && sel.value !== k) sel.value = k;
     document.querySelectorAll('[data-stsubp]').forEach(d => { d.hidden = d.dataset.stsubp !== k; });
     try { localStorage.setItem('board.stsub', k); } catch (e) {}
   }
-  $('setupSub').addEventListener('click', e => { const b = e.target.closest('[data-stsub]'); if (b) showStsub(b.dataset.stsub); });
-  /* 묶음을 누르면 그 묶음에서 마지막에 보던 탭(없으면 첫 탭)을 누른 것과 같게 */
-  $('setupGrp').addEventListener('click', e => { const b = e.target.closest('[data-stgrp]'); if (!b) return; const g = b.dataset.stgrp;
-    if (g === 'usage') return showStsub('usage');
-    const t = document.querySelector('[data-stsub="' + (stLast[g] || Object.keys(ST_GRP).find(k => ST_GRP[k] === g)) + '"]'); if (t) t.click(); });
+  if ($('setupNav')) $('setupNav').addEventListener('click', e => { const b = e.target.closest('[data-stsub]'); if (b) showStsub(b.dataset.stsub); });
+  if ($('setupSel')) $('setupSel').addEventListener('change', e => showStsub(e.target.value));
   { let k = null; try { k = localStorage.getItem('board.stsub'); } catch (e) {} showStsub(k && document.querySelector('[data-stsubp="' + k + '"]') ? k : 'usage'); }
   function showPsub(k){
     document.querySelectorAll('[data-psub]').forEach(b => b.setAttribute('aria-selected', b.dataset.psub === k));
@@ -6605,7 +6647,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
   $('insSub').addEventListener('click', e => { const b = e.target.closest('[data-isub]'); if (b) showIsub(b.dataset.isub); });
   /* 2026-12-10 메뉴 정리: 주간 보고가 맨 앞·기본, 문서(옛 탐색 > 문서) 탭 추가 */
-  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['ours', 'visit', 'weekly', 'docs', 'ask', 'memo'].includes(k0) ? k0 : 'weekly'); }
+  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['ours', 'visit', 'weekly', 'ask', 'memo'].includes(k0) ? k0 : 'weekly'); }
 
   /* 일 방문자 수(2026-10-10 사용자: 운영판에 넣어). visits/all = {updated, rows:[{date, blog, uv}]}, visits_export.py가 만든다 */
   /* 평균 사용 시간(2026-10-17 사용자): 같은 visits/all 문서의 dur = [{date, blog, sec}](네이버 통계 '평균 사용 시간'의 전체 칸, 초). 버튼으로 방문자 수와 바꿔 본다 */
