@@ -1632,8 +1632,9 @@ textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:f
 .ask-pos{font-size:var(--fs-s);font-weight:700;color:var(--muted);margin-right:2px}
 .ask-dh-l h2{margin:0;font-size:var(--fs-h);font-weight:700;line-height:1.35;letter-spacing:-.015em;overflow-wrap:anywhere}
 .ask-dh-r{display:flex;align-items:center;gap:6px;flex:none}
-.ask-dh-r .sb{min-height:32px;padding:0 11px;font-size:var(--fs-s);white-space:nowrap}
-.ask-dh-r .sb:disabled{opacity:.4;cursor:default}
+.ask-dh-r .ask-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:var(--r-pill)}
+.ask-dh-r .ask-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-dh-r .sb:disabled{opacity:.35;cursor:default}
 .ask-dbody{display:grid;gap:14px}
 .ask-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ask-callout{margin:0;padding:10px 12px;border-radius:var(--r-l);background:var(--soft);font-size:var(--fs-m);line-height:1.55}
@@ -1658,9 +1659,9 @@ textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:f
   .ask-r-main{flex:1 1 100%;order:3}
   .ask-r-end{margin-left:auto}
   .ask-box{padding:16px 14px;max-height:90vh}
-  .ask-dh{flex-direction:column;gap:10px}
-  .ask-dh-r{width:100%;justify-content:flex-end}
-  .ask-dh-r .sb{min-height:38px;flex:1 1 0;text-align:center}
+  .ask-dh{flex-direction:row;align-items:flex-start;gap:10px}
+  .ask-dh-r{justify-content:flex-end}
+  .ask-dh-r .ask-ico{width:38px;height:38px}
   .ask-form .chg-ch .sb{flex:1 1 100%;min-height:44px}
   .ask-form .btns{display:flex;gap:6px}
   .ask-form .btns .b{flex:1 1 0;min-height:44px}
@@ -1669,23 +1670,14 @@ textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:f
   #chgOpenF button{min-height:38px}
 }
 @media (min-width:701px){.kstarget{border:0;background:var(--soft)}}
-/* 2026-12-26 맥 설정 스타일: PC는 좌측 세로 메뉴(4묶음 소제목 + 항목), 모바일은 드롭다운 */
-.st-shell{display:grid;grid-template-columns:208px minmax(0,1fr);gap:20px;align-items:start}
-.st-shell[hidden]{display:none}
-.st-nav{position:sticky;top:calc(var(--topbar-h,56px) + 16px);display:grid;gap:14px;padding:14px 10px;border-radius:var(--r-card);background:var(--solid);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);box-shadow:var(--shadow)}
-.st-grp{display:grid;gap:2px}
-.st-gh{padding:0 10px 4px;font-size:var(--fs-xs);font-weight:700;color:var(--muted);letter-spacing:.02em}
-.st-it{display:flex;align-items:center;width:100%;text-align:left;font:inherit;font-size:var(--fs-l);font-weight:500;color:var(--ink2);background:transparent;border:0;border-radius:var(--r-s);padding:8px 10px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.st-it:hover{background:var(--soft);color:var(--ink)}
-.st-it[aria-current="page"]{background:var(--accs);color:var(--acct);font-weight:700}
-.st-mob{display:none}
-.st-main{display:grid;gap:18px;min-width:0}
-@media (max-width:900px){
-  .st-shell{grid-template-columns:minmax(0,1fr);gap:12px}
-  .st-nav{display:none}
-  .st-mob{display:block}
-  .st-mob .selw{display:flex;width:100%}
-  .st-mob .selw>select{background:var(--solid);box-shadow:var(--shadow-s);min-height:42px}
+/* 2026-12-26 수정: 설정 1줄 묶음 + 드롭다운(고정 좌측 메뉴·2중 가로 탭 제거) */
+.st-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0}
+.st-bar .tabs{flex:0 1 auto}
+.st-selw{min-width:180px;max-width:260px}
+.st-selw>select{background:var(--solid);box-shadow:var(--shadow-s);min-height:38px}
+@media (max-width:700px){
+  .st-bar{flex-direction:column;align-items:stretch;gap:8px}
+  .st-selw{max-width:none;width:100%}
 }
 .prd{border:0;background:var(--soft)}
 .prd-d input{background:var(--solid)}
@@ -2199,7 +2191,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <div class="brand2"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" style="stroke:var(--btn-fg)" stroke-width="2.2" stroke-linecap="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></g></svg></span>블로그 운영판<button type="button" class="sidetog" id="sideTog" aria-expanded="true" aria-label="메뉴 접기" title="메뉴 접기"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button></div>
     <button type="button" data-go="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>현황판</button>
     <button type="button" data-go="posts"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>글별 조회</button>
-    <button type="button" data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>키워드 분석<span class="badge" data-insbadge hidden></span></button>
+    <button type="button" data-go="ins"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>분석</button>
     <button type="button" data-go="shocon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>쇼커</button>
     <button type="button" data-go="newb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg>예약<span class="badge" data-nbbadge hidden></span></button>
     <button type="button" data-go="memo"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>고민</button>
@@ -2778,65 +2770,34 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
   <!-- 2026-11-03 사용자: 블로그마다 카테고리·포스팅 규칙·벤치마킹을 보는 대메뉴. 내용은 db docs/blog-setup -->
   <!-- 2026-11-13 사용자 댓글 "'블로그 설정'메뉴에 탭으로 넣어 '제미 계정'으로": 요약 맨 위 '꼭 기억할 것'(notices 컬렉션)을 블로그 설정의 '제미 계정' 탭으로 옮김 -->
-  <div id="setup" data-panel="setup" hidden class="st-shell">
-    <!-- 2026-12-26 맥 설정 스타일: PC는 좌측 세로 메뉴(4묶음 소제목 + 항목), 모바일은 묶음별 드롭다운 -->
-    <nav class="st-nav" id="setupNav" aria-label="설정·기록 메뉴">
-      <div class="st-grp">
-        <span class="st-gh">사용량</span>
-        <button class="st-it" type="button" data-stsub="usage" aria-current="page">주간 사용량</button>
+  <div id="setup" data-panel="setup" hidden style="display:grid;gap:18px">
+    <!-- 2026-12-26 수정: 2중 가로 탭과 긴 좌측 고정 메뉴 대신 1줄 묶음 + 드롭다운으로 정리 -->
+    <div class="st-bar">
+      <div class="tabs" id="setupGrp" role="tablist" aria-label="설정·기록 묶음">
+        <button class="tab" role="tab" type="button" aria-selected="true" data-stgrp="usage">사용량</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="rule">규칙</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="log">기록</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-stgrp="auto">자동화 소개</button>
       </div>
-      <div class="st-grp">
-        <span class="st-gh">규칙</span>
-        <button class="st-it" type="button" data-stsub="setup">블로그 설정</button>
-        <button class="st-it" type="button" data-stsub="guide">가이드</button>
-        <button class="st-it" type="button" data-stsub="ptpl">글 템플릿</button>
-        <button class="st-it" type="button" data-stsub="now">지금 상태</button>
-      </div>
-      <div class="st-grp">
-        <span class="st-gh">기록</span>
-        <button class="st-it" type="button" data-stsub="chg">변경 기록</button>
-        <button class="st-it" type="button" data-stsub="ver">버전 기록</button>
-        <button class="st-it" type="button" data-stsub="docs">문서</button>
-        <button class="st-it" type="button" data-stsub="accounts">계정</button>
-        <button class="st-it" type="button" data-stsub="gemi">계정 정지</button>
-      </div>
-      <div class="st-grp">
-        <span class="st-gh">자동화 소개</span>
-        <button class="st-it" type="button" data-stsub="agents">에이전트 소개</button>
-        <button class="st-it" type="button" data-stsub="skills">스킬 소개</button>
-        <button class="st-it" type="button" data-stsub="scripts">스크립트 소개</button>
-        <button class="st-it" type="button" data-stsub="routine">회차 표</button>
-      </div>
-    </nav>
-    <div class="st-mob">
-      <span class="selw">
-        <select id="setupSel" aria-label="설정 항목 고르기">
-          <optgroup label="사용량">
-            <option value="usage">주간 사용량</option>
-          </optgroup>
-          <optgroup label="규칙">
-            <option value="setup">블로그 설정</option>
-            <option value="guide">가이드</option>
-            <option value="ptpl">글 템플릿</option>
-            <option value="now">지금 상태</option>
-          </optgroup>
-          <optgroup label="기록">
-            <option value="chg">변경 기록</option>
-            <option value="ver">버전 기록</option>
-            <option value="docs">문서</option>
-            <option value="accounts">계정</option>
-            <option value="gemi">계정 정지</option>
-          </optgroup>
-          <optgroup label="자동화 소개">
-            <option value="agents">에이전트 소개</option>
-            <option value="skills">스킬 소개</option>
-            <option value="scripts">스크립트 소개</option>
-            <option value="routine">회차 표</option>
-          </optgroup>
+      <span class="selw st-selw" id="setupSelW" hidden>
+        <select id="setupSel" aria-label="세부 항목 고르기">
+          <option value="usage" data-grp="usage">주간 사용량</option>
+          <option value="setup" data-grp="rule">블로그 설정</option>
+          <option value="guide" data-grp="rule">가이드</option>
+          <option value="ptpl" data-grp="rule">글 템플릿</option>
+          <option value="now" data-grp="rule">지금 상태</option>
+          <option value="chg" data-grp="log">변경 기록</option>
+          <option value="ver" data-grp="log">버전 기록</option>
+          <option value="docs" data-grp="log">문서</option>
+          <option value="accounts" data-grp="log">계정</option>
+          <option value="gemi" data-grp="log">계정 정지</option>
+          <option value="agents" data-grp="auto">에이전트 소개</option>
+          <option value="skills" data-grp="auto">스킬 소개</option>
+          <option value="scripts" data-grp="auto">스크립트 소개</option>
+          <option value="routine" data-grp="auto">회차 표</option>
         </select>
       </span>
     </div>
-    <div class="st-main">
     <section class="wide" data-stsubp="usage" hidden aria-labelledby="s-usage">
       <div class="wh"><h2 id="s-usage">주간 사용량</h2><span class="muted num" id="usageCount"></span></div>
       <div class="tabs" id="usageTabs" role="tablist" aria-label="서비스별 사용량" hidden></div>
@@ -2931,7 +2892,6 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       </section>
       <p class="empty" id="noticesNone">적어 둔 내용이 없어요.</p>
     </div>
-    </div>
   </div>
 
   <!-- 2026-12-22 400플젝 전략·의사결정 인포그래픽 보드(docs/proj400, js/75-proj400.js) -->
@@ -2984,9 +2944,9 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         <h2 id="askDlgTitle"></h2>
       </div>
       <div class="ask-dh-r">
-        <button class="sb" id="askPrev" type="button" aria-label="이전 항목">‹ 이전</button>
-        <button class="sb" id="askNext" type="button" aria-label="다음 항목">다음 ›</button>
-        <button class="sb" id="askClose" type="button" aria-label="닫기">닫기</button>
+        <button class="sb ask-ico" id="askPrev" type="button" aria-label="이전 항목" title="이전 항목"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="sb ask-ico" id="askNext" type="button" aria-label="다음 항목" title="다음 항목"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="sb ask-ico" id="askClose" type="button" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
     <div class="ask-dbody" id="askDlgBody"></div>
@@ -5967,18 +5927,26 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       : `<div class="empty">${idxF === 'all' ? '그 기간에 글이 없어요.' : idxF === 'slow' ? '1시간 초과로 측정된 글이 아직 없어요.' : '지금 색인 중인 글이 없어요.'}</div>`;
   }
   const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', docs: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
+  const stLast = {};
   function showStsub(k){
     if (!ST_GRP[k]) k = 'usage';
+    const g = ST_GRP[k]; stLast[g] = k;
     if (k === 'usage') renderUsage();
-    document.querySelectorAll('#setupNav [data-stsub]').forEach(b => {
-      if (b.dataset.stsub === k) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
-    });
-    const sel = $('setupSel'); if (sel && sel.value !== k) sel.value = k;
+    document.querySelectorAll('#setupGrp [data-stgrp]').forEach(b => b.setAttribute('aria-selected', b.dataset.stgrp === g));
+    const selW = $('setupSelW'), sel = $('setupSel');
+    if (selW) selW.hidden = g === 'usage';
+    if (sel) {
+      [...sel.options].forEach(o => { o.hidden = o.disabled = (o.dataset.grp !== g); });
+      if (sel.value !== k) sel.value = k;
+    }
     document.querySelectorAll('[data-stsubp]').forEach(d => { d.hidden = d.dataset.stsubp !== k; });
     try { localStorage.setItem('board.stsub', k); } catch (e) {}
   }
-  if ($('setupNav')) $('setupNav').addEventListener('click', e => { const b = e.target.closest('[data-stsub]'); if (b) showStsub(b.dataset.stsub); });
+  if ($('setupGrp')) $('setupGrp').addEventListener('click', e => {
+    const b = e.target.closest('[data-stgrp]'); if (!b) return;
+    const g = b.dataset.stgrp;
+    showStsub(g === 'usage' ? 'usage' : (stLast[g] || Object.keys(ST_GRP).find(k => ST_GRP[k] === g)));
+  });
   if ($('setupSel')) $('setupSel').addEventListener('change', e => showStsub(e.target.value));
   { let k = null; try { k = localStorage.getItem('board.stsub'); } catch (e) {} showStsub(k && document.querySelector('[data-stsubp="' + k + '"]') ? k : 'usage'); }
   function showPsub(k){
