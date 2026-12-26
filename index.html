@@ -5928,6 +5928,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const d = new Date(ts * 1000), p = n => String(n).padStart(2, '0');
     return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
+  let IDX_PG = 1;
   function renderIdx(){
     const box = $('idxBox'); if (!box) return;
     const blogs = (MISS && MISS.blogs) || [];
@@ -5952,7 +5953,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       if (p.first_chk_ts && !p.first_seen_ts) return 'wait';
       return 'pre';
     };
-    const inP = all.filter(p => (IDX_B === 'all' || p.bid === IDX_B) && (inW(p.date) || kind(p) === 'wait'))
+    const inP = all.filter(p => kind(p) !== 'pre' && (IDX_B === 'all' || p.bid === IDX_B) && (inW(p.date) || kind(p) === 'wait'))
       .sort((a, b) => (b.pub_ts || 0) - (a.pub_ts || 0) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     const measured = inP.filter(p => p.idx_min != null);
     const okN = measured.filter(p => p.idx_min <= 60).length;
@@ -6003,8 +6004,20 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       const kTag = p.shop ? '<span class="pill sm">상품</span>' : '<span class="muted sm">일반</span>';
       return `<tr><td class="num nw muted">${esc(pubTxt)}</td><td>${bIcon(p.bid, p.bname)}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}</td><td class="nw">${kTag}</td><td class="num nw">${esc(seenTxt)}</td><td class="num nw">${esc(durTxt)}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent('"' + (p.title || '').replace(/["“”]/g, ' ') + '"')}" target="_blank" rel="noopener">따옴표 검색</a></td></tr>`;
     };
-    box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행 시각</th><th>블로그</th><th>제목</th><th>구분</th><th>첫 노출</th><th>걸린 시간</th><th>상태</th><th>확인</th></tr></thead><tbody>${rows.map(tr).join('')}</tbody></table>`
-      : `<div class="empty">${idxF === 'all' ? '그 기간에 글이 없어요.' : idxF === 'slow' ? '1시간 초과로 측정된 글이 아직 없어요.' : '지금 색인 중인 글이 없어요.'}</div>`;
+    const IDX_PER = 20, idxPages = Math.max(1, Math.ceil(rows.length / IDX_PER));
+    if (IDX_PG > idxPages) IDX_PG = idxPages;
+    if (IDX_PG < 1) IDX_PG = 1;
+    const pageRows = rows.slice((IDX_PG - 1) * IDX_PER, IDX_PG * IDX_PER);
+    const pgNums = [];
+    for (let i = 1; i <= idxPages; i++) {
+      if (idxPages <= 7 || i === 1 || i === idxPages || Math.abs(i - IDX_PG) <= 1) pgNums.push(i);
+      else if (pgNums[pgNums.length - 1] !== '…') pgNums.push('…');
+    }
+    const pager = idxPages > 1
+      ? `<nav class="pager" aria-label="글 등록 추적 쪽"><button class="tab" type="button" data-idxpg="${IDX_PG - 1}" ${IDX_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${pgNums.map(i => i === '…' ? '<span class="muted">…</span>' : `<button class="tab num" type="button" data-idxpg="${i}" aria-selected="${i === IDX_PG}"${i === IDX_PG ? ' aria-current="page"' : ''}>${i}</button>`).join('')}<button class="tab" type="button" data-idxpg="${IDX_PG + 1}" ${IDX_PG === idxPages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${rows.length}편</span></nav>`
+      : '';
+    box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행 시각</th><th>블로그</th><th>제목</th><th>구분</th><th>첫 노출</th><th>걸린 시간</th><th>상태</th><th>확인</th></tr></thead><tbody>${pageRows.map(tr).join('')}</tbody></table>` + pager
+      : `<div class="empty">${idxF === 'all' ? '그 기간에 측정된 글이 없어요.' : idxF === 'slow' ? '1시간 초과로 측정된 글이 아직 없어요.' : '지금 색인 중인 글이 없어요.'}</div>`;
   }
   const ST_GRP = {usage: 'usage', setup: 'rule', guide: 'rule', ptpl: 'rule', now: 'rule', chg: 'log', ver: 'log', docs: 'log', accounts: 'log', gemi: 'log', routine: 'auto', agents: 'auto', skills: 'auto', scripts: 'auto'};
   const stLast = {};
@@ -6039,9 +6052,10 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   $('missF').addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (!b) return; missF = b.dataset.mf; renderMiss(); });
   $('missSel').addEventListener('change', e => { MISS_B = e.target.value; try { localStorage.setItem('board.missb', MISS_B); } catch (err) {} renderMiss(); });
   $('missD').addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (!b) return; MISS_D = +b.dataset.md; try { localStorage.setItem('board.missd', MISS_D); } catch (err) {} renderMiss(); });
-  $('idxF').addEventListener('click', e => { const b = e.target.closest('[data-if]'); if (!b) return; idxF = b.dataset.if; renderIdx(); });
-  $('idxSel').addEventListener('change', e => { IDX_B = e.target.value; try { localStorage.setItem('board.idxb', IDX_B); } catch (err) {} renderIdx(); });
-  $('idxD').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; IDX_D = +b.dataset.id; try { localStorage.setItem('board.idxd', IDX_D); } catch (err) {} renderIdx(); });
+  $('idxF').addEventListener('click', e => { const b = e.target.closest('[data-if]'); if (!b) return; idxF = b.dataset.if; IDX_PG = 1; renderIdx(); });
+  $('idxSel').addEventListener('change', e => { IDX_B = e.target.value; IDX_PG = 1; try { localStorage.setItem('board.idxb', IDX_B); } catch (err) {} renderIdx(); });
+  $('idxD').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; IDX_D = +b.dataset.id; IDX_PG = 1; try { localStorage.setItem('board.idxd', IDX_D); } catch (err) {} renderIdx(); });
+  $('idxBox').addEventListener('click', e => { const b = e.target.closest('[data-idxpg]'); if (!b || b.disabled) return; IDX_PG = +b.dataset.idxpg; renderIdx(); const h = $('s-idx'); if (h) h.scrollIntoView({block: 'start'}); });
   renderMiss();
   renderIdx();
 
