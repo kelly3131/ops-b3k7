@@ -2752,13 +2752,18 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     /* 2026-12-04 사용자 "파인드앤픽, 에브리데이킷, 모아픽, 블룸데일리, 원데이아이템, 삭제해 어차피 못써. 요약탭에서도 삭제해": 멈춘 새 블로그 5곳을 운영판 목록에서 뺌(data/newblogs.json 기록은 그대로) */
     {id:'moodzip81', name:'무드집', ini:'무', key:'var(--k12)', tint:'var(--t12)', goal:1, kinds:{home:0, kw:0, search:1}, addr:'moodzip81', clip:'', bc:'', sales:false, test:['신규 블로그(u8): 집·인테리어·월동 정보글 하루 1편, 임시저장까지만 (11/02부터)']},
   ];
-  /* 벤치마킹(2026-10-23 사용자, 2026-12-15 SNS·세부 태그 필터 추가). sns: 네이버 블로그·유튜브 쇼츠·유튜브·스레드·인스타·틱톡·네이버 프리미엄·다음 콘텐츠뷰·워드프레스 등(생략 시 주소·태그로 자동 분류). took = 우리 규칙에 가져온 것, notes = 본 것 */
+  /* 벤치마킹(2026-10-23 사용자, 2026-12-15 SNS·세부 태그 필터 추가, 2026-12-26 수익 구조 칸 추가). sns: 네이버 블로그·유튜브 쇼츠·유튜브·크리에이터샵·스레드·인스타·틱톡·네이버 프리미엄·다음 콘텐츠뷰·워드프레스 등(생략 시 주소·태그로 자동 분류). took = 우리 규칙에 가져온 것, notes = 본 것, revenue = 수익 구조 분석(유입 동선·수익원·확인 못 한 점) */
   const BENCH = [
     /* 2026-12-26 사용자: 유튜브 쇼츠(@shindakoong) → 리틀리(litt.ly/da_koong_) → '착장 정보는 여기루' → curators.shop/da_koong_ 경로. 쇼핑커넥트·크리에이터샵 벤치마킹 */
     {name:'신다쿵 (da_koong_) 크리에이터샵', url:'https://curators.shop/da_koong_', sns:'크리에이터샵', tags:['쇼핑커넥트','착장','유튜브 쇼츠','패션'], since:'2026-12-26',
      notes:["사용자 12/26: 앞으로 유행할 것 같고 우리도 쇼츠에 집중하면서 이 방향으로 준비해 볼 만해 크리에이터샵 벤치마킹 탭을 새로 만들어 저장",
-            "[유입 경로] 유튜브 쇼츠(youtube.com/shorts/6p9MyTopVSs, '[한번쯤 이런 적 있잖아..?]🥵🥲', 28초, 12/03) → 채널(@shindakoong) 리틀리(litt.ly/da_koong_) → '착장 정보는 여기루𓂃♡' 버튼 → curators.shop/da_koong_ ('Archive of @da_koong_')",
-            "[참고] 실제 이동 주소는 네이버 크리에이터샵이 아니라 curators.shop(큐레이터스 샵)이며, 같은 리틀리 페이지에 쿠팡 파트너스 링크(link.coupang.com/a/…)와 인스타(@da_koong_)도 함께 연결됨"],
+            "[플랫폼 정체] 네이버 크리에이터샵이 아니라 주식회사 두어스(DOERS CORP., ZVZO 계열)가 운영하는 초대 기반 착장 아카이브·제휴 플랫폼 curators.shop",
+            "[구성] 인스타(@da_koong_, 팔로워 5.6만·콘텐츠 1,115개)·유튜브(@shindakoong) 연동. 아카이브(게시물별 상품 태그)·아이템(81개+, 24개 카테고리)·위시(미등록 포스트 1,002개 알림 요청) 3개 탭"],
+     revenue:["[유입 동선] 유튜브 쇼츠(6p9MyTopVSs, 28초)·인스타 → 리틀리(litt.ly/da_koong_) → ① curators.shop/da_koong_ ② 쿠팡 파트너스 ③ zv-zo.com 마켓",
+              "[수익 1 · 멀티몰 제휴 수수료] curators.shop 상품 상세에서 W컨셉·29CM·무신사·지그재그·에이블리·EQL·하고·공식몰 등 할인가/첫구매가를 비교해 주고, 어느 몰에서 사든 제휴 수수료 정산('구매 시 일정액 수수료 제공' 고지)",
+              "[수익 2 · 공구/마켓] 리틀리 '가정용 돌돌이' 및 curators.shop '마켓 D-18' 배지 상품(바디 롤러 마사지기·코트·가방 등)은 동일 운영사 커머스 플랫폼 zv-zo.com으로 연결",
+              "[수익 3 · 쿠팡 파트너스 + 협업] 리틀리 '내돈내산 다리관리템'(찜질팩·지압슬리퍼·양말·앞머리 가발)은 link.coupang.com/a/… 연결, 상단 '협업 제안' 버튼·이메일로 광고/협찬 접수",
+              "[확인 못 한 점] curators.shop 구체적 수수료율(%)/정산 조건(초대제 비공개), 구매처 버튼 클릭 시 최종 리다이렉트 URL(읽기 전용 점검)"],
      took:[]},
     /* 2026-12-26 파브 주간 분석(bench_week): 투데잇슈·곰이 검색어 상위에 반복 등장한 검증 블로그 2곳 */
     {name:'비교봄 (bigyobom)', url:'https://blog.naver.com/bigyobom/224526788659', tags:['투데잇슈','리빙·가전'], since:'2026-12-26',
@@ -3271,9 +3276,12 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const sub = showSns ? rawTags.filter(t => t !== sns) : rawTags;
     const chips = (showSns ? `<span class="uchip ${benchSnsCls(sns)}">${esc(sns)}</span>` : '')
       + (sub.length ? sub.map(t => `<span class="btag">${esc(t)}</span>`).join('') : (!rawTags.length ? '<span class="btag none">태그 미정</span>' : ''));
+    const rev = Array.isArray(b.revenue) ? b.revenue : [];
+    const hasMore = b.notes.length || b.took.length || rev.length;
     return `<article class="bcard"><div class="bt">${chips}<span class="muted" style="font-size:var(--fs-s);margin-left:auto">${esc(ymd(b.since))} 저장</span></div>
       <h3>${esc(b.name)}</h3><a class="u" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https:\/\//, ''))}</a>
-      ${b.notes.length || b.took.length ? moreBox(`<div class="mgrid">${b.notes.length ? `<div><div class="lbl">본 것</div><ul>${b.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+      ${hasMore ? moreBox(`<div class="mgrid">${b.notes.length ? `<div><div class="lbl">본 것</div><ul>${b.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+      ${rev.length ? `<div><div class="lbl">수익 구조</div><ul>${rev.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
       ${b.took.length ? `<div><div class="lbl">가져온 것</div><ul>${b.took.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}</div>`, '7.4em') : ''}</article>`;
   };
   function renderClipBench(){
