@@ -699,7 +699,8 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
   #ytCards .gcard2 .role,#ytCards .gcard2 .pausechip{font-size:var(--fs-chip);padding:2px 7px;white-space:normal;text-align:center;line-height:1.25}
   #ytCards .yt-row{grid-template-columns:64px minmax(0,1fr);gap:2px 8px}
   #ytCards .yt-links{gap:6px}
-  #blogSub{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:0;padding:4px 10px 0}
+  #blogSub{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:0;padding:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+  #blogSub .tab{padding:9px 12px 10px}
   #blogSub::-webkit-scrollbar{display:none}
   [data-sub="home:yt"] .ghead{flex-direction:column;align-items:stretch;gap:8px}
   [data-sub="home:yt"] .ghead>.row{flex-wrap:wrap;gap:6px}
