@@ -1145,6 +1145,8 @@ details.chg-jobs ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px;font-s
 .askbar .ask-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ytSum .yt-kv{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;gap:2px}
 #ytSum .yt-ksub{font-size:var(--fs-s);color:var(--muted);white-space:nowrap;margin-top:2px}
+.yt-ghr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.yt-phone-ok{font-size:var(--fs-xs);font-weight:500;color:var(--ok);white-space:nowrap;padding:1px 7px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ok) 12%,var(--solid))}
 /* 2026-12-10 답 기다리는 것: 답 제출 칸(고민 메모 칸과 같은 모양) · 정리 후보 묶음 */
 .chg-ans{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--edge)}
 .chg-ans textarea{min-height:64px}
@@ -4658,6 +4660,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       handle: '@뭐떴썰',
       url: 'https://www.youtube.com/@%EB%AD%90%EB%96%B4%EC%8D%B0',
       role: '카드뉴스 · 웃긴 쇼츠',
+      phoneOk: true,
       status: '운영 중',
       key: 'var(--k2)',
       tint: 'var(--t2)',
@@ -4682,6 +4685,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       handle: '@story-unboxing00',
       url: 'https://www.youtube.com/@story-unboxing00',
       role: '영화·예능 비하인드',
+      phoneOk: true,
       status: '1편 공개 대기',
       key: 'var(--k3)',
       tint: 'var(--t3)',
@@ -4691,7 +4695,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       views: '공개 전',
       viewsTop: '범죄도시 싱글이야 투샷 수정본 · 저작권 이상 없음',
       profile: 'Profile 17 · lucky.us0000@gmail.com',
-      extra: '전화번호 인증 완료 · 맞춤 썸네일 적용 · 참고 인생잼(@lifejam0)',
+      extra: '맞춤 썸네일 적용 · 참고 인생잼(@lifejam0)',
       next: '수정본 공개 전환 및 이전 비공개본 삭제 여부',
       links: [
         ['채널', 'https://www.youtube.com/@story-unboxing00'],
@@ -4881,7 +4885,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         + (c.coupangLink ? `<button type="button" class="lnk" data-go="coupang">쿠파스 실적 →</button>` : '');
       const row = (l, v) => v ? `<div class="yt-row"><span class="yt-l">${l}</span><span class="yt-v">${v}</span></div>` : '';
       return `<article class="gcard2${closed ? ' closed' : ''}${c.paused ? ' paused' : ''}" style="--tint:${c.tint};--key:${c.key}" data-ytid="${esc(c.id)}">
-        <button type="button" class="gh" data-yttog="${esc(c.id)}" aria-expanded="${!closed}"><span class="ghl"><span class="itile" style="color:${c.key}">${avatarHtml}</span><span style="display:block;min-width:0"><b>${esc(c.name)}</b><small>${esc(c.handle)}</small></span></span><span class="ghr">${c.paused ? `<span class="pausechip">${esc(c.paused)}</span>` : `<span class="role">${esc(c.role)}</span>`}</span></button>
+        <button type="button" class="gh" data-yttog="${esc(c.id)}" aria-expanded="${!closed}"><span class="ghl"><span class="itile" style="color:${c.key}">${avatarHtml}</span><span style="display:block;min-width:0"><b>${esc(c.name)}</b><small>${esc(c.handle)}</small></span></span><span class="ghr yt-ghr">${c.paused ? `<span class="pausechip">${esc(c.paused)}</span>` : `<span class="role">${esc(c.role)}</span>`}${c.phoneOk ? '<span class="yt-phone-ok">폰 인증 완료</span>' : ''}</span></button>
         <div class="gmain"><span class="gk">${esc(c.status)} · 공개 영상</span>
           <div class="gbig num">${esc(bigVal)}<small>${c.subs != null ? '구독 ' + c.subs.toLocaleString() + '명' : '구독 미확인'}</small></div>
         </div>
