@@ -1246,8 +1246,7 @@ details.chg-stale>summary small{font-size:var(--fs-s);color:var(--muted)}
 .wk-change{background:var(--t9);border-left:4px solid var(--k9);border-radius:var(--r-card);padding:12px 16px;margin:16px 0}
 .wk-change h3{margin-top:4px;color:var(--ink)}
 .wk-change .tw{background:var(--solid);border-radius:var(--r-s)}
-/* 2026-12-26 주간 보고 게시판 + 페이지네이션 + 상세 보기 */
-.wk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+/* 2026-12-26 주간 보고·문서·요청분석 게시판 + 페이지네이션 + 상세 보기 */
 .wk-list{display:grid;border:1px solid var(--line);border-radius:var(--r-card);background:var(--solid);overflow:hidden}
 .wk-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
 .wk-row:last-child{border-bottom:0}
@@ -6341,26 +6340,65 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
        문서 = {tab:'visit', title, date, kind, stats[{v,l}], days[{d,uv,shop,ai}], chartNote, md}. 막대 = 상위 20개 글 조회수(상품 글·AI 글), 막대 위 숫자 = 방문자 수 */
     const vbox = $('vaList');
     if (vbox) {
-      /* 2026-11-14 사용자 "요청분석 탭으로 두개 다 옮겨": tab이 없는 예전 분석(클립·연예 제목)도 이 목록에. 종류는 type, 없으면 kind */
+      /* 2026-12-26 사용자: 요청분석 목록도 아코디언 대신 게시판 + 페이지네이션 + 클릭 상세 보기로 통일 */
       const vl = AN.slice().sort(byDate);
-      vbox.innerHTML = vl.length ? vl.map(a => {
-        const days = a.days || [], mx = Math.max(1, ...days.map(x => (x.shop||0) + (x.ai||0)));
-        const chart = days.length ? `<div class="vaw"><div class="vac">${days.map((x, i) => { const m = +String(x.d).slice(5, 7), dd = +String(x.d).slice(8, 10), pm = i ? +String(days[i-1].d).slice(5, 7) : 0;
-          return `<div class="vacol" title="${esc(x.d)} · 방문자 ${x.uv ?? '-'}명 · 상품 글 ${x.shop||0}회 · AI 글 ${x.ai||0}회"><span class="u num">${x.uv ?? ''}</span><div class="vabar" style="height:${Math.round(((x.shop||0) + (x.ai||0)) / mx * 130)}px"><i class="s" style="flex:${x.shop||0} 1 0"></i><i class="a" style="flex:${x.ai||0} 1 0"></i></div><small class="num">${m !== pm ? m + '/' + dd : dd}</small></div>`; }).join('')}</div></div>
-          <div class="legend"><span class="key"><i class="sw" style="background:var(--acc)"></i>쇼핑커넥트 상품 글</span><span class="key"><i class="sw" style="background:var(--k4)"></i>AI 뉴스 글</span><span>${esc(a.chartNote||'')}</span></div>` : '';
-        /* 2026-11-13 사용자 "방문자분석 리스트로 만들어. 앞으로 다른 분석들도 요청할거니까": 분석마다 한 줄(날짜·종류·블로그·제목), 누르면 펼쳐진다.
-           문서의 type = 분석 종류(없으면 '방문자 분석'), sum = 줄 아래 한 줄 결론. 펼친 줄은 자료가 새로 와도 그대로(VAOPEN) */
-        return `<details class="acc ancard varow" data-va="${esc(a.id)}"${VAOPEN.has(a.id) ? ' open' : ''}>
-      <summary><span class="vahead"><span class="docmeta"><span class="num">${esc(ymd(a.date))}</span><span class="ktag b">${esc(a.type||(a.tab === 'visit' ? '방문자 분석' : (a.kind||'분석')))}</span>${a.type||a.tab === 'visit' ? `<span>${esc(a.kind||'')}</span>` : ''}</span><b>${esc(a.title||'')}</b>${a.sum ? `<small>${esc(a.sum)}</small>` : ''}</span></summary>
-      <div class="vabody">
-      ${(a.stats||[]).length ? `<div class="kwsum">${a.stats.map(s => `<div class="s"><b class="num">${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>` : ''}
-      ${chart}
-      <article class="md">${mdToHtml(a.md||'')}</article></div></details>`; }).join('') : '<div class="empty">아직 올라온 분석이 없어요.</div>';
-      $('vaCnt').textContent = vl.length ? vl.length + '건 · 줄을 누르면 펼쳐져요' : '';
+      if (!vl.length) {
+        vbox.innerHTML = '<div class="empty">아직 올라온 분석이 없어요.</div>';
+        $('vaCnt').textContent = '';
+      } else if (VA_SEL) {
+        const a = vl.find(x => x.id === VA_SEL);
+        if (!a) { VA_SEL = null; }
+        else {
+          const days = a.days || [], mx = Math.max(1, ...days.map(x => (x.shop||0) + (x.ai||0)));
+          const chart = days.length ? `<div class="vaw"><div class="vac">${days.map((x, i) => { const m = +String(x.d).slice(5, 7), dd = +String(x.d).slice(8, 10), pm = i ? +String(days[i-1].d).slice(5, 7) : 0;
+            return `<div class="vacol" title="${esc(x.d)} · 방문자 ${x.uv ?? '-'}명 · 상품 글 ${x.shop||0}회 · AI 글 ${x.ai||0}회"><span class="u num">${x.uv ?? ''}</span><div class="vabar" style="height:${Math.round(((x.shop||0) + (x.ai||0)) / mx * 130)}px"><i class="s" style="flex:${x.shop||0} 1 0"></i><i class="a" style="flex:${x.ai||0} 1 0"></i></div><small class="num">${m !== pm ? m + '/' + dd : dd}</small></div>`; }).join('')}</div></div>
+            <div class="legend"><span class="key"><i class="sw" style="background:var(--acc)"></i>쇼핑커넥트 상품 글</span><span class="key"><i class="sw" style="background:var(--k4)"></i>AI 뉴스 글</span><span>${esc(a.chartNote||'')}</span></div>` : '';
+          vbox.innerHTML = `<div class="wk-detail">`
+            + `<div class="wk-detail-bar"><button class="sb" type="button" data-vaback>← 목록으로</button><span class="ktag b">${esc(a.type||(a.tab === 'visit' ? '방문자 분석' : (a.kind||'분석')))}</span>${a.date ? `<time class="muted num sm">${esc(ymd(a.date))}</time>` : ''}</div>`
+            + `<h3 style="margin:0">${esc(a.title||'')}</h3>`
+            + `${(a.stats||[]).length ? `<div class="kwsum">${a.stats.map(s => `<div class="s"><b class="num">${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>` : ''}`
+            + `${chart}`
+            + `<article class="md">${mdToHtml(a.md||'')}</article></div>`;
+          $('vaCnt').textContent = vl.length + '건';
+        }
+      }
+      if (vl.length && !VA_SEL) {
+        const vPages = Math.max(1, Math.ceil(vl.length / VA_PER));
+        if (VA_PG > vPages) VA_PG = vPages;
+        if (VA_PG < 1) VA_PG = 1;
+        const vStart = (VA_PG - 1) * VA_PER;
+        const vSlice = vl.slice(vStart, vStart + VA_PER);
+        const vListHtml = `<div class="wk-list" role="list">` + vSlice.map((a, i) => {
+          const no = vl.length - (vStart + i);
+          const tag = a.type || (a.tab === 'visit' ? '방문자 분석' : (a.kind || '분석'));
+          return `<button class="wk-row" type="button" role="listitem" data-vaopen="${esc(a.id)}">`
+            + `<span class="wk-no num muted">${no}</span>`
+            + `<span class="wk-badge wk-b-weekly_trend">${esc(tag)}</span>`
+            + `<span class="wk-title">${esc(a.title || '')}${a.sum ? `<small class="muted" style="display:block;font-weight:400">${esc(a.sum)}</small>` : ''}</span>`
+            + (a.date ? `<time class="wk-date num muted">${esc(ymd(a.date))}</time>` : '')
+            + `<span class="wk-arrow muted" aria-hidden="true">›</span></button>`;
+        }).join('') + `</div>`;
+        const vPager = vPages > 1
+          ? `<nav class="pager" aria-label="요청분석 쪽"><button class="tab" type="button" data-vapg="${VA_PG - 1}" ${VA_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${Array.from({length: vPages}, (_, i) => `<button class="tab num" type="button" data-vapg="${i + 1}" aria-selected="${i + 1 === VA_PG}"${i + 1 === VA_PG ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button class="tab" type="button" data-vapg="${VA_PG + 1}" ${VA_PG === vPages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${vl.length}건</span></nav>`
+          : `<div class="muted sm" style="text-align:center;margin-top:8px">모두 ${vl.length}건</div>`;
+        vbox.innerHTML = vListHtml + vPager;
+        $('vaCnt').textContent = vl.length + '건';
+      }
     }
     /* 'anList' 구역은 11/14에 없앰(요청분석 목록으로 합침) */
     fitSoon();
   }
+  let VA_PG = 1, VA_SEL = null;
+  const VA_PER = 8;
+  $('vaList')?.addEventListener('click', e => {
+    const o = e.target.closest('[data-vaopen]');
+    if (o && o.dataset.vaopen) { VA_SEL = o.dataset.vaopen; renderAnalysis(); $('s-va')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (e.target.closest('[data-vaback]')) { VA_SEL = null; renderAnalysis(); return; }
+    const b = e.target.closest('[data-vapg]');
+    if (!b || b.disabled) return;
+    VA_PG = Number(b.dataset.vapg) || 1;
+    renderAnalysis();
+  });
   function showIsub(k){
     document.querySelectorAll('[data-isub]').forEach(b => b.setAttribute('aria-selected', b.dataset.isub === k));
     document.querySelectorAll('[data-isubp]').forEach(d => { d.hidden = d.dataset.isubp !== k; });
@@ -6748,10 +6786,10 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const latestUpd = wkDocs.map(d => d.updated || '').filter(Boolean).sort().pop() || '';
     $('wkUpd').textContent = latestUpd ? '마지막으로 올린 때 ' + latestUpd : '';
 
-    const tabs = `<div class="wk-tabs" role="tablist" aria-label="주간 보고 분류">`
-      + `<button class="tab" type="button" role="tab" data-wkfilter="all" aria-selected="${WK_FILTER === 'all'}">전체 <span class="num">${allItems.length}</span></button>`
-      + `<button class="tab" type="button" role="tab" data-wkfilter="weekly_hits" aria-selected="${WK_FILTER === 'weekly_hits'}">주간 분석 <span class="num">${hitsCnt}</span></button>`
-      + `<button class="tab" type="button" role="tab" data-wkfilter="weekly_trend" aria-selected="${WK_FILTER === 'weekly_trend'}">주간 추세 <span class="num">${trendCnt}</span></button>`
+    const tabs = `<div class="seg chg-seg" role="group" aria-label="주간 보고 분류">`
+      + `<button type="button" data-wkfilter="all" aria-pressed="${WK_FILTER === 'all'}">전체 ${allItems.length}</button>`
+      + `<button type="button" data-wkfilter="weekly_hits" aria-pressed="${WK_FILTER === 'weekly_hits'}">주간 분석 ${hitsCnt}</button>`
+      + `<button type="button" data-wkfilter="weekly_trend" aria-pressed="${WK_FILTER === 'weekly_trend'}">주간 추세 ${trendCnt}</button>`
       + `</div>`;
 
     if (WK_SEL) {
@@ -6867,13 +6905,50 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     renderWeekly();
     if (!docsList.length) { $('docTabs').innerHTML = ''; $('docBody').innerHTML = '<div class="empty">아직 올라온 문서가 없어요. Claude가 문서를 만들면 여기에 탭이 생겨요.</div>'; return; }
     const list = [...docsList].sort((a,b) => (a.order ?? 99) - (b.order ?? 99));
-    /* 2026-11-14 사용자 댓글 "글들을 보기가 힘들다. 리스트로 만들어줘": 위 탭 대신 요청분석처럼 한 줄씩(제목·고친 날), 누르면 펼쳐진다. 펼친 줄은 자료가 새로 와도 그대로(DOCOPEN) */
+    /* 2026-12-26 사용자: 문서 목록도 아코디언 대신 게시판 + 페이지네이션 + 클릭 상세 보기로 통일 */
     $('docTabs').hidden = true; $('docTabs').innerHTML = '';
-    $('docBody').innerHTML = list.map(d => `<details class="acc ancard varow docrow" data-dopen="${esc(d.id)}"${DOCOPEN.has(d.id) ? ' open' : ''}>
-      <summary><span class="dhead"><b class="dtitle">${esc(d.title || d.id)}</b>${(d.sum || DOC_SUM[d.id]) ? `<small>${esc(d.sum || DOC_SUM[d.id])}</small>` : ''}</span>${d.updated ? `<time class="num" datetime="${esc(String(d.updated).slice(0, 10))}">${esc(ymd(d.updated))}</time>` : ''}</summary>
-      <div class="vabody"><div class="docmeta"><span>파일 위치</span><span class="path">${esc(d.path || '')}</span><button class="sb" type="button" data-copy>위치 복사</button><span class="saved" data-copymsg></span></div>
-      <article class="md">${mdToHtml(d.md)}</article></div></details>`).join('');
+    const dBox = $('docBody');
+    if (DOC_SEL) {
+      const d = list.find(x => x.id === DOC_SEL);
+      if (d) {
+        dBox.innerHTML = `<div class="wk-detail">`
+          + `<div class="wk-detail-bar"><button class="sb" type="button" data-docback>← 목록으로</button><b class="wk-title" style="white-space:normal">${esc(d.title || d.id)}</b>${d.updated ? `<time class="muted num sm">${esc(ymd(d.updated))}</time>` : ''}</div>`
+          + `<div class="docmeta"><span>파일 위치</span><span class="path">${esc(d.path || '')}</span><button class="sb" type="button" data-copy>위치 복사</button><span class="saved" data-copymsg></span></div>`
+          + `<article class="md">${mdToHtml(d.md)}</article></div>`;
+        return;
+      }
+      DOC_SEL = null;
+    }
+    const dPages = Math.max(1, Math.ceil(list.length / DOC_PER));
+    if (DOC_PG > dPages) DOC_PG = dPages;
+    if (DOC_PG < 1) DOC_PG = 1;
+    const dStart = (DOC_PG - 1) * DOC_PER;
+    const dSlice = list.slice(dStart, dStart + DOC_PER);
+    const dListHtml = `<div class="wk-list" role="list">` + dSlice.map((d, i) => {
+      const no = list.length - (dStart + i);
+      const sub = d.sum || DOC_SUM[d.id] || '';
+      return `<button class="wk-row" type="button" role="listitem" data-docopen="${esc(d.id)}">`
+        + `<span class="wk-no num muted">${no}</span>`
+        + `<span class="wk-title">${esc(d.title || d.id)}${sub ? `<small class="muted" style="display:block;font-weight:400">${esc(sub)}</small>` : ''}</span>`
+        + (d.updated ? `<time class="wk-date num muted">${esc(ymd(d.updated))}</time>` : '')
+        + `<span class="wk-arrow muted" aria-hidden="true">›</span></button>`;
+    }).join('') + `</div>`;
+    const dPager = dPages > 1
+      ? `<nav class="pager" aria-label="문서 쪽"><button class="tab" type="button" data-docpg="${DOC_PG - 1}" ${DOC_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${Array.from({length: dPages}, (_, i) => `<button class="tab num" type="button" data-docpg="${i + 1}" aria-selected="${i + 1 === DOC_PG}"${i + 1 === DOC_PG ? ' aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button class="tab" type="button" data-docpg="${DOC_PG + 1}" ${DOC_PG === dPages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${list.length}개</span></nav>`
+      : `<div class="muted sm" style="text-align:center;margin-top:8px">모두 ${list.length}개</div>`;
+    dBox.innerHTML = dListHtml + dPager;
   }
+  let DOC_PG = 1, DOC_SEL = null;
+  const DOC_PER = 8;
+  $('docBody')?.addEventListener('click', e => {
+    const o = e.target.closest('[data-docopen]');
+    if (o && o.dataset.docopen) { DOC_SEL = o.dataset.docopen; renderDocs(); $('docBody').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (e.target.closest('[data-docback]')) { DOC_SEL = null; renderDocs(); return; }
+    const b = e.target.closest('[data-docpg]');
+    if (!b || b.disabled) return;
+    DOC_PG = Number(b.dataset.docpg) || 1;
+    renderDocs();
+  });
 
   /* 2026-12-14 공부 탭 쓰는 곳 고르기·태그(블로그·유튜브·릴스·AI·자동화) */
   const STUDY_CHS = ['블로그', '유튜브', '릴스', 'AI·자동화'];
