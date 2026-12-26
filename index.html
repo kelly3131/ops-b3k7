@@ -1432,22 +1432,19 @@ body{background:var(--bg);letter-spacing:-.01em}
 /* 블로그 칩 줄·답할 것 띠: 흰 면 + 그림자 */
 .crumb,.asof{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
 .askbar{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
-/* 2026-12-26 사용자 요청: 답 기다리는 것(#homeAsk) 눈에 띄게 통통 튀는 + 부드러운 강조 액션 */
-@keyframes askBounce{
-  0%,68%,100%{transform:translateY(0);box-shadow:var(--shadow),0 0 0 0 color-mix(in srgb,var(--acc) 35%,transparent)}
-  74%{transform:translateY(-6px);box-shadow:var(--shadow),0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
-  80%{transform:translateY(0);box-shadow:var(--shadow),0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
-  85%{transform:translateY(-3px);box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--acc) 12%,transparent)}
-  92%{transform:translateY(0);box-shadow:var(--shadow),0 0 0 0 transparent}
+/* 2026-12-26 사용자 요청: 답 기다리는 것(#homeAsk) 은은한 파스텔 무지개 네온 드롭섀도가 부드럽게 순환 */
+@keyframes askRainbowGlow{
+  0%{border-color:rgba(255,154,181,.55);box-shadow:var(--shadow),0 0 0 1px rgba(255,154,181,.28),0 2px 14px rgba(255,154,181,.34)}
+  17%{border-color:rgba(255,190,134,.55);box-shadow:var(--shadow),0 0 0 1px rgba(255,190,134,.28),0 2px 14px rgba(255,190,134,.34)}
+  33%{border-color:rgba(246,214,122,.58);box-shadow:var(--shadow),0 0 0 1px rgba(246,214,122,.26),0 2px 14px rgba(246,214,122,.32)}
+  50%{border-color:rgba(134,226,193,.55);box-shadow:var(--shadow),0 0 0 1px rgba(134,226,193,.28),0 2px 14px rgba(134,226,193,.34)}
+  67%{border-color:rgba(137,196,255,.58);box-shadow:var(--shadow),0 0 0 1px rgba(137,196,255,.30),0 2px 14px rgba(137,196,255,.36)}
+  83%{border-color:rgba(194,163,255,.58);box-shadow:var(--shadow),0 0 0 1px rgba(194,163,255,.30),0 2px 14px rgba(194,163,255,.36)}
+  100%{border-color:rgba(255,154,181,.55);box-shadow:var(--shadow),0 0 0 1px rgba(255,154,181,.28),0 2px 14px rgba(255,154,181,.34)}
 }
-@keyframes askArrowNudge{
-  0%,68%,100%{transform:translateX(0)}
-  76%,86%{transform:translateX(4px)}
-}
-#homeAsk{border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);animation:askBounce 3.2s cubic-bezier(.34,1.56,.64,1) infinite;will-change:transform}
-#homeAsk:hover,#homeAsk:focus-visible{animation-play-state:paused;transform:translateY(-2px);border-color:var(--acc)}
-#homeAsk i{animation:askArrowNudge 3.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){#homeAsk,#homeAsk i{animation:none!important}}
+#homeAsk{border:1px solid rgba(137,196,255,.5);animation:askRainbowGlow 7s linear infinite;will-change:box-shadow,border-color}
+#homeAsk:hover,#homeAsk:focus-visible{filter:brightness(.99)}
+@media (prefers-reduced-motion:reduce){#homeAsk{animation:none!important}}
 
 /* 카드: 흰 면 · 18px 모서리 · 옅은 그림자 + 아주 옅은 테두리 · 안쪽 여백 넉넉히 */
 .wide,.gcard2,.lcard,.card,.kpi,.bcard,.kstat,.kwbox,.kwsum .s,.todo,.cbox,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard{
