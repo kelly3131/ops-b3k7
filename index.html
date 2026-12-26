@@ -2322,7 +2322,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <button class="tab" role="tab" aria-selected="false" data-isub="weekly">주간 보고</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="ask">답 기다리는 것<span class="cnt num" data-replycnt hidden></span></button>
       <button class="tab" role="tab" aria-selected="false" data-isub="memo">고민 메모</button>
-      <button class="tab" role="tab" aria-selected="false" data-isub="todo">할 일</button>
       <button class="tab" role="tab" aria-selected="true" data-isub="kw">키워드</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="ours">정기분석</button>
       <button class="tab" role="tab" aria-selected="false" data-isub="visit">요청분석</button>
@@ -6407,7 +6406,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
   $('insSub').addEventListener('click', e => { const b = e.target.closest('[data-isub]'); if (b) showIsub(b.dataset.isub); });
   /* 2026-12-10 메뉴 정리: 주간 보고가 맨 앞·기본, 문서(옛 탐색 > 문서) 탭 추가 */
-  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['kw', 'ours', 'visit', 'weekly', 'docs', 'ask', 'memo', 'todo'].includes(k0) ? k0 : 'weekly'); }
+  { let k0 = null; try { k0 = localStorage.getItem('board.isub'); } catch (e) {} showIsub(['kw', 'ours', 'visit', 'weekly', 'docs', 'ask', 'memo'].includes(k0) ? k0 : 'weekly'); }
 
   /* 일 방문자 수(2026-10-10 사용자: 운영판에 넣어). visits/all = {updated, rows:[{date, blog, uv}]}, visits_export.py가 만든다 */
   /* 평균 사용 시간(2026-10-17 사용자): 같은 visits/all 문서의 dur = [{date, blog, sec}](네이버 통계 '평균 사용 시간'의 전체 칸, 초). 버튼으로 방문자 수와 바꿔 본다 */
