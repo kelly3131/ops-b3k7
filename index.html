@@ -675,19 +675,7 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 #ytCards .yt-links .lnk{font-size:var(--fs-s);padding:5px 10px;border-radius:var(--r-pill);background:var(--tint,var(--t5));color:var(--key);border:1px solid var(--edge);text-decoration:none;cursor:pointer;line-height:1.3;white-space:nowrap}
 #ytCards .yt-links .lnk.bench-lnk{background:var(--solid);color:var(--fg);border-color:var(--line)}
 #ytCards .yt-links .lnk:hover{filter:brightness(.96)}
-/* 2026-12-26 apple-design 기준 탭 위계: 2단계(블로그|유튜브) = 동심 알약(999px) 세그먼트 스위치, 3단계(수익 현황·예약 현황·시험 중) = 얇은 밑줄 탭 */
-[data-subbar="home"]{display:inline-flex;width:fit-content;max-width:100%;gap:2px;padding:4px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--ink) 6%,var(--bg));border:0;box-shadow:none}
-[data-subbar="home"] .tab{border:0;background:transparent;box-shadow:none;border-radius:var(--r-pill);padding:8px 24px;font-size:var(--fs-base);font-weight:500;color:var(--muted);transition:background .2s ease-out,color .2s ease-out,box-shadow .2s ease-out}
-[data-subbar="home"] .tab[aria-selected="true"]{background:var(--solid);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05),0 3px 10px rgba(0,0,0,.04)}
-[data-subbar="home"] .tab:hover:not([aria-selected="true"]){color:var(--ink)}
-#blogSub{margin-bottom:-4px;gap:6px;padding:6px 14px 0;background:var(--solid);border:1px solid var(--edge);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
-#blogSub .tab{position:relative;border:0;background:transparent;box-shadow:none;border-radius:0;padding:11px 14px 13px;font-size:var(--fs-base);font-weight:400;color:var(--muted);transition:color .2s ease-out}
-#blogSub .tab[aria-selected="true"]{background:transparent;color:var(--ink);font-weight:700;box-shadow:none}
-#blogSub .tab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2.5px;border-radius:var(--r-pill);background:var(--acc)}
-#blogSub .tab:hover:not([aria-selected="true"]){color:var(--ink)}
 @media (max-width:700px){
-  [data-subbar="home"]{width:100%}
-  [data-subbar="home"] .tab{flex:1 1 0;text-align:center;padding:8px 12px}
   #ytCards{grid-template-columns:minmax(0,1fr);gap:10px}
   #ytCards .gcard2{padding:12px}
   #ytCards .gcard2 .gh{align-items:center;gap:8px}
@@ -699,9 +687,6 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
   #ytCards .gcard2 .role,#ytCards .gcard2 .pausechip{font-size:var(--fs-chip);padding:2px 7px;white-space:normal;text-align:center;line-height:1.25}
   #ytCards .yt-row{grid-template-columns:64px minmax(0,1fr);gap:2px 8px}
   #ytCards .yt-links{gap:6px}
-  #blogSub{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:0;padding:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
-  #blogSub .tab{padding:9px 12px 10px}
-  #blogSub::-webkit-scrollbar{display:none}
   [data-sub="home:yt"] .ghead{flex-direction:column;align-items:stretch;gap:8px}
   [data-sub="home:yt"] .ghead>.row{flex-wrap:wrap;gap:6px}
 }
@@ -2012,6 +1997,64 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .ptpl-r small{display:block;color:var(--muted);font-size:var(--fs-s);margin-top:2px}
 .ptpl-f{margin:18px 0 0}
 @media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-c{padding:14px}}
+
+/* 2026-12-26 홈 탭 위계 최종(파일 맨 끝에 두어 .tabs 기본값 덮어쓰기 방지 · apple-design 기준) */
+[data-subbar="home"]{
+  display:inline-flex;width:fit-content;max-width:100%;
+  gap:2px;padding:4px;
+  border-radius:var(--r-pill);
+  background:var(--soft);border:0;box-shadow:none;
+}
+[data-subbar="home"] .tab{
+  flex:none;border:0;background:transparent;box-shadow:none;
+  border-radius:var(--r-pill);
+  padding:8px 22px;min-height:36px;
+  font-size:var(--fs-l);font-weight:500;color:var(--muted);
+  transition:background-color .2s ease-out,color .2s ease-out,box-shadow .2s ease-out;
+}
+[data-subbar="home"] .tab[aria-selected="true"]{
+  background:var(--solid);color:var(--ink);font-weight:700;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 3px 10px rgba(0,0,0,.05);
+}
+[data-subbar="home"] .tab:hover:not([aria-selected="true"]){color:var(--ink)}
+
+#blogSub{
+  display:flex;flex-wrap:nowrap;
+  width:100%;max-width:100%;
+  gap:4px;padding:0 18px;
+  border-radius:var(--r-card);
+  background:var(--solid);
+  border:1px solid var(--edge);
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  overflow-x:auto;scrollbar-width:none;
+}
+#blogSub::-webkit-scrollbar{display:none}
+#blogSub .tab{
+  position:relative;flex:none;white-space:nowrap;
+  border:0;background:transparent;box-shadow:none;border-radius:0;
+  padding:13px 16px;min-height:44px;
+  font-size:var(--fs-l);font-weight:500;color:var(--muted);
+  transition:color .2s ease-out;
+}
+#blogSub .tab:hover{color:var(--ink)}
+#blogSub .tab[aria-selected="true"]{
+  background:transparent;color:var(--ink);font-weight:700;box-shadow:none;
+}
+#blogSub .tab[aria-selected="true"]::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:0;
+  height:2.5px;border-radius:var(--r-pill);background:var(--acc);
+}
+
+@media (max-width:700px){
+  [data-subbar="home"]{width:100%}
+  [data-subbar="home"] .tab{flex:1 1 0;text-align:center;padding:8px 12px}
+  #blogSub{
+    width:100%;padding:0;margin-inline:0;gap:2px;
+    background:transparent;border:0;border-bottom:1px solid var(--line);
+    border-radius:0;box-shadow:none;
+  }
+  #blogSub .tab{padding:10px 14px 12px;font-size:var(--fs-base)}
+}
 </style>
 
 <div class="frame">
