@@ -672,9 +672,27 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 #ytCards .yt-row .yt-l{color:var(--muted);font-weight:500}
 #ytCards .yt-row .yt-v{color:var(--fg);min-width:0;overflow-wrap:anywhere;text-align:left}
 #ytCards .yt-links{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;margin-top:2px;border-top:1px solid var(--line)}
-#ytCards .yt-links .lnk{font-size:var(--fs-s);padding:4px 10px;border-radius:var(--r-pill);background:var(--tint,var(--t5));color:var(--key);border:1px solid var(--edge);text-decoration:none;cursor:pointer;line-height:1.3}
+#ytCards .yt-links .lnk{font-size:var(--fs-s);padding:5px 10px;border-radius:var(--r-pill);background:var(--tint,var(--t5));color:var(--key);border:1px solid var(--edge);text-decoration:none;cursor:pointer;line-height:1.3;white-space:nowrap}
+#ytCards .yt-links .lnk.bench-lnk{background:var(--solid);color:var(--fg);border-color:var(--line)}
 #ytCards .yt-links .lnk:hover{filter:brightness(.96)}
 #blogSub{margin-bottom:-4px}
+@media (max-width:700px){
+  #ytCards{grid-template-columns:minmax(0,1fr);gap:10px}
+  #ytCards .gcard2{padding:12px}
+  #ytCards .gcard2 .gh{align-items:center;gap:8px}
+  #ytCards .gcard2 .gh .ghl{min-width:0;gap:8px}
+  #ytCards .gcard2 .gh .itile{width:36px;height:36px}
+  #ytCards .gcard2 .gh b{font-size:var(--fs-base);word-break:keep-all}
+  #ytCards .gcard2 .gh small{font-size:var(--fs-chip);overflow-wrap:anywhere}
+  #ytCards .gcard2 .gh .ghr{height:auto;max-width:44%}
+  #ytCards .gcard2 .role,#ytCards .gcard2 .pausechip{font-size:var(--fs-chip);padding:2px 7px;white-space:normal;text-align:center;line-height:1.25}
+  #ytCards .yt-row{grid-template-columns:64px minmax(0,1fr);gap:2px 8px}
+  #ytCards .yt-links{gap:6px}
+  #blogSub{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+  #blogSub::-webkit-scrollbar{display:none}
+  [data-sub="home:yt"] .ghead{flex-direction:column;align-items:stretch;gap:8px}
+  [data-sub="home:yt"] .ghead>.row{flex-wrap:wrap;gap:6px}
+}
 /* 2026-11-01 사용자 댓글 '저품질됐으니 비활성화': 쉬는 블로그 카드는 연하게 + 회색 칩 */
 .gcard2.paused,.lcard.paused{opacity:.55}
 .lcard .lt .pausechip{margin-left:auto;flex:none;white-space:nowrap;font-size:var(--fs-chip);font-weight:400;padding:2px 9px;border-radius:var(--r-pill);background:var(--pill);color:var(--muted)}
@@ -2842,8 +2860,23 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      notes:["12/26 주간 bench_week에서 곰이 검색어(2027년 음력 달력 등) 2회 상위 진입(기존·검증)",
             "[기획] '2027년 음력 달력 총정리, 열두 달 초하루와 보름 날짜 한눈에' — 찾는 날짜를 표 하나로 바로 확인하게 정리(1,623자·사진 3장)"],
      took:["곰이 격일 정보 글 방향(rokokokuki-1226-8)에 표 하나로 바로 확인하는 도구·달력 글 우선 반영"]},
+    /* 2026-12-26 스토리언박싱 벤치마킹(채널정보.md 기준) */
+    {name:'인생잼 (유튜브 쇼츠 @lifejam0)', url:'https://www.youtube.com/@lifejam0/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','스토리언박싱','영화·예능 비하인드'], since:'2026-12-25',
+     notes:["스토리언박싱(@story-unboxing00) 주로 따라 할 채널. 구독 1.67만 명, 영화·드라마 명장면과 애드리브 비하인드 쇼츠(최근 12편 4.3천~63만 회)",
+            "밝은 프로필에 이름이 크고 직관적이며 명장면 + 본인 뒷이야기 호흡이 강점"], took:[]},
+    {name:'애비양애드리브 (유튜브 쇼츠 @애비양애드리브)', url:'https://www.youtube.com/@애비양애드리브/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','스토리언박싱','영화·예능 비하인드'], since:'2026-12-25',
+     notes:["스토리언박싱 보조 참고 채널. 구독 3.09천 명, 영화·예능 애드리브 비하인드 쇼츠"], took:[]},
+    {name:'주인공은? (유튜브 쇼츠 @주인공은)', url:'https://www.youtube.com/@주인공은/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','스토리언박싱','영화·예능 비하인드'], since:'2026-12-25',
+     notes:["스토리언박싱 보조 참고 채널. 구독 4.32천 명, 배우·명장면 비하인드 쇼츠"], took:[]},
+    /* 2026-12-26 돈과 소비 심리학 벤치마킹(메인보드.md 기준) */
+    {name:'심리상자 (유튜브)', url:'https://www.youtube.com/results?search_query=심리상자', sns:'유튜브', tags:['유튜브','돈과 소비 심리학','심리·옛날이야기'], since:'2026-12-24',
+     notes:["돈과 소비 심리학 롱폼 본보기 후보. 구독 4,060명, 최근 80편 중 41편이 1만 회 이상(최고 72만 회). '~~하는 사람들의 속마음' 이야기 영상, 11~21분(가운데 약 16분)"], took:[]},
+    {name:'감정의온도차 (유튜브)', url:'https://www.youtube.com/results?search_query=감정의온도차', sns:'유튜브', tags:['유튜브','돈과 소비 심리학','심리·옛날이야기'], since:'2026-12-24',
+     notes:["돈과 소비 심리학 롱폼 본보기 후보. 구독 715명, 27편 중 9편이 1만 회 이상(최고 25만 회)"], took:[]},
+    {name:'별빛잠자리이야기 (유튜브)', url:'https://www.youtube.com/results?search_query=별빛잠자리이야기', sns:'유튜브', tags:['유튜브','돈과 소비 심리학','심리·옛날이야기'], since:'2026-12-25',
+     notes:["잠들 때 듣는 옛날이야기 시험 본보기. 구독 2만 1천 명, 37편 중 34편이 1만 회 이상"], took:[]},
     /* 2026-12-25 사용자: "연예인 웃긴 쇼츠 주제 선정의 교본이야. 그걸로 정하면 되고 벤치마킹 페이지에도 넣고" → 4편을 원본 예능과 맞춰 봄 */
-    {name:'꾹꾹이 상점', url:'https://www.youtube.com/@꾹꾹이상점/shorts', tags:['웃긴 쇼츠','연예인'], since:'2026-12-25',
+    {name:'꾹꾹이 상점', url:'https://www.youtube.com/@꾹꾹이상점/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','뭐떴썰','웃긴 쇼츠','연예인'], since:'2026-12-25',
      notes:["구독자 8,470명 · 영상 4개뿐. 조회 2,017만 · 297만 · 15.8만 · 11.7만(12/25 확인)",
             "[주제] 원본에서 사람들이 이미 웃은 자리를 가져옴. 2,017만 편은 원본 23분 가운데 가장 많이 다시 본 구간, 297만 편은 5위와 13위 구간 둘을 묶음, 15.8만 편은 71위 구간",
             "[주제] 원본 댓글에 '7:55 최애장면', '12:23 쇼츠로 제발 기분 안 좋을 때마다 보고 싶어욬ㅋㅋ'가 있었음. 잘된 두 편은 소리를 꺼도 웃기고, 한 사람은 태연한데 다른 사람이 무너짐",
@@ -3080,7 +3113,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
             "인물·배경 특징: 여성 단독(설경·대나무 노천탕 뒷/옆모습: 6.9만·8.2만·5.7만), 남성+반려견·노천탕(4.0만·7.5만), 가족·아이 체험(얼음낚시), 친구 2인(찜질방 9.3만), 스키장·온천풀·기차 인파(16.1만·15.7만·5.6만·2.5만) 등 생동감 있고 화려한 색감의 컷이 빈 객실/빈 건물 컷(948~1.6K)보다 뚜렷하게 강함",
             "상세 분석·썸네일 시안 비교: 옵시디언 Youtube_upload/참고자료/오탐구여행_dangiltriplab_심층분석_20261219.md"], took:[]},
     /* 2026-12-15 사용자: "https://www.youtube.com/@staybrokr/shorts 이거 운영판 벤치마킹에 넣어줘. 유튜브 쇼츠 벤치마킹이야." */
-    {name:'스테이브로 | 숙소추천 (유튜브 쇼츠 @staybrokr)', url:'https://www.youtube.com/@staybrokr/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','여행','숙소'], since:'2026-12-15',
+    {name:'스테이브로 | 숙소추천 (유튜브 쇼츠 @staybrokr)', url:'https://www.youtube.com/@staybrokr/shorts', sns:'유튜브 쇼츠', tags:['유튜브 쇼츠','코코의 여행노트','여행','숙소'], since:'2026-12-15',
      notes:["사용자 12/15: 유튜브 쇼츠 벤치마킹. 구독자 약 2,710명(2.71천명), 쇼츠 187개(2026-06-24 가입). 채널 소개 '📍저장하고 여행갈 때 꺼내보기 / 🏨 호텔 · 풀빌라 · 오션뷰 / ✨ 가고 싶은 숙소만 모았습니다'",
             "업로드·길이: 하루 1~2편 꼴(12/11~12/15 5일간 8편), 길이 15~21초의 짧은 숙소·찜질방·료칸·글램핑 소개 쇼츠. 최근 8편 조회수 491~7,348회(후쿠오카 4인 가성비 숙소 7,348회 · 국내 료칸 4,884회 · 일본 크루즈 4,691회)",
             "제목 꼴: 이모지 1개(♨️·🔥·🌊·🏨·🇯🇵) + 계절·상황 감성 한 줄('추운 겨울엔 이런 곳이 최고!', '장 볼 필요 없이 몸만 가면 되는 국내 료칸!', '70m 온수풀에 사우나까지 있는 역대급 겨울 글램핑!') + 해시태그 5개. 제목에 숙소 이름은 안 씀",
@@ -3405,6 +3438,14 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       : `${all.length}곳`;
     box.innerHTML = list.map(b => benchCardHtml(b, true)).join('') || '<div class="empty">이 조건에 맞는 벤치마킹이 아직 없어요.</div>';
     renderClipBench(); fitSoon();
+  }
+  /* 2026-12-26 유튜브 채널별 카드에서 해당 채널 벤치마킹 필터로 바로 이동 */
+  function openBenchFor(sns, tag){
+    benchSns = sns || 'all';
+    benchTag = tag || 'all';
+    go('study', true);
+    showSub('study', 'bench');
+    renderBench();
   }
   /* 주제별 벤치마킹(2026-12-04, 사용자 12/03 "우리가 쓰는 주제를 벤치마킹할 것이 필요하다"). bench_blogs.py로 방문자 수를 읽어 고른 곳.
      자세한 표: 자료 저장소 참고자료/벤치마킹_주제별_20261204.md. 남의 글별 조회수는 알 수 없다(공감·댓글·검색 순위로 짐작). */
@@ -4370,6 +4411,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         ['채널', 'https://www.youtube.com/@cocotripnote'],
         ['머닝링크', 'https://moneying.biz/link/suckso'],
       ],
+      bench: {sns: '유튜브 쇼츠', tag: '코코의 여행노트'},
       coupangLink: true,
     },
     {
@@ -4394,6 +4436,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       links: [
         ['채널', 'https://www.youtube.com/@%EB%AD%90%EB%96%B4%EC%8D%B0'],
       ],
+      bench: {sns: '유튜브 쇼츠', tag: '뭐떴썰'},
     },
     {
       id: 'storyunbox',
@@ -4417,6 +4460,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       links: [
         ['채널', 'https://www.youtube.com/@story-unboxing00'],
       ],
+      bench: {sns: '유튜브 쇼츠', tag: '스토리언박싱'},
     },
     {
       id: 'koreanbite',
@@ -4437,6 +4481,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       extra: '에고 라이트 전체 프로필 조회에서 세션 미발견',
       next: 'youtube313100 계정 로그인 뒤 프로필 사진·핸들 가져오기',
       links: [],
+      bench: {sns: '유튜브 쇼츠', tag: 'all'},
     },
     {
       id: 'aisignal',
@@ -4460,6 +4505,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       links: [
         ['채널', 'https://www.youtube.com/@ai-signal-news'],
       ],
+      bench: {sns: '유튜브 쇼츠', tag: 'all'},
     },
     {
       id: 'moneypsy',
@@ -4480,6 +4526,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       extra: '롱폼(아껴 쓰는 사람들) · 옛날이야기(거위 줄거리) 검토',
       next: '채널 이름·개설 및 첫 방향(심리/옛날이야기) 결정',
       links: [],
+      bench: {sns: '유튜브', tag: '돈과 소비 심리학'},
     },
     {
       id: 'forsenior',
@@ -4594,6 +4641,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         ? `<img src="${c.avatar}" alt="${esc(c.name)} 프로필">`
         : esc(c.ini);
       const linkRow = (c.links || []).map(([lbl, url]) => `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">${esc(lbl)} ↗</a>`).join('')
+        + (c.bench ? `<button type="button" class="lnk bench-lnk" data-bsns-go="${esc(c.bench.sns)}" data-btag-go="${esc(c.bench.tag)}">벤치마킹 채널 →</button>` : '')
         + (c.coupangLink ? `<button type="button" class="lnk" data-go="coupang">쿠파스 실적 →</button>` : '');
       const row = (l, v) => v ? `<div class="yt-row"><span class="yt-l">${l}</span><span class="yt-v">${v}</span></div>` : '';
       return `<article class="gcard2${closed ? ' closed' : ''}${c.paused ? ' paused' : ''}" style="--tint:${c.tint};--key:${c.key}" data-ytid="${esc(c.id)}">
@@ -4617,6 +4665,11 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
 
   $('ytCards')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-bsns-go]');
+    if (b && typeof openBenchFor === 'function') {
+      openBenchFor(b.dataset.bsnsGo, b.dataset.btagGo);
+      return;
+    }
     const t = e.target.closest('[data-yttog]');
     if (t) ytToggle(t.dataset.yttog);
   });
