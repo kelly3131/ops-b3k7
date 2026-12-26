@@ -1432,19 +1432,16 @@ body{background:var(--bg);letter-spacing:-.01em}
 /* 블로그 칩 줄·답할 것 띠: 흰 면 + 그림자 */
 .crumb,.asof{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
 .askbar{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
-/* 2026-12-26 사용자 요청: 답 기다리는 것(#homeAsk) 은은한 파스텔 무지개 네온 드롭섀도가 부드럽게 순환 */
-@keyframes askRainbowGlow{
-  0%{border-color:rgba(255,154,181,.55);box-shadow:var(--shadow),0 0 0 1px rgba(255,154,181,.28),0 2px 14px rgba(255,154,181,.34)}
-  17%{border-color:rgba(255,190,134,.55);box-shadow:var(--shadow),0 0 0 1px rgba(255,190,134,.28),0 2px 14px rgba(255,190,134,.34)}
-  33%{border-color:rgba(246,214,122,.58);box-shadow:var(--shadow),0 0 0 1px rgba(246,214,122,.26),0 2px 14px rgba(246,214,122,.32)}
-  50%{border-color:rgba(134,226,193,.55);box-shadow:var(--shadow),0 0 0 1px rgba(134,226,193,.28),0 2px 14px rgba(134,226,193,.34)}
-  67%{border-color:rgba(137,196,255,.58);box-shadow:var(--shadow),0 0 0 1px rgba(137,196,255,.30),0 2px 14px rgba(137,196,255,.36)}
-  83%{border-color:rgba(194,163,255,.58);box-shadow:var(--shadow),0 0 0 1px rgba(194,163,255,.30),0 2px 14px rgba(194,163,255,.36)}
-  100%{border-color:rgba(255,154,181,.55);box-shadow:var(--shadow),0 0 0 1px rgba(255,154,181,.28),0 2px 14px rgba(255,154,181,.34)}
+/* 2026-12-26 사용자 요청: 답 기다리는 것(#homeAsk) 은은한 파스텔 무지개빛이 테두리와 그림자에 동시에 흐르도록 */
+@keyframes askRainbowFlow{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
 }
-#homeAsk{border:1px solid rgba(137,196,255,.5);animation:askRainbowGlow 7s linear infinite;will-change:box-shadow,border-color}
-#homeAsk:hover,#homeAsk:focus-visible{filter:brightness(.99)}
-@media (prefers-reduced-motion:reduce){#homeAsk{animation:none!important}}
+#homeAsk{position:relative;isolation:isolate;background:var(--solid);border:1.5px solid transparent;box-shadow:var(--shadow)}
+#homeAsk::before,#homeAsk::after{content:"";position:absolute;border-radius:calc(var(--r-card) + 2px);background:linear-gradient(90deg,#ffb3c6,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#a0c4ff,#bdb2ff,#ffc6ff,#ffb3c6);background-size:200% 100%;animation:askRainbowFlow 5.5s linear infinite;pointer-events:none}
+#homeAsk::before{inset:-2px;z-index:-1}
+#homeAsk::after{inset:-2px;z-index:-2;filter:blur(10px);opacity:.65}
+@media (prefers-reduced-motion:reduce){#homeAsk::before,#homeAsk::after{animation:none!important}}
 
 /* 카드: 흰 면 · 18px 모서리 · 옅은 그림자 + 아주 옅은 테두리 · 안쪽 여백 넉넉히 */
 .wide,.gcard2,.lcard,.card,.kpi,.bcard,.kstat,.kwbox,.kwsum .s,.todo,.cbox,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard{
