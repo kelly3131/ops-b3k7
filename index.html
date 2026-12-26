@@ -1986,16 +1986,19 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
     <div class="asof"><span title="매일 오전 8시 통계 수집 후 업데이트">매일 08:00 갱신</span><span id="sitesUpdated"></span><span id="today" class="num"></span><span class="muted" id="asof">자료를 불러오는 중이에요</span></div>
   </div>
 
-  <!-- 2026-12-10 메뉴 정리: '오늘' = 현황판 + 예약(옛 대메뉴 '예약'). 안쪽 탭은 data-subgo="<메뉴>:<탭>" ↔ data-sub (js/42 showSub) -->
+  <!-- 2026-12-26 사용자 요청: 오늘 = 블로그(현황판 · 예약) | 유튜브 -->
   <div class="tabs" data-panel="home" data-subbar="home" role="tablist" aria-label="오늘 보기">
     <button class="tab" role="tab" type="button" aria-selected="true" data-subgo="home:main">블로그</button>
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:yt">유튜브</button>
-    <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="home:rsv">예약<span class="cnt num" id="navNb" hidden></span></button>
   </div>
   <button type="button" class="askbar" id="homeAsk" data-panel="home" data-sub="home:main" data-go="reply" hidden></button>
   <div data-panel="home" data-sub="home:main" style="display:grid;gap:18px">
-    <!-- 2026-12-23 사용자 "네가 시험중이라고 하는것들 내가자꾸 까먹어", "인포그래픽으로라도", "눈에띄게": 지금 시험 중(46-changes.js renderNowTest) -->
-    <section class="ntest" id="nowTest" aria-labelledby="s-ntest" hidden></section>
+    <div class="tabs" id="blogSub" role="tablist" aria-label="블로그 보기">
+      <button class="tab" role="tab" type="button" aria-selected="true" data-bsub="main">수익 현황</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-bsub="rsv">예약 현황<span class="cnt num" id="navNb" hidden></span></button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-bsub="test">시험 중</button>
+    </div>
+    <div data-bsubp="main" style="display:grid;gap:18px">
     <!-- 2026-11-13 사용자 댓글 '제거' 두 건: 요약의 'Claude 사용량 비교' 칸과 'Claude에게 이렇게 말해 주세요' 명령 카드를 뺌 -->
     <!-- 2026-10-16 사용자: "목표를 정하면 좋을 것 같아" → 한 달 목표 세 숫자(Claude 제안, 사용자 "다 네 추천대로") -->
     <!-- 2026-10-16 사용자: 블로그마다 목표를 따로, 늘 이번 달과 다음 달 목표를 같이, 지금 실적은 전월 대비로 -->
@@ -2042,9 +2045,28 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <div class="wh"><h2 id="s-links">바로가기</h2><span class="muted">실적·수익은 그 계정으로 로그인돼 있어야 열려요</span></div>
       <div class="lgrid" id="links"></div>
     </section>
+    </div>
+    <section class="wide" aria-labelledby="s-newb" data-bsubp="rsv" hidden>
+      <div class="wh"><h2 id="s-newb">예약 확인</h2><span class="muted" id="nbWhen"></span></div>
+      <div class="row between">
+        <div class="seg" id="nbDay" role="group" aria-label="볼 날"></div>
+        <span class="nblegend"><span><i class="nbd ok"></i>예약 완료</span><span><i class="nbd slot"></i>시각만 잡음</span><span><i class="nbd"></i>빈 자리</span></span>
+      </div>
+      <div class="kwcmp" id="nbSum"><div class="empty">불러오는 중이에요.</div></div>
+      <div class="nbgrid" id="nbGrid"></div>
+      <div id="nbWait"></div>
+      <div class="fnote"><p class="foot">실명계정은 큐·무드집 하루 5편, 나머지 5곳 하루 3편이 목표예요(애드포스트 시험 기간 하늘아래·곰이 4편). <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="예약 완료 = 예약 버튼까지 눌러 네이버 예약 목록에 들어간 글(게시물 상태 기록·예약 기록에서 읽어요)
+시각만 잡음 = 예약 시각은 정했는데 예약 완료 기록이 아직 없는 글
+로그인 필요 = 로그인이 풀려 예약을 못 하고 기다리는 글
+예약을 마치면 그 회차가 자동으로 이 화면을 고쳐요">?</span></p></div>
+    </section>
+    <div data-bsubp="test" hidden style="display:grid;gap:18px">
+      <!-- 2026-12-23 사용자 "네가 시험중이라고 하는것들 내가자꾸 까먹어", "인포그래픽으로라도", "눈에띄게": 지금 시험 중(46-changes.js renderNowTest) -->
+      <section class="ntest" id="nowTest" aria-labelledby="s-ntest" hidden></section>
+    </div>
   </div>
 
-  <!-- 2026-12-26 사용자 요청: 오늘 메뉴 아래 블로그 | 유튜브 | 예약 탭 구성. 블로그별 목표 카드와 같은 모양(.ggrid/.gcard2) -->
+  <!-- 2026-12-26 사용자 요청: 오늘 메뉴 아래 블로그 | 유튜브 탭 구성. 블로그별 목표 카드와 같은 모양(.ggrid/.gcard2) -->
   <div data-panel="home" data-sub="home:yt" hidden style="display:grid;gap:18px">
     <div class="kpis" id="ytSum"><div class="empty">유튜브 현황을 불러오는 중이에요.</div></div>
     <section class="wide flat" aria-labelledby="s-yt">
@@ -2054,21 +2076,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
       <div class="fnote"><p class="foot">채널·구독자·조회수는 옵시디언 <code>Youtube_upload/메인보드.md</code> 기준(2026.12.23~26) · 코코 쿠팡 클릭·주문은 수집된 최신 쿠파스 자료가 있으면 자동으로 바뀌어요.</p></div>
     </section>
   </div>
-
-  <section class="wide" aria-labelledby="s-newb" data-panel="home" data-sub="home:rsv" hidden>
-    <div class="wh"><h2 id="s-newb">예약 확인</h2><span class="muted" id="nbWhen"></span></div>
-    <div class="row between">
-      <div class="seg" id="nbDay" role="group" aria-label="볼 날"></div>
-      <span class="nblegend"><span><i class="nbd ok"></i>예약 완료</span><span><i class="nbd slot"></i>시각만 잡음</span><span><i class="nbd"></i>빈 자리</span></span>
-    </div>
-    <div class="kwcmp" id="nbSum"><div class="empty">불러오는 중이에요.</div></div>
-    <div class="nbgrid" id="nbGrid"></div>
-    <div id="nbWait"></div>
-    <div class="fnote"><p class="foot">실명계정은 큐·무드집 하루 5편, 나머지 5곳 하루 3편이 목표예요(애드포스트 시험 기간 하늘아래·곰이 4편). <span class="qi" tabindex="0" role="button" aria-label="설명 보기" data-tip="예약 완료 = 예약 버튼까지 눌러 네이버 예약 목록에 들어간 글(게시물 상태 기록·예약 기록에서 읽어요)
-시각만 잡음 = 예약 시각은 정했는데 예약 완료 기록이 아직 없는 글
-로그인 필요 = 로그인이 풀려 예약을 못 하고 기다리는 글
-예약을 마치면 그 회차가 자동으로 이 화면을 고쳐요">?</span></p></div>
-  </section>
 
 
   <!-- 2026-11-13 사용자 댓글 "'글별조회'메뉴 안에 탭으로 넣어": 게시글 누락 체크를 요약에서 글별 조회 메뉴의 두 번째 탭으로 옮김 -->
@@ -5649,7 +5656,19 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   /* 메뉴 안쪽 탭: 버튼 data-subgo="<메뉴>:<탭>" ↔ 내용 data-sub="<메뉴>:<탭>"(data-panel도 같이 단다). 고른 탭은 이 브라우저에 기억 */
   const SUB_DEF = {home: 'main', reply: 'ask', study: 'notes'}, SUB_CUR = {};
   let curPanel = 'home';
+  function showBsub(k){
+    if (k !== 'rsv' && k !== 'test') k = 'main';
+    document.querySelectorAll('[data-bsub]').forEach(b => b.setAttribute('aria-selected', b.dataset.bsub === k));
+    document.querySelectorAll('[data-bsubp]').forEach(d => { d.hidden = d.dataset.bsubp !== k; });
+    try { localStorage.setItem('board.bsub', k); } catch (e) {}
+    if (k === 'main' && curPanel === 'home' && daily.length) setTimeout(() => { renderChart(); placeGoal(); }, 0);
+    if (k === 'test' && typeof renderNowTest === 'function') setTimeout(renderNowTest, 0);
+    if (typeof fitSoon === 'function') fitSoon();
+  }
+  $('blogSub')?.addEventListener('click', e => { const b = e.target.closest('[data-bsub]'); if (b) showBsub(b.dataset.bsub); });
+  try { showBsub(localStorage.getItem('board.bsub') || 'main'); } catch (e) { showBsub('main'); }
   function showSub(p, k){
+    if (p === 'home' && k === 'rsv') { k = 'main'; showBsub('rsv'); }
     if (!document.querySelector('[data-sub="' + p + ':' + k + '"]')) k = SUB_DEF[p];
     SUB_CUR[p] = k;
     try { localStorage.setItem('board.sub.' + p, k); } catch (e) {}
