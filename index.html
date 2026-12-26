@@ -6013,9 +6013,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       if (idxPages <= 7 || i === 1 || i === idxPages || Math.abs(i - IDX_PG) <= 1) pgNums.push(i);
       else if (pgNums[pgNums.length - 1] !== '…') pgNums.push('…');
     }
-    const pager = idxPages > 1
-      ? `<nav class="pager" aria-label="글 등록 추적 쪽"><button class="tab" type="button" data-idxpg="${IDX_PG - 1}" ${IDX_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${pgNums.map(i => i === '…' ? '<span class="muted">…</span>' : `<button class="tab num" type="button" data-idxpg="${i}" aria-selected="${i === IDX_PG}"${i === IDX_PG ? ' aria-current="page"' : ''}>${i}</button>`).join('')}<button class="tab" type="button" data-idxpg="${IDX_PG + 1}" ${IDX_PG === idxPages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${rows.length}편</span></nav>`
-      : '';
+    const pager = `<nav class="pager" aria-label="글 등록 추적 쪽"><button class="tab" type="button" data-idxpg="${IDX_PG - 1}" ${IDX_PG === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${pgNums.map(i => i === '…' ? '<span class="muted">…</span>' : `<button class="tab num" type="button" data-idxpg="${i}" aria-selected="${i === IDX_PG}"${i === IDX_PG ? ' aria-current="page"' : ''}>${i}</button>`).join('')}<button class="tab" type="button" data-idxpg="${IDX_PG + 1}" ${IDX_PG === idxPages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${rows.length}편</span></nav>`;
     box.innerHTML = rows.length ? `<table class="mtbl mblogt"><thead><tr><th>발행 시각</th><th>블로그</th><th>제목</th><th>구분</th><th>첫 노출</th><th>걸린 시간</th><th>상태</th><th>확인</th></tr></thead><tbody>${pageRows.map(tr).join('')}</tbody></table>` + pager
       : `<div class="empty">${idxF === 'all' ? '그 기간에 측정된 글이 없어요.' : idxF === 'slow' ? '1시간 초과로 측정된 글이 아직 없어요.' : '지금 색인 중인 글이 없어요.'}</div>`;
   }
