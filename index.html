@@ -1443,16 +1443,35 @@ body{background:var(--bg);letter-spacing:-.01em}
 /* 블로그 칩 줄·답할 것 띠: 흰 면 + 그림자 */
 .crumb,.asof{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
 .askbar{background:var(--solid);border:0;box-shadow:var(--shadow);border-radius:var(--r-card)}
-/* 2026-12-26 사용자 요청: 답 기다리는 것(#homeAsk) 은은한 파스텔 무지개빛이 테두리와 그림자에 동시에 흐르도록 */
+/* 2026-12-26 사용자 요청: 답 기다리는 것(#homeAsk) 안쪽은 깨끗한 흰색, 얇은 테두리와 은은한 바깥 그림자만 파스텔 무지개빛 */
 @keyframes askRainbowFlow{
   0%{background-position:0% 50%}
   100%{background-position:200% 50%}
 }
-#homeAsk{position:relative;isolation:isolate;background:var(--solid);border:1.5px solid transparent;box-shadow:var(--shadow)}
-#homeAsk::before,#homeAsk::after{content:"";position:absolute;border-radius:calc(var(--r-card) + 2px);background:linear-gradient(90deg,#ffb3c6,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#a0c4ff,#bdb2ff,#ffc6ff,#ffb3c6);background-size:200% 100%;animation:askRainbowFlow 5.5s linear infinite;pointer-events:none}
-#homeAsk::before{inset:-2px;z-index:-1}
-#homeAsk::after{inset:-2px;z-index:-2;filter:blur(10px);opacity:.65}
-@media (prefers-reduced-motion:reduce){#homeAsk::before,#homeAsk::after{animation:none!important}}
+#homeAsk{
+  position:relative;
+  border:2px solid transparent;
+  background:
+    linear-gradient(var(--solid),var(--solid)) padding-box,
+    linear-gradient(90deg,#ffb3c6,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#a0c4ff,#bdb2ff,#ffc6ff,#ffb3c6) border-box;
+  background-size:100% 100%,200% 100%;
+  box-shadow:var(--shadow);
+  animation:askRainbowFlow 6s linear infinite;
+}
+#homeAsk::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:calc(var(--r-card) + 3px);
+  background:linear-gradient(90deg,#ffb3c6,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#a0c4ff,#bdb2ff,#ffc6ff,#ffb3c6);
+  background-size:200% 100%;
+  animation:askRainbowFlow 6s linear infinite;
+  filter:blur(10px);
+  opacity:.42;
+  z-index:-1;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce){#homeAsk,#homeAsk::after{animation:none!important}}
 
 /* 카드: 흰 면 · 18px 모서리 · 옅은 그림자 + 아주 옅은 테두리 · 안쪽 여백 넉넉히 */
 .wide,.gcard2,.lcard,.card,.kpi,.bcard,.kstat,.kwbox,.kwsum .s,.todo,.cbox,.nbcard,.ncard,.cp-mcard,.us-card,.dr-tile,.rs-row,.vlcard{
