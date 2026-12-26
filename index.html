@@ -2652,11 +2652,16 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       <p class="p400-subtitle" id="p400Sub">하루 400만 원 로드맵 · 의사결정 기록</p>
       <span class="muted num p400-upd" id="p400Upd"></span>
     </div>
-    <section class="wide p400-sec" id="p400Sabae" aria-labelledby="s-p400-sabae" hidden></section>
-    <section class="wide p400-sec" id="p400Gauge" aria-labelledby="s-p400-gauge"><div class="empty">달성 게이지를 불러오는 중이에요.</div></section>
-    <section class="wide p400-sec" id="p400Engine" aria-labelledby="s-p400-engine"><div class="empty">수익 엔진 도식을 불러오는 중이에요.</div></section>
-    <section class="wide p400-sec" id="p400Exps" aria-labelledby="s-p400-exps"><div class="empty">실험 카드를 불러오는 중이에요.</div></section>
-    <section class="wide p400-sec" id="p400Log" aria-labelledby="s-p400-log"><div class="empty">의사결정 기록을 불러오는 중이에요.</div></section>
+    <div class="tabs sub" role="tablist" aria-label="400플젝 메뉴">
+      <button class="tab" role="tab" type="button" aria-selected="true" data-p400-tab="overview">개요</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-p400-tab="pipeline">파이프라인</button>
+    </div>
+    <section class="wide p400-sec" id="p400Sabae" aria-labelledby="s-p400-sabae" data-p400-view="overview" hidden></section>
+    <section class="wide p400-sec" id="p400Gauge" aria-labelledby="s-p400-gauge" data-p400-view="overview"><div class="empty">달성 게이지를 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Engine" aria-labelledby="s-p400-engine" data-p400-view="overview"><div class="empty">수익 엔진 도식을 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Exps" aria-labelledby="s-p400-exps" data-p400-view="overview"><div class="empty">실험 카드를 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Log" aria-labelledby="s-p400-log" data-p400-view="overview"><div class="empty">의사결정 기록을 불러오는 중이에요.</div></section>
+    <section class="wide p400-sec" id="p400Pipeline" aria-labelledby="s-p400-pipe" data-p400-view="pipeline" hidden><div class="empty">수익 파이프라인을 불러오는 중이에요.</div></section>
   </div>
 
   <!-- 2026-11-14 사용자 댓글 "이 안에 '벤치마킹' 메뉴를 포함해줘 … '벤치마킹' '경쟁' 탭으로": 대메뉴 '탐색'(옛 '문서') 안에 안쪽 탭 두 개. 벤치마킹 = 옛 벤치마킹 메뉴, 경쟁 = 옛 문서 내용 -->
@@ -7189,6 +7194,55 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       ${s.note ? `<p class="muted p400-sb-note">${esc(s.note)}</p>` : ''}`;
   }
 
+  let p400Tab = 'overview';
+
+  function p400ApplyTab(){
+    const panel = $('p400Panel');
+    if (!panel) return;
+    panel.querySelectorAll('[data-p400-tab]').forEach(btn => {
+      btn.setAttribute('aria-selected', btn.dataset.p400Tab === p400Tab ? 'true' : 'false');
+    });
+    panel.querySelectorAll('[data-p400-view]').forEach(sec => {
+      if (sec.id === 'p400Sabae') {
+        const doc = (typeof docs !== 'undefined' && Array.isArray(docs)) ? docs.find(d => d.id === 'proj400') : null;
+        sec.hidden = p400Tab !== 'overview' || !(doc && doc.sabae);
+        return;
+      }
+      sec.hidden = sec.dataset.p400View !== p400Tab;
+    });
+  }
+
+  function p400PipeStCls(st){
+    if (st === '운영 중') return 'p400-st-adopt';
+    if (st === '검토 중') return 'p400-st-run';
+    if (st === '나중에') return 'p400-st-wait';
+    return '';
+  }
+
+  function p400RenderPipeline(doc){
+    const el = $('p400Pipeline');
+    if (!el) return;
+    const items = (doc && Array.isArray(doc.pipelines)) ? doc.pipelines : [];
+    const cards = items.map(p => `<article class="bcard">
+        <div class="bt">
+          <span class="pill ${p400PipeStCls(p.state)}">${esc(p.state || '후보')}</span>
+          ${p.stage ? `<span class="btag">${esc(p.stage)}</span>` : ''}
+          ${p.channel ? `<span class="muted" style="font-size:var(--fs-s);margin-left:auto">${esc(p.channel)}</span>` : ''}
+        </div>
+        <h3>${esc(p.title || '')}</h3>
+        ${p.flow ? `<p class="muted" style="margin:0;font-size:var(--fs-s);line-height:1.5"><b>동선:</b> ${esc(p.flow)}</p>` : ''}
+        ${p.how ? `<p style="margin:0;font-size:var(--fs-m);line-height:1.5">${esc(p.how)}</p>` : ''}
+        ${p.ref ? `<p class="muted" style="margin:0;font-size:var(--fs-s);line-height:1.45"><b>참고:</b> ${esc(p.ref)}</p>` : ''}
+        ${p.note ? `<p class="muted" style="margin:0;font-size:var(--fs-s);line-height:1.45">${esc(p.note)}</p>` : ''}
+      </article>`).join('');
+    el.innerHTML = `<div class="wh">
+        <h2 id="s-p400-pipe">수익 파이프라인</h2>
+        <span class="muted num">${items.length}개</span>
+      </div>
+      <p class="p400-sb-intro">하루 30만 원(1단계)부터 확장할 수 있는 수익 구조 후보를 모아 둡니다.</p>
+      <div class="bgrid">${cards || '<div class="empty">아직 정리된 파이프라인이 없어요.</div>'}</div>`;
+  }
+
   function renderProj400(){
     const panel = $('p400Panel');
     if (!panel) return;
@@ -7201,9 +7255,17 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     p400RenderEngine(doc);
     p400RenderExperiments(doc);
     p400RenderDecisions(doc);
+    p400RenderPipeline(doc);
+    p400ApplyTab();
   }
 
   $('p400Panel')?.addEventListener('click', e => {
+    const tbtn = e.target.closest('[data-p400-tab]');
+    if (tbtn) {
+      p400Tab = tbtn.dataset.p400Tab || 'overview';
+      p400ApplyTab();
+      return;
+    }
     const btn = e.target.closest('[data-p400-st]');
     if (!btn) return;
     p400ExpFilter = btn.dataset.p400St || '전체';
