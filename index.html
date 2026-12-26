@@ -1604,13 +1604,70 @@ textarea,.inp,.nsearch,.nwrite input,.prd-d input,.selw>select,.ktools .selw sel
 textarea:focus-visible,.inp:focus-visible,.nsearch:focus-visible,.nwrite input:focus-visible,.prd-d input:focus-visible,.selw>select:focus-visible,.ktools .selw select:focus-visible,#scgSel:focus-visible,#chgBlog:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 30%,transparent)}
 .nwrite,.nmemo{background:var(--soft);border:0;border-radius:var(--r-card)}
 .nwrite input,.nwrite textarea,.nmemo textarea{background:var(--solid)}
-/* 2026-12-26 수정 요청: 답 기다리는 것 아코디언(--soft) 안의 버튼·입력 칸이 같은 색이라 영역이 안 보이던 문제 */
-.chg-ans textarea{background:var(--solid);border:1px solid var(--edge)}
-.chg-ans .sb,.chg-ans button.b,.chg-stale-in>.row button.b{background:var(--solid);border:1px solid var(--edge)}
-.chg-ans .sb:hover,.chg-ans button.b:hover,.chg-stale-in>.row button.b:hover{background:color-mix(in srgb,var(--ink) 5%,var(--solid));border-color:var(--edge)}
-.chg-ans .sb:disabled,.chg-ans button.b:disabled,.chg-stale-in>.row button.b:disabled{opacity:.55}
-.chg-ch .sb[aria-pressed="true"]{background:var(--accs);color:var(--acct);border-color:color-mix(in srgb,var(--acc) 35%,transparent);font-weight:700}
-.chg-ch .sb[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--acc) 14%,var(--accs));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+/* 2026-12-26 수정 요청: 답 기다리는 것 + 조회수 분석 제안 통합 목록 + 팝업(이전/다음) */
+.ask-list{display:grid;border:1px solid var(--line);border-radius:var(--r-card);background:var(--solid);overflow:hidden}
+.ask-list .empty,.ask-list .pager{padding:16px 14px}
+.ask-list .pager{border-top:1px solid var(--line);justify-content:center}
+.ask-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;padding:13px 16px;cursor:pointer;min-width:0;transition:background-color .2s ease}
+.ask-row+.ask-row{border-top:1px solid var(--line)}
+.ask-row:hover{background:color-mix(in srgb,var(--ink) 4%,var(--solid))}
+.ask-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.ask-row.done{opacity:.72}
+.ask-r-lead{display:inline-flex;align-items:center;gap:6px;flex:none}
+.ask-r-main{flex:1 1 auto;min-width:0;display:grid;gap:3px}
+.ask-r-title{font-size:var(--fs-base);font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ask-r-main small{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:var(--fs-s);color:var(--muted)}
+.ask-r-end{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--muted);font-size:var(--fs-s);white-space:nowrap}
+.ask-chev{font-style:normal;font-size:var(--fs-h);line-height:1;color:var(--faint)}
+.chg-o-ins{background:var(--accs);color:var(--acct)}
+.chg-ist-pending{background:color-mix(in srgb,var(--warn) 14%,var(--solid));color:var(--warn)}
+.chg-ist-adopt{background:color-mix(in srgb,var(--ok) 14%,var(--solid));color:var(--ok)}
+.chg-ist-hold{background:color-mix(in srgb,var(--warn) 12%,var(--solid));color:var(--warn)}
+.chg-ist-reject{background:var(--soft);color:var(--muted)}
+.ask-stale-bar{display:grid;gap:6px;padding:12px 14px;border-radius:var(--r-l);background:var(--soft);border:1px dashed var(--edge)}
+.ask-box{width:min(700px,100%);gap:14px;padding:20px 22px}
+.ask-dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ask-dh-l{display:grid;gap:6px;min-width:0}
+.ask-dh-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--fs-s)}
+.ask-pos{font-size:var(--fs-s);font-weight:700;color:var(--muted);margin-right:2px}
+.ask-dh-l h2{margin:0;font-size:var(--fs-h);font-weight:700;line-height:1.35;letter-spacing:-.015em;overflow-wrap:anywhere}
+.ask-dh-r{display:flex;align-items:center;gap:6px;flex:none}
+.ask-dh-r .sb{min-height:32px;padding:0 11px;font-size:var(--fs-s);white-space:nowrap}
+.ask-dh-r .sb:disabled{opacity:.4;cursor:default}
+.ask-dbody{display:grid;gap:14px}
+.ask-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ask-callout{margin:0;padding:10px 12px;border-radius:var(--r-l);background:var(--soft);font-size:var(--fs-m);line-height:1.55}
+.ask-callout.warn b{color:var(--warn)}
+.ask-grid{display:grid;gap:12px}
+.ask-sec{display:grid;gap:4px}
+.ask-sec p{margin:0;font-size:var(--fs-base);line-height:1.65;color:var(--ink2);white-space:pre-line}
+.ask-prop{padding:12px 14px;border-radius:var(--r-l);background:var(--accs)}
+.ask-prop .lbl{color:var(--acct)}
+.ask-prop p{color:var(--ink)}
+.ask-form{background:var(--soft);border:0;border-radius:var(--r-card);padding:14px 16px;gap:10px;margin:0;box-shadow:none}
+.ask-form.chg-ans{border-top:0;margin-top:0;padding-top:14px}
+.ask-form textarea{background:var(--solid);border:1px solid var(--edge);min-height:80px}
+.ask-form .sb:not(.dark),.ask-form button.b:not(.on){background:var(--solid);border:1px solid var(--edge)}
+.ask-form .sb:not(.dark):hover,.ask-form button.b:not(.on):hover{background:color-mix(in srgb,var(--ink) 5%,var(--solid))}
+.ask-form .sb.dark{background:var(--btn);color:var(--btn-fg);border:0}
+.ask-form .sb.dark:hover{background:var(--acct)}
+.ask-form .chg-ch .sb[aria-pressed="true"]{background:var(--accs);color:var(--acct);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);font-weight:700}
+.ask-actions{gap:8px;align-items:center}
+@media (max-width:700px){
+  .ask-row{flex-wrap:wrap;gap:6px 8px;padding:12px 14px;align-items:center}
+  .ask-r-main{flex:1 1 100%;order:3}
+  .ask-r-end{margin-left:auto}
+  .ask-box{padding:16px 14px;max-height:90vh}
+  .ask-dh{flex-direction:column;gap:10px}
+  .ask-dh-r{width:100%;justify-content:flex-end}
+  .ask-dh-r .sb{min-height:38px;flex:1 1 0;text-align:center}
+  .ask-form .chg-ch .sb{flex:1 1 100%;min-height:44px}
+  .ask-form .btns{display:flex;gap:6px}
+  .ask-form .btns .b{flex:1 1 0;min-height:44px}
+  .ask-actions .sb,.ask-actions .b{flex:1 1 auto;min-height:44px}
+  .ask-actions .saved{flex:1 1 100%}
+  #chgOpenF button{min-height:38px}
+}
 @media (min-width:701px){.kstarget{border:0;background:var(--soft)}}
 .prd{border:0;background:var(--soft)}
 .prd-d input{background:var(--solid)}
@@ -6022,9 +6079,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
      문서 = {updated, lanes:[[id, 이름]], now:[블로그별 지금 상태], items:[{id, rec, eff, until?, review?, blogs[], lane, t, n, st, src, rough?, posts?}],
              open:[{id, asked, type(ask·default·todo), blogs[], q, now, choices, chg?, src}], gaps:[{blogs[], from, to, what, why}]}
      st = applied 적용 · trial 시험 중 · ended 끝남. 절차 tasks/changes.md */
-  let CHG = null, chgBlog = 'all', chgRange = 14, chgLane = 'all', chgDate = null, chgOpenF = 'all', chgScrollKey = '', chgOpenAll = false, chgDaysAll = false;
+  let CHG = null, chgBlog = 'all', chgRange = 14, chgLane = 'all', chgDate = null, chgOpenF = 'all', chgScrollKey = '', chgOpenPg = 1, chgDaysAll = false;
+  const CHG_PER = 10;
+  let ASK_CUR = null, ASK_LIST = [], ASK_RET = null;
   let CHG_ANS = {};            /* answers 컬렉션: 물음 id → 제출한 답 문서 */
   const CHG_DRAFT = {};        /* 적다 만 글(다시 그려도 남게) */
+  const INS_DRAFT = {};        /* 제안 메모 적다 만 글 */
+  const chgResetPg = () => { chgOpenPg = 1; };
   const chgAnsSave = (o, answer, kind) => db.doc('answers/' + o.id).set({qid: o.id, q: o.q, type: o.type, answer, kind, at: new Date().toISOString(), status: 'pending'});
   try { const b = localStorage.getItem('board.chgblog'); if (b) chgBlog = b; const r = localStorage.getItem('board.chgrange'); if (r === '30' || r === '0') chgRange = +r; } catch (e) {}
   const CHG_MAIN = ['aiueoaoa2', 'anmizaaa', 'rokokokuki', 'its_real_no1', 'samjungli', 'security-lee', 'moodzip81'];
@@ -6084,39 +6145,80 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         <td class="num">${off ? '–' : r.general + ' / ' + (r.shop ? r.shop : '없음')}</td>
         <td>${esc(r.topic || '')}</td><td>${esc(r.clip || '')}</td><td>${r.track ? '함' : '<span class="muted">안 함</span>'}</td>
         <td>${(r.jobs || []).length ? `<details class="acc chg-jobs"><summary>${r.jobs.length}개</summary><ul>${r.jobs.map(j => `<li>${esc(j)}</li>`).join('')}</ul></details>` : `<span class="muted">${off ? '–' : '정해진 회차 없음'}</span>`}</td></tr>`; }).join('')}</tbody></table>`;
-    /* ② 답 기다리는 것 */
-    const oc = {ask: 0, default: 0, todo: 0}; opens.forEach(o => { oc[o.type] = (oc[o.type] || 0) + 1; });
-    $('chgOpenCnt').textContent = opens.length ? `물어 둔 것 ${oc.ask} · Claude가 정한 것 ${oc.default} · 직접 하실 일 ${oc.todo}` : '';
-    $('chgOpenF').innerHTML = [['all', '전체 ' + opens.length], ['ask', '물어 둔 것 ' + oc.ask], ['default', 'Claude가 정한 것 ' + oc.default], ['todo', '직접 하실 일 ' + oc.todo]].map(([k, l]) => `<button type="button" data-chgof="${k}" aria-pressed="${chgOpenF === k}">${l}</button>`).join('');
-    /* 2026-12-10 사용자 "따로적어서 너한테 제출하는칸 만들어 … (고민 메모) 그거랑 똑같이해": 항목마다 답 칸. 저장 = answers/<물음 id>(status pending)
-       → answers_collect.py(접수함 확인 때, 모델 안 씀)가 변경 기록에 적는다. 오래돼 뜻이 없어진 물음(o.stale = 이유)은 '정리 후보'로 접어 둔다 */
+    /* ② 답 기다리는 것 + 조회수 분석 제안 통합 목록 (2026-12-26) */
     const sent = o => CHG_ANS[o.id] && CHG_ANS[o.id].status !== 'error' ? CHG_ANS[o.id] : null;
-    const card = o => { const k = 'chgo|' + o.id, days = Math.round((Date.parse(t) - Date.parse(o.asked)) / 86400e3), a = sent(o), er = CHG_ANS[o.id] && CHG_ANS[o.id].status === 'error' ? CHG_ANS[o.id] : null;
-      const ch = String(o.choices || '').split(/\s*\|\s*|\s+\/\s+/).map(s => s.trim()).filter(Boolean);
-      const val = CHG_DRAFT[o.id] != null ? CHG_DRAFT[o.id] : (a && a.kind !== 'close' ? a.answer || '' : '');
-      const state = a ? `<span class="chg-tag chg-t-sent">${a.status === 'done' ? '기록됨' : a.kind === 'close' ? '닫기 제출됨' : '제출됨(반영 대기)'}</span>` : '';
-      return `<details class="acc ancard varow docrow" data-gopen="${esc(k)}"${GOPEN.has(k) ? ' open' : ''}><summary>${o.no ? `<b class="chg-no num" title="이 번호로 Claude에게 물어보세요(예: 12번 무슨 뜻이야?)">${o.no}번</b>` : ''}<span class="chg-tag chg-o-${esc(o.type)}">${esc(CHG_OT[o.type] || o.type)}</span><span class="dhead"><b class="dtitle">${esc(o.q)}</b><small>${chgSw(o.blogs)}${o.type !== 'todo' && days >= 7 ? ` <span class="chg-warn">${days}일째</span>` : ''}</small></span>${state}<time class="num">${chgMd(o.asked)}</time></summary>
-        <div class="vabody">${o.stale ? `<p class="chg-p chg-q"><b>정리 후보인 까닭</b> ${esc(o.stale)}</p>` : ''}${o.now ? `<p class="chg-p"><b>지금은</b> ${esc(o.now)}</p>` : ''}${o.src ? `<p class="gsrc">적힌 곳 <span class="path">${esc(o.src)}</span></p>` : ''}
-        <div class="chg-ans" data-chgans="${esc(o.id)}">
-          ${a ? `<p class="chg-p chg-sent"><b>${a.kind === 'close' ? '이제 필요 없음으로 닫았어요' : '제출한 답'}</b>${a.kind === 'close' ? '' : ' ' + esc(a.answer || '')}<small>${esc(ymd(String(a.at || '').slice(0, 10)))} · ${a.status === 'done' ? '변경 기록에 적었어요. 다음 화면 갱신 때 목록에서 빠져요.' : 'Claude가 다음 확인 때(보통 몇 시간 안) 기록해요. 그 전에는 고쳐서 다시 제출할 수 있어요.'}</small></p>` : ''}
-          ${er ? `<p class="chg-p chg-warn">기록하지 못했어요: ${esc(er.result || '')}</p>` : ''}
-          ${a && a.status === 'done' ? '' : `${ch.length ? `<div class="chg-ch" role="group" aria-label="고를 것">${ch.map(c => `<button type="button" class="sb" data-chgpick="${esc(c)}" aria-pressed="${val === c}" ${canWrite ? '' : 'disabled'}>${esc(c)}</button>`).join('')}</div>` : ''}
-          <label class="lbl" for="chga-${esc(o.id)}">${o.type === 'todo' ? '하셨으면 한 줄 적어 주세요' : ch.length ? '위에서 고르거나 직접 적어 주세요' : '답을 적어 주세요'}</label>
-          <textarea id="chga-${esc(o.id)}" data-chgtxt placeholder="${o.type === 'todo' ? '예: 했어 / 안 할 거야' : '예: 그대로 해 / 이렇게 바꿔 줘 …'}" ${canWrite ? '' : 'disabled'}>${esc(val)}</textarea>
-          <div class="row"><button type="button" class="b" data-chgsend ${canWrite ? '' : 'disabled'}>${a ? '고쳐서 다시 제출' : '답 제출'}</button><button type="button" class="sb" data-chgclose ${canWrite ? '' : 'disabled'}>이제 필요 없음</button><span class="saved" data-chgmsg role="status"></span></div>`}
-        </div></div></details>`; };
-    const ol = opens.filter(o => (chgOpenF === 'all' || o.type === chgOpenF) && !o.stale);
-    const stl = opens.filter(o => (chgOpenF === 'all' || o.type === chgOpenF) && o.stale), stLeft = stl.filter(o => !sent(o));
-    const olShow = chgOpenAll ? ol : ol.slice(0, 5);
-    /* 2026-12-10 메뉴 정리: 답할 것 개수 = 정리 후보가 아니고 아직 제출하지 않은 것. 큰 메뉴 '답하기' 숫자와 '오늘' 맨 위 띠 */
-    { const need = opens.filter(o => !o.stale && !sent(o)).length, stn = opens.filter(o => o.stale && !sent(o)).length;
-      document.querySelectorAll('[data-replycnt]').forEach(el => { el.textContent = need; el.hidden = !need; });
-      const hb = $('homeAsk'); if (hb) { hb.dataset.empty = need || stn ? '' : '1'; hb.hidden = !(need || stn) || curPanel !== 'home' || SUB_CUR.home !== 'main';
-        hb.innerHTML = `<b>답 기다리는 것 ${need}개</b>${stn ? `<span>정리 후보 ${stn}개</span>` : ''}<i>답하러 가기 →</i>`; } }
-    $('chgOpen').innerHTML = (ol.length ? olShow.map(card).join('') + (ol.length > 5 ? `<button type="button" class="sb chg-more" data-chgoall>${chgOpenAll ? '접기' : '나머지 ' + (ol.length - 5) + '개 더 보기'}</button>` : '') : '<div class="empty">기다리는 것이 없어요.</div>')
-      + (stl.length ? `<details class="acc chg-stale" data-gopen="chgstale"${GOPEN.has('chgstale') ? ' open' : ''}><summary><b>정리 후보 ${stl.length}개</b><small>끝난 시험·없어진 기능·이미 다른 결정으로 덮인 물음이에요. 닫는 것은 직접 누르실 때만 해요.</small></summary>
-        <div class="chg-stale-in"><div class="row"><button type="button" class="b" data-chgcloseall ${canWrite && stLeft.length ? '' : 'disabled'}>${stLeft.length ? stLeft.length + '개 모두 ‘이제 필요 없음’으로 닫기' : '모두 닫기 제출됨'}</button><span class="saved" data-chgmsgall role="status"></span></div>
-        <p class="foot">하나씩 열어 보고 아직 필요한 것은 답을 적어 제출하면 돼요. 그 물음은 한꺼번에 닫기에서 빠져요.</p>${stl.map(card).join('')}</div></details>` : '');
+    const stOfIns = i => i.status || 'pending';
+    const insRawDate = i => (insDate(i) || '').replace(/\./g, '-');
+    const unifiedAll = [
+      ...opens.map(o => ({key: 'open:' + o.id, kind: 'open', id: o.id, type: o.type, stale: !!o.stale, done: !!sent(o), date: o.asked || '', title: o.q || '', data: o})),
+      ...(insights || []).map(i => ({key: 'ins:' + i.id, kind: 'ins', id: i.id, type: 'ins', stale: false, done: stOfIns(i) !== 'pending', date: insRawDate(i), title: i.title || '', data: i}))
+    ];
+    const activeAll = unifiedAll.filter(x => !x.stale);
+    const staleAll = unifiedAll.filter(x => x.stale);
+    const oc = {ask: 0, default: 0, todo: 0, ins: 0};
+    activeAll.forEach(x => { oc[x.type] = (oc[x.type] || 0) + 1; });
+    const needOpen = opens.filter(o => !o.stale && !sent(o)).length;
+    const needIns = (insights || []).filter(i => stOfIns(i) === 'pending').length;
+    const needTotal = needOpen + needIns;
+    const stn = staleAll.filter(x => !x.done).length;
+    if ($('chgOpenCnt')) $('chgOpenCnt').textContent = activeAll.length ? `답 기다림 ${needOpen} · 제안 대기 ${needIns}${staleAll.length ? ` · 정리 후보 ${staleAll.length}` : ''}` : '';
+    const fBtns = [['all', '전체 ' + activeAll.length], ['ask', '물어 둔 것 ' + oc.ask], ['default', 'Claude가 정한 것 ' + oc.default], ['todo', '직접 하실 일 ' + oc.todo], ['ins', '분석 제안 ' + oc.ins]];
+    if (staleAll.length) fBtns.push(['stale', '정리 후보 ' + staleAll.length]);
+    if (chgOpenF === 'stale' && !staleAll.length) chgOpenF = 'all';
+    if ($('chgOpenF')) $('chgOpenF').innerHTML = fBtns.map(([k, l]) => `<button type="button" data-chgof="${k}" aria-pressed="${chgOpenF === k}">${l}</button>`).join('');
+    const insTabsEl = $('insTabs');
+    if (insTabsEl) {
+      insTabsEl.hidden = chgOpenF !== 'ins';
+      if (chgOpenF === 'ins') {
+        const icnt = k => k === 'all' ? (insights || []).length : (insights || []).filter(i => stOfIns(i) === k).length;
+        insTabsEl.innerHTML = INS_TABS.map(([k, lb]) => `<button class="tab" type="button" role="tab" data-insf="${k}" aria-selected="${k === INS_F}">${lb} <span class="num muted">${icnt(k)}</span></button>`).join('');
+      }
+    }
+    /* 거르기 & 정렬: 아직 안 한 것 먼저, 그 안에서는 최신순 */
+    let askList = chgOpenF === 'stale' ? staleAll
+      : chgOpenF === 'ins' ? activeAll.filter(x => x.kind === 'ins' && (INS_F === 'all' || stOfIns(x.data) === INS_F))
+      : activeAll.filter(x => chgOpenF === 'all' || x.type === chgOpenF);
+    askList = [...askList].sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1) || String(b.date).localeCompare(String(a.date)));
+    ASK_LIST = askList;
+    const pages = Math.max(1, Math.ceil(askList.length / CHG_PER));
+    if (chgOpenPg > pages) chgOpenPg = pages;
+    const show = askList.slice((chgOpenPg - 1) * CHG_PER, chgOpenPg * CHG_PER);
+    /* 정리 후보 일괄 닫기 줄 */
+    const barEl = $('chgOpenBar');
+    if (barEl) {
+      if (chgOpenF === 'stale' && staleAll.length) {
+        const stLeft = staleAll.filter(x => !x.done);
+        barEl.innerHTML = `<div class="ask-stale-bar"><div class="row"><button type="button" class="sb" data-chgcloseall ${canWrite && stLeft.length ? '' : 'disabled'}>${stLeft.length ? stLeft.length + '개 모두 ‘이제 필요 없음’으로 닫기' : '모두 닫기 제출됨'}</button><span class="saved" data-chgmsgall role="status"></span></div><p class="foot" style="margin:0">끝난 시험·없어진 기능·이미 다른 결정으로 덮인 물음이에요. 눌러 열어 보고 아직 필요한 것은 답을 적으면 한꺼번에 닫기에서 빠져요.</p></div>`;
+      } else { barEl.innerHTML = ''; }
+    }
+    /* 배지 & 홈 안내 띠 */
+    document.querySelectorAll('[data-replycnt]').forEach(el => { el.textContent = needTotal; el.hidden = !needTotal; });
+    const hb = $('homeAsk');
+    if (hb) {
+      hb.dataset.empty = needTotal || stn ? '' : '1';
+      hb.hidden = !(needTotal || stn) || curPanel !== 'home' || SUB_CUR.home !== 'main';
+      hb.innerHTML = `<b>답 기다리는 것 ${needOpen}개</b>${needIns ? `<span>분석 제안 ${needIns}개</span>` : ''}${stn ? `<span>정리 후보 ${stn}개</span>` : ''}<i>보러 가기 →</i>`;
+    }
+    const rowHtml = item => {
+      if (item.kind === 'open') {
+        const o = item.data, days = o.asked ? Math.round((Date.parse(t) - Date.parse(o.asked)) / 86400e3) : 0, a = sent(o);
+        const state = a ? `<span class="chg-tag chg-t-sent">${a.status === 'done' ? '기록됨' : a.kind === 'close' ? '닫기 제출됨' : '제출됨'}</span>` : '';
+        return `<button type="button" class="ask-row${a ? ' done' : ''}" data-askopen="${esc(item.key)}">
+          <span class="ask-r-lead">${o.no ? `<b class="chg-no num">${o.no}번</b>` : ''}<span class="chg-tag chg-o-${esc(o.type)}">${esc(CHG_OT[o.type] || o.type)}</span></span>
+          <span class="ask-r-main"><b class="ask-r-title">${esc(o.q)}</b><small>${chgSw(o.blogs)}${o.type !== 'todo' && !a && days >= 7 ? ` <span class="chg-warn">${days}일째</span>` : ''}</small></span>
+          <span class="ask-r-end">${state}<time class="num">${chgMd(o.asked)}</time><i class="ask-chev" aria-hidden="true">›</i></span>
+        </button>`;
+      }
+      const i = item.data, st = stOfIns(i), dt = insDate(i);
+      return `<button type="button" class="ask-row${st !== 'pending' ? ' done' : ''}" data-askopen="${esc(item.key)}">
+        <span class="ask-r-lead">${i.week ? `<b class="chg-no num">${esc(String(i.week).replace(/^\d{4}-/, ''))}</b>` : ''}<span class="chg-tag chg-o-ins">분석 제안</span></span>
+        <span class="ask-r-main"><b class="ask-r-title">${esc(i.title)}</b><small><span>근거 강도 <b style="color:${CONF[i.confidence] || 'var(--muted)'}">${esc(i.confidence || '-')}</b></span></small></span>
+        <span class="ask-r-end"><span class="chg-tag chg-ist-${esc(st)}">${esc(STATUS[st] || st)}</span>${dt ? `<time class="num">${esc(dt.slice(5).replace('.', '/'))}</time>` : ''}<i class="ask-chev" aria-hidden="true">›</i></span>
+      </button>`;
+    };
+    const pager = pages > 1 ? `<nav class="pager" aria-label="답 기다리는 것 쪽"><button class="tab" type="button" data-chgpg="${chgOpenPg - 1}" ${chgOpenPg === 1 ? 'disabled' : ''} aria-label="앞 쪽">‹</button>${Array.from({length: pages}, (_, idx) => `<button class="tab num" type="button" data-chgpg="${idx + 1}" aria-selected="${idx + 1 === chgOpenPg}"${idx + 1 === chgOpenPg ? ' aria-current="page"' : ''}>${idx + 1}</button>`).join('')}<button class="tab" type="button" data-chgpg="${chgOpenPg + 1}" ${chgOpenPg === pages ? 'disabled' : ''} aria-label="다음 쪽">›</button><span class="muted sm" style="margin-left:6px">모두 ${askList.length}개</span></nav>` : '';
+    if ($('chgOpen')) $('chgOpen').innerHTML = show.length ? show.map(rowHtml).join('') + pager : `<div class="empty">${chgOpenF === 'stale' ? '정리 후보가 없어요.' : chgOpenF === 'ins' ? `${(INS_TABS.find(x => x[0] === INS_F) || ['', ''])[1]} 상태인 제안이 없어요.` : '기다리는 것이 없어요.'}</div>`;
+    if (ASK_CUR && $('askModal') && !$('askModal').hidden) renderAskModal();
     /* ③ 바뀐 일: 고르기 */
     const sel = $('chgBlog'), ids = (CHG.now || []).map(r => r.id);
     if (chgBlog !== 'all' && !ids.includes(chgBlog)) chgBlog = 'all';
@@ -6181,8 +6283,92 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const has = CHG && (CHG.items || []).some(it => set.has(it.eff));
     return `<p class="foot chg-cf">${has ? '<span class="chg-key"><i class="chg-dot chg-s-applied"></i>그날 바뀐 일(누르면 변경 기록)</span>' : ''}${miss.length ? `<span>자료 없는 날 ${esc(miss.slice(-8).join(' · '))}${miss.length > 8 ? ' 등 ' + miss.length + '일' : ''} — 선은 이어져 보여도 그날 숫자는 없어요.</span>` : ''}</p>`;
   }
+  function renderAskModal(){
+    const dlg = $('askModal'); if (!dlg || !ASK_CUR) return;
+    const opens = (CHG && CHG.open) || [];
+    const t = kst();
+    const sent = o => CHG_ANS[o.id] && CHG_ANS[o.id].status !== 'error' ? CHG_ANS[o.id] : null;
+    let item = ASK_LIST.find(x => x.key === ASK_CUR);
+    if (!item) {
+      if (ASK_CUR.startsWith('open:')) { const o = opens.find(x => x.id === ASK_CUR.slice(5)); if (o) item = {key: ASK_CUR, kind: 'open', id: o.id, type: o.type, stale: !!o.stale, done: !!sent(o), date: o.asked || '', title: o.q || '', data: o}; }
+      else if (ASK_CUR.startsWith('ins:')) { const i = (insights || []).find(x => x.id === ASK_CUR.slice(4)); if (i) item = {key: ASK_CUR, kind: 'ins', id: i.id, type: 'ins', stale: false, done: (i.status || 'pending') !== 'pending', date: (insDate(i) || '').replace(/\./g, '-'), title: i.title || '', data: i}; }
+    }
+    if (!item) { closeAskModal(); return; }
+    const idx = ASK_LIST.findIndex(x => x.key === ASK_CUR);
+    $('askPrev').disabled = idx <= 0;
+    $('askNext').disabled = idx < 0 || idx >= ASK_LIST.length - 1;
+    const posTxt = idx >= 0 ? `<span class="ask-pos num">${idx + 1} / ${ASK_LIST.length}</span>` : '';
+    if (item.kind === 'open') {
+      const o = item.data, days = o.asked ? Math.round((Date.parse(t) - Date.parse(o.asked)) / 86400e3) : 0;
+      const a = sent(o), er = CHG_ANS[o.id] && CHG_ANS[o.id].status === 'error' ? CHG_ANS[o.id] : null;
+      const ch = String(o.choices || '').split(/\s*\|\s*|\s+\/\s+/).map(s => s.trim()).filter(Boolean);
+      const val = CHG_DRAFT[o.id] != null ? CHG_DRAFT[o.id] : (a && a.kind !== 'close' ? a.answer || '' : '');
+      const state = a ? `<span class="chg-tag chg-t-sent">${a.status === 'done' ? '기록됨' : a.kind === 'close' ? '닫기 제출됨' : '제출됨(반영 대기)'}</span>` : '';
+      $('askDlgMeta').innerHTML = `${posTxt}${o.no ? `<b class="chg-no num">${o.no}번</b>` : ''}<span class="chg-tag chg-o-${esc(o.type)}">${esc(CHG_OT[o.type] || o.type)}</span>${state}<time class="num muted">${chgMd(o.asked)}</time>${o.type !== 'todo' && !a && days >= 7 ? `<span class="chg-warn">${days}일째</span>` : ''}`;
+      $('askDlgTitle').textContent = o.q || '';
+      $('askDlgBody').innerHTML = `
+        <div class="ask-meta-row">${chgSw(o.blogs)}${o.src ? `<span class="path">${esc(o.src)}</span>` : ''}</div>
+        ${o.stale ? `<p class="ask-callout warn"><b>정리 후보인 까닭</b> ${esc(o.stale)}</p>` : ''}
+        ${o.now ? `<div class="ask-sec"><span class="lbl">지금은</span><p>${esc(o.now)}</p></div>` : ''}
+        <div class="chg-ans ask-form" data-chgans="${esc(o.id)}">
+          ${a ? `<p class="chg-p chg-sent"><b>${a.kind === 'close' ? '이제 필요 없음으로 닫았어요' : '제출한 답'}</b>${a.kind === 'close' ? '' : ' ' + esc(a.answer || '')}<small>${esc(ymd(String(a.at || '').slice(0, 10)))} · ${a.status === 'done' ? '변경 기록에 적었어요. 다음 화면 갱신 때 목록에서 빠져요.' : 'Claude가 다음 확인 때(보통 몇 시간 안) 기록해요. 그 전에는 고쳐서 다시 제출할 수 있어요.'}</small></p>` : ''}
+          ${er ? `<p class="chg-p chg-warn">기록하지 못했어요: ${esc(er.result || '')}</p>` : ''}
+          ${a && a.status === 'done' ? '' : `${ch.length ? `<div class="chg-ch" role="group" aria-label="고를 것">${ch.map(c => `<button type="button" class="sb" data-chgpick="${esc(c)}" aria-pressed="${val === c}" ${canWrite ? '' : 'disabled'}>${esc(c)}</button>`).join('')}</div>` : ''}
+          <label class="lbl" for="ask-chga-${esc(o.id)}">${o.type === 'todo' ? '하셨으면 한 줄 적어 주세요' : ch.length ? '위에서 고르거나 직접 적어 주세요' : '답을 적어 주세요'}</label>
+          <textarea id="ask-chga-${esc(o.id)}" data-chgtxt placeholder="${o.type === 'todo' ? '예: 했어 / 안 할 거야' : '예: 그대로 해 / 이렇게 바꿔 줘 …'}" ${canWrite ? '' : 'disabled'}>${esc(val)}</textarea>
+          <div class="row ask-actions"><button type="button" class="sb dark" data-chgsend ${canWrite ? '' : 'disabled'}>${a ? '고쳐서 다시 제출' : '답 제출'}</button><button type="button" class="sb" data-chgclose ${canWrite ? '' : 'disabled'}>이제 필요 없음</button><span class="saved" data-chgmsg role="status"></span></div>`}
+        </div>`;
+    } else {
+      const i = item.data, st = i.status || 'pending', dt = insDate(i);
+      const noteVal = INS_DRAFT[i.id] != null ? INS_DRAFT[i.id] : (i.note || '');
+      $('askDlgMeta').innerHTML = `${posTxt}${i.week ? `<b class="chg-no num">${esc(i.week)}</b>` : ''}<span class="chg-tag chg-o-ins">분석 제안</span><span class="chg-tag chg-ist-${esc(st)}">${esc(STATUS[st] || st)}</span>${dt ? `<time class="num muted">${esc(dt)} 올림</time>` : ''}<span class="muted">근거 강도 <b style="color:${CONF[i.confidence] || 'var(--muted)'}">${esc(i.confidence || '-')}</b></span>`;
+      $('askDlgTitle').textContent = i.title || '';
+      $('askDlgBody').innerHTML = `
+        <div class="ask-grid">
+          <div class="ask-sec"><span class="lbl">발견한 것</span><p>${esc(i.finding || '')}</p></div>
+          <div class="ask-sec"><span class="lbl">근거 (숫자)</span><p class="muted">${esc(i.evidence || '')}</p></div>
+          <div class="ask-sec ask-prop"><span class="lbl">제안</span><p>${esc(i.proposal || '')}</p></div>
+        </div>
+        <div class="card ask-form" data-id="${esc(i.id)}">
+          <div class="btns">${['adopt', 'hold', 'reject'].map(s => `<button type="button" class="b ${s} ${st === s ? 'on' : ''}" data-act="${s}" ${canWrite ? '' : 'disabled'}>${STATUS[s]}</button>`).join('')}</div>
+          <label class="lbl" for="ask-n-${esc(i.id)}">메모 (왜 그렇게 판단했는지)</label>
+          <textarea id="ask-n-${esc(i.id)}" data-instxt="${esc(i.id)}" ${canWrite ? '' : 'disabled'}>${esc(noteVal)}</textarea>
+          <div class="row ask-actions"><button type="button" class="sb dark" data-act="note" ${canWrite ? '' : 'disabled'}>메모 저장</button><span class="saved" data-msg role="status"></span></div>
+          ${i.noteSync === 'pending' ? '<p class="muted sm" style="margin:0">가이드 반영 기다리는 중 (다음 확인 때 Claude가 가이드·로직에 옮겨요)</p>' : i.noteSync === 'done' && i.noteApplied ? `<p class="muted sm" style="margin:0">가이드 반영${i.noteAppliedAt ? ' ' + esc(String(i.noteAppliedAt).slice(5, 10).replace('-', '/')) : ''}: ${esc(i.noteApplied)}</p>` : i.noteSync === 'ask' && i.noteApplied ? `<p class="sm" style="margin:0;color:var(--warn)">반영 보류: ${esc(i.noteApplied)}</p>` : ''}
+        </div>`;
+    }
+  }
+  function openAskModal(key, ret){
+    ASK_CUR = key;
+    ASK_RET = ret || document.activeElement;
+    const dlg = $('askModal'); if (!dlg) return;
+    renderAskModal();
+    dlg.hidden = false;
+    $('askClose').focus();
+  }
+  function closeAskModal(){
+    const dlg = $('askModal'); if (!dlg || dlg.hidden) return;
+    dlg.hidden = true;
+    ASK_CUR = null;
+    if (ASK_RET && ASK_RET.focus) { try { ASK_RET.focus(); } catch (e) {} }
+    ASK_RET = null;
+  }
+  function stepAskModal(dir){
+    const idx = ASK_LIST.findIndex(x => x.key === ASK_CUR);
+    const next = ASK_LIST[idx + dir];
+    if (!next) return;
+    ASK_CUR = next.key;
+    const targetPg = Math.floor((idx + dir) / CHG_PER) + 1;
+    if (targetPg !== chgOpenPg) { chgOpenPg = targetPg; renderChanges(); }
+    else renderAskModal();
+  }
   function chgJump(date){ chgDate = date; chgLane = 'all'; chgBlog = 'all'; if (chgRange === 14 && date < chgAdd(kst(), -13)) chgRange = 30; chgScrollKey = ''; go('setup'); showStsub('chg'); renderChanges(); const s = $('chgAxis'); if (s && s.scrollIntoView) s.scrollIntoView({block: 'center'}); }
   document.addEventListener('click', e => {
+    const ao = e.target.closest('[data-askopen]'); if (ao) { openAskModal(ao.dataset.askopen, ao); return; }
+    if (e.target.id === 'askModal' || e.target.closest('#askClose')) { closeAskModal(); return; }
+    if (e.target.closest('#askPrev')) { stepAskModal(-1); return; }
+    if (e.target.closest('#askNext')) { stepAskModal(1); return; }
+    const pg = e.target.closest('[data-chgpg]'); if (pg && !pg.disabled) { chgOpenPg = +pg.dataset.chgpg; renderChanges(); const s = $('s-chgopen'); if (s && s.scrollIntoView) s.scrollIntoView({block: 'start'}); return; }
     if (e.target.closest('[data-stsub="chg"], [data-go="setup"]')) { setTimeout(() => { chgScrollKey = ''; renderChanges(); }, 0); return; }
     const j = e.target.closest('[data-chgjump]'); if (j) { chgJump(j.dataset.chgjump); return; }
     /* 2026-11-29 사용자 "변경기록에는 제미계정 탭의 그 내용을 링크걸어놓고": 변경 기록 줄의 link.notice → 블로그 설정 > 제미 계정 탭의 그 카드로 */
@@ -6210,7 +6396,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     }
     const ca = e.target.closest('[data-chgcloseall]');
     if (ca) {
-      const left = ((CHG && CHG.open) || []).filter(x => x.stale && (chgOpenF === 'all' || x.type === chgOpenF) && !(CHG_ANS[x.id] && CHG_ANS[x.id].status !== 'error'));
+      const left = ((CHG && CHG.open) || []).filter(x => x.stale && !(CHG_ANS[x.id] && CHG_ANS[x.id].status !== 'error'));
       const msg = ca.parentNode.querySelector('[data-chgmsgall]');
       if (!left.length || !db) return;
       if (!window.confirm('정리 후보 ' + left.length + '개를 모두 ‘이제 필요 없음’으로 닫을까요?\n닫은 물음은 목록에서 빠지고, 기록은 남아요.')) return;
@@ -6219,12 +6405,28 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         .then(() => renderChanges()).catch(er => { ca.disabled = false; msg.textContent = '일부를 저장하지 못했어요: ' + (er.code || er.message || er); });
       return;
     }
-    const o = e.target.closest('[data-chgof]'); if (o) { chgOpenF = o.dataset.chgof; chgOpenAll = false; renderChanges(); return; }
-    if (e.target.closest('[data-chgoall]')) { chgOpenAll = !chgOpenAll; renderChanges(); return; }
+    const o = e.target.closest('[data-chgof]'); if (o) { chgOpenF = o.dataset.chgof; chgOpenPg = 1; renderChanges(); return; }
     if (e.target.closest('[data-chgdall]')) { chgDaysAll = true; renderChanges(); }
   });
-  document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const j = e.target.closest && e.target.closest('[data-chgjump]'); if (j) { e.preventDefault(); chgJump(j.dataset.chgjump); } });
-  document.addEventListener('input', e => { const ta = e.target; if (!ta || !ta.matches || !ta.matches('[data-chgtxt]')) return; const box = ta.closest('[data-chgans]'); if (!box) return; CHG_DRAFT[box.dataset.chgans] = ta.value; box.querySelectorAll('[data-chgpick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chgpick === ta.value)); });
+  document.addEventListener('keydown', e => {
+    const dlg = $('askModal');
+    if (dlg && !dlg.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeAskModal(); return; }
+      const inField = e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT');
+      if (!inField && e.key === 'ArrowLeft') { e.preventDefault(); stepAskModal(-1); return; }
+      if (!inField && e.key === 'ArrowRight') { e.preventDefault(); stepAskModal(1); return; }
+    }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const j = e.target.closest && e.target.closest('[data-chgjump]'); if (j) { e.preventDefault(); chgJump(j.dataset.chgjump); }
+  });
+  document.addEventListener('input', e => {
+    const ta = e.target; if (!ta || !ta.matches) return;
+    if (ta.matches('[data-instxt]')) { INS_DRAFT[ta.dataset.instxt] = ta.value; return; }
+    if (!ta.matches('[data-chgtxt]')) return;
+    const box = ta.closest('[data-chgans]'); if (!box) return;
+    CHG_DRAFT[box.dataset.chgans] = ta.value;
+    box.querySelectorAll('[data-chgpick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chgpick === ta.value));
+  });
   document.addEventListener('change', e => { if (e.target && e.target.id === 'chgBlog') { chgBlog = e.target.value; chgDate = null; try { localStorage.setItem('board.chgblog', chgBlog); } catch (er) {} renderChanges(); } });
   let view = 'strip', placeGoal = () => {};
   try { view = localStorage.getItem('board.pubview') || 'strip'; } catch (e) {}
