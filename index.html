@@ -4163,6 +4163,46 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       ms: Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`),
     };
   }
+  function usParseDate(s){
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return {
+      y, mo, d,
+      md: `${mo}/${d}`,
+      ymd: `${y}/${mo}/${d}`,
+      dow: '일월화수목금토'[dt.getUTCDay()],
+    };
+  }
+  function usBillHtml(bill){
+    let txt = '결제일 아직 몰라요';
+    if (bill && typeof bill === 'object') {
+      const st = String(bill.state || '').trim();
+      const plan = String(bill.plan || '').trim();
+      const price = String(bill.price || '').trim();
+      const tail = [plan, price].filter(Boolean).join(' ');
+      if (st === 'free') {
+        txt = '무료 · 결제 없음';
+      } else if (st === 'unknown') {
+        if (tail) txt += ` · ${tail}`;
+      } else if (st === 'ends') {
+        const dp = usParseDate(bill.next);
+        if (dp) txt = `${dp.ymd}(${dp.dow})에 끝나요 · 다음 결제 없음` + (tail ? ` · ${tail}` : '');
+      } else if (st === 'paid') {
+        const dp = usParseDate(bill.next);
+        if (dp) {
+          if (bill.cycle === 'year') {
+            txt = `결제일 ${dp.ymd}(${dp.dow}) · 1년마다` + (tail ? ` · ${tail}` : '');
+          } else if (bill.cycle === 'month') {
+            txt = `결제일 ${dp.md}(${dp.dow}) · 매달 ${dp.d}일` + (tail ? ` · ${tail}` : '');
+          }
+        }
+      }
+    }
+    return `<div class="us-note num">${esc(txt)}</div>`;
+  }
   function usTone(w, wExp, wUsed){
     return !w || wExp ? 'stale' : wUsed >= 90 ? 'bad' : wUsed >= 70 ? 'warn' : 'acc';
   }
@@ -4215,12 +4255,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         <div class="us-name">${slotHtml}<b>${esc(r.name || r.account || r.id || '')}</b>${r.sub ? `<span class="us-sub">${esc(r.sub)}</span>` : ''}${actBadge}${warnBadge}</div>
         ${pctHtml}
       </div>`;
+    const billHtml = usBillHtml(r && r.bill);
     if (isManual) {
-      return `<article class="us-card" data-tone="stale">${headHtml}<div class="us-meta">웹 전용 · 자동 사용량 조회 없음</div></article>`;
+      return `<article class="us-card" data-tone="stale">${headHtml}<div class="us-meta">웹 전용 · 자동 사용량 조회 없음</div>${billHtml}</article>`;
     }
     if (!w && !f && !(r && r.error)) {
       const idleTxt = isActive ? '아직 읽지 못했어요' : '이 계정을 켜면 사용량을 자동으로 읽어요';
-      return `<article class="us-card" data-tone="stale">${headHtml}<div class="us-meta">${esc(idleTxt)}</div></article>`;
+      return `<article class="us-card" data-tone="stale">${headHtml}<div class="us-meta">${esc(idleTxt)}</div>${billHtml}</article>`;
     }
     const barW = w && !wExp ? wUsed : 0;
     const barLabel = w && !wExp ? `${r.name || ''} 주간 사용량 ${wUsed}%` : `${r.name || ''} 주간 사용량`;
@@ -4255,7 +4296,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       ${headHtml}
       <div class="us-bar" role="progressbar" aria-valuenow="${barW}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(barLabel)}"><span style="width:${barW}%"></span></div>
       <div class="us-meta num">${esc(meta)}</div>
-      ${fiveHtml}${noteHtml}${errHtml}${extraHtml}
+      ${fiveHtml}${billHtml}${noteHtml}${errHtml}${extraHtml}
     </article>`;
   }
   function renderUsage(){
