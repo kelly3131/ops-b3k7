@@ -2055,8 +2055,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 #goals .g-links{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;margin-top:4px;border-top:1px solid var(--line)}
 #goals .g-links .lnk{font-size:var(--fs-s);padding:4px 10px;border-radius:var(--r-pill);background:var(--tint,var(--t5));color:var(--key);text-decoration:none;white-space:nowrap;line-height:1.35}
 #goals .g-links .lnk:hover{filter:brightness(.95)}
-#links .lnk{color:var(--acct);text-decoration:none}
-#links .lnk:hover{text-decoration:underline}
 
 @media (max-width:700px){
   [data-subbar="home"]{width:100%}
@@ -2182,7 +2180,6 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
         <div id="uvBox" class="tw"><div class="empty">방문자 기록을 불러오는 중이에요.</div></div>
       </section>
     </div>
-    <div class="fnote" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center"><span class="muted" style="font-size:var(--fs-s)">공통 도구</span><span id="links" style="display:inline-flex;flex-wrap:wrap;gap:6px 12px;font-size:var(--fs-s)"></span></div>
     </div>
     <section class="wide" aria-labelledby="s-newb" data-bsubp="rsv" hidden>
       <div class="wh"><h2 id="s-newb">예약 확인</h2><span class="muted" id="nbWhen"></span></div>
@@ -5619,7 +5616,6 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       (b.adpost ? `<a href="https://adpost.naver.com/" target="_blank" rel="noopener">애드포스트</a>` : '') + `</div></div>`;
     /* 2026-12-04 사용자 수정 요청(바로가기 onedayitem74·everydaykit73 카드 '삭제', findandpick85 카드 '저품질난애들 삭제해'): 그 두 곳과 저품질로 멈춘 곳(GPAUSED) 카드는 바로가기에서 뺀다 */
     const LINK_HIDE = b => b.id === 'onedayitem74' || b.id === 'everydaykit73' || /저품질/.test(GPAUSED[b.id] || '');
-    if ($('links')) $('links').innerHTML = `<a class="lnk" href="https://clipcreators.naver.com/web" target="_blank" rel="noopener">클립 크리에이터 ↗</a> <a class="lnk" href="https://creator-advisor.naver.com" target="_blank" rel="noopener">크리에이터 어드바이저 ↗</a>`;
     renderBench();
     /* 2026-11-12 'ui 통일·긴 글 접기': 블로그 12곳 목표를 늘어놓던 줄은 접는 줄 안으로 */
     $('pubNote').innerHTML = '<p class="foot">벽돌 하나 = 발행된 글 한 편 · 점선 = 하루 목표 합계 ' + qi('하루 목표 = ' + ALL.map(b => b.id + ' ' + b.goal).join(', ') + ' · 예약 글은 발행된 뒤에 잡혀요.') + '</p>';
