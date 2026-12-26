@@ -680,10 +680,10 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 [data-subbar="home"] .tab{border:0;background:transparent;box-shadow:none;border-radius:var(--r-pill);padding:8px 24px;font-size:var(--fs-base);font-weight:500;color:var(--muted);transition:background .2s ease-out,color .2s ease-out,box-shadow .2s ease-out}
 [data-subbar="home"] .tab[aria-selected="true"]{background:var(--solid);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05),0 3px 10px rgba(0,0,0,.04)}
 [data-subbar="home"] .tab:hover:not([aria-selected="true"]){color:var(--ink)}
-#blogSub{margin-bottom:-4px;gap:6px;padding:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
-#blogSub .tab{position:relative;border:0;background:transparent;box-shadow:none;border-radius:0;padding:10px 14px 12px;font-size:var(--fs-base);font-weight:400;color:var(--muted);transition:color .2s ease-out}
+#blogSub{margin-bottom:-4px;gap:6px;padding:6px 14px 0;background:var(--solid);border:1px solid var(--edge);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04)}
+#blogSub .tab{position:relative;border:0;background:transparent;box-shadow:none;border-radius:0;padding:11px 14px 13px;font-size:var(--fs-base);font-weight:400;color:var(--muted);transition:color .2s ease-out}
 #blogSub .tab[aria-selected="true"]{background:transparent;color:var(--ink);font-weight:700;box-shadow:none}
-#blogSub .tab[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:var(--r-pill);background:var(--acc)}
+#blogSub .tab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2.5px;border-radius:var(--r-pill);background:var(--acc)}
 #blogSub .tab:hover:not([aria-selected="true"]){color:var(--ink)}
 @media (max-width:700px){
   [data-subbar="home"]{width:100%}
@@ -699,7 +699,7 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
   #ytCards .gcard2 .role,#ytCards .gcard2 .pausechip{font-size:var(--fs-chip);padding:2px 7px;white-space:normal;text-align:center;line-height:1.25}
   #ytCards .yt-row{grid-template-columns:64px minmax(0,1fr);gap:2px 8px}
   #ytCards .yt-links{gap:6px}
-  #blogSub{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+  #blogSub{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:0;padding:4px 10px 0}
   #blogSub::-webkit-scrollbar{display:none}
   [data-sub="home:yt"] .ghead{flex-direction:column;align-items:stretch;gap:8px}
   [data-sub="home:yt"] .ghead>.row{flex-wrap:wrap;gap:6px}
