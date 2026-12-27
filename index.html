@@ -7083,8 +7083,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
     const WK_VIDS = {
       '2026-12-26': [
-        ['소개판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261226_소개/final.mp4'],
-        ['라디오판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261226_라디오/final.mp4'],
+        ['소개판 영상 · ukenglish3131 로그인', 'https://youtu.be/GuHt6KD945A'],
+        ['라디오판 영상 · ukenglish3131 로그인', 'https://youtu.be/V4eP_yPyQh8'],
       ],
       '2026-12-19': [
         ['소개판 영상', '/Users/Shared/계정간공유/옵시디언/업무용/Youtube_upload/영상/주간보고_20261219_소개_쪼단장풍/final.mp4'],
@@ -7098,7 +7098,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         const prevItem = idx >= 0 && idx + 1 < filtered.length ? filtered[idx + 1] : null;
         const nextItem = idx > 0 ? filtered[idx - 1] : null;
         const vids = WK_VIDS[item.date] || [];
-        const vidHtml = vids.map(([lbl, vp]) => `<div class="docmeta"><span>${esc(lbl)}</span><span class="path">${esc(vp)}</span><button class="sb" type="button" data-copy>위치 복사</button><span class="saved" data-copymsg></span></div>`).join('');
+        const vidHtml = vids.map(([lbl, vp]) => {
+          const isUrl = /^https?:\/\//.test(vp);
+          const val = isUrl
+            ? `<a class="path" href="${esc(vp)}" target="_blank" rel="noopener">${esc(vp)}</a>`
+            : `<span class="path">${esc(vp)}</span>`;
+          return `<div class="docmeta"><span>${esc(lbl)}</span>${val}<button class="sb" type="button" data-copy>${isUrl ? '주소 복사' : '위치 복사'}</button><span class="saved" data-copymsg></span></div>`;
+        }).join('');
         box.innerHTML = tabs
           + `<div class="wk-detail">`
           + `<div class="wk-detail-bar">`
