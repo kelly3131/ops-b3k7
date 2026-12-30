@@ -2447,6 +2447,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
           <dt><span class="pill warn">1시간 초과</span></dt><dd>60분~120분 사이에 처음 노출됐어요 (저품질 전단계 주의)</dd>
           <dt><span class="pill bad">2시간 초과</span></dt><dd>120분 넘게 걸려 노출됐어요 (쇼핑 글 중단·일반 글 전환 고려)</dd>
           <dt><span class="pill">색인 중</span></dt><dd>아직 첫 노출 전이에요. 10분 간격으로 자동 확인해요</dd>
+          <dt><span class="pill">측정 지연</span></dt><dd>차단·절전 등으로 첫 확인이 60분 넘게 늦어 실제 색인 시간을 못 쟀어요 (평균 제외)</dd>
           <dt><span class="muted sm">측정 전</span></dt><dd>추적 기능을 켜기 전에 이미 검사하던 글이에요</dd>
         </dl>
         <p><b>기록 방법</b> AI 없이 파이썬 스크립트가 10분마다 7개 블로그 RSS를 확인해 예약 발행된 새 글이 뜨면 바로 제목 따옴표 검색("제목")으로 첫 노출 시각을 적어요.</p>
@@ -6169,25 +6170,27 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const inW = d => !!d && String(d).slice(0, 10) >= from && String(d).slice(0, 10) <= last;
     const nowSec = Date.now() / 1000;
     const kind = p => {
+      if (p.idx_late) return 'late';
       if (p.idx_min != null) return p.idx_min > 120 ? 'bad' : p.idx_min > 60 ? 'warn' : 'ok';
       if (p.first_chk_ts && !p.first_seen_ts) return 'wait';
       return 'pre';
     };
     const inP = all.filter(p => kind(p) !== 'pre' && (IDX_B === 'all' || p.bid === IDX_B) && (inW(p.date) || kind(p) === 'wait'))
       .sort((a, b) => (b.pub_ts || 0) - (a.pub_ts || 0) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-    const measured = inP.filter(p => p.idx_min != null);
+    const measured = inP.filter(p => p.idx_min != null && !p.idx_late);
     const okN = measured.filter(p => p.idx_min <= 60).length;
     const warnN = measured.filter(p => p.idx_min > 60 && p.idx_min <= 120).length;
     const badN = measured.filter(p => p.idx_min > 120).length;
     const waitN = inP.filter(p => kind(p) === 'wait').length;
+    const lateN = inP.filter(p => kind(p) === 'late').length;
     const avgMin = measured.length ? Math.round(measured.reduce((s, p) => s + p.idx_min, 0) / measured.length) : null;
     $('idxWhen').textContent = `${ymd(from)} ~ ${ymd(last)}` + (MISS.updated ? ` · ${MISS.updated} 확인` : '');
-    $('idxSum').innerHTML = `측정된 글 ${measured.length}편 · <span style="color:var(--ok);font-weight:500">정상 ${okN}</span> · <span style="color:var(--warn);font-weight:500">1시간 초과 ${warnN}</span> · <span style="color:var(--bad);font-weight:500">2시간 초과 ${badN}</span> · 색인 중 ${waitN}편` + (avgMin != null ? ` · 평균 ${fmtDur(avgMin)}` : '');
+    $('idxSum').innerHTML = `측정된 글 ${measured.length}편 · <span style="color:var(--ok);font-weight:500">정상 ${okN}</span> · <span style="color:var(--warn);font-weight:500">1시간 초과 ${warnN}</span> · <span style="color:var(--bad);font-weight:500">2시간 초과 ${badN}</span> · 색인 중 ${waitN}편` + (lateN ? ` · 측정 지연 ${lateN}편` : '') + (avgMin != null ? ` · 평균 ${fmtDur(avgMin)}` : '');
     const sb = $('idxBlogSum');
     if (sb) {
       const bRows = blogs.filter(b => IDX_B === 'all' || b.id === IDX_B).map(b => {
         const bp = all.filter(p => p.bid === b.id && (inW(p.date) || kind(p) === 'wait'));
-        const bm = bp.filter(p => p.idx_min != null);
+        const bm = bp.filter(p => p.idx_min != null && !p.idx_late);
         const bw = bm.filter(p => p.idx_min > 60).length;
         const bwait = bp.filter(p => kind(p) === 'wait').length;
         const bavg = bm.length ? Math.round(bm.reduce((s, p) => s + p.idx_min, 0) / bm.length) : null;
@@ -6199,6 +6202,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       const lines = [];
       if (p.pub_ts) lines.push(`${fmtTs(p.pub_ts)} 발행`);
       (p.idx_checks || []).forEach(([ts, em, found]) => lines.push(`${fmtTs(ts)} ${found ? '노출 확인' : '안 보임'} (${fmtDur(em)})`));
+      if (p.idx_late) lines.push('차단·절전 등으로 첫 확인이 60분 넘게 늦어 실제 색인 시간을 못 쟀어요');
       return lines.length ? qi(lines.join('\n')) : '';
     };
     const stCell = p => {
@@ -6206,6 +6210,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       if (k === 'ok') return `<span class="pill ok">정상</span>${logTip(p)}`;
       if (k === 'warn') return `<span class="pill warn">1시간 초과</span>${logTip(p)}`;
       if (k === 'bad') return `<span class="pill bad">2시간 초과</span>${logTip(p)}`;
+      if (k === 'late') return `<span class="pill">측정 지연</span>${logTip(p)}`;
       if (k === 'wait') {
         const el = p.pub_ts ? Math.max(0, Math.round((nowSec - p.pub_ts) / 60)) : null;
         return `<span class="pill num">색인 중${el != null ? ' · ' + esc(fmtDur(el)) + '째' : ''}</span>${logTip(p)}`;
@@ -6220,7 +6225,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       const ok = /^https?:\/\//.test(String(p.url || ''));
       const pubTxt = p.pub_ts ? fmtTs(p.pub_ts) : (p.d || '');
       const seenTxt = p.first_seen_ts ? fmtTs(p.first_seen_ts) : '–';
-      const durTxt = p.idx_min != null ? fmtDur(p.idx_min) : (kind(p) === 'wait' && p.pub_ts ? fmtDur((nowSec - p.pub_ts) / 60) : '–');
+      const durTxt = p.idx_late ? '–' : p.idx_min != null ? fmtDur(p.idx_min) : (kind(p) === 'wait' && p.pub_ts ? fmtDur((nowSec - p.pub_ts) / 60) : '–');
       const kTag = p.shop ? '<span class="pill sm">상품</span>' : '<span class="muted sm">일반</span>';
       return `<tr><td class="num nw muted">${esc(pubTxt)}</td><td>${bIcon(p.bid, p.bname)}</td><td>${ok ? `<a class="mlink" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || '')} <span class="muted sm">↗</span></a>` : esc(p.title || '')}</td><td class="nw">${kTag}</td><td class="num nw">${esc(seenTxt)}</td><td class="num nw">${esc(durTxt)}</td><td class="nw">${stCell(p)}</td><td class="nw"><a class="lnk sm" href="https://search.naver.com/search.naver?ssc=tab.blog.all&amp;query=${encodeURIComponent('"' + (p.title || '').replace(/["“”]/g, ' ') + '"')}" target="_blank" rel="noopener">따옴표 검색</a></td></tr>`;
     };
