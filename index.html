@@ -6115,7 +6115,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   try { const v = localStorage.getItem('board.missb'); if (v) MISS_B = v; const n = +localStorage.getItem('board.missd'); if (n === 7 || n === 30) MISS_D = n; } catch (e) {}
   try { const v = localStorage.getItem('board.idxb'); if (v) IDX_B = v; const n = +localStorage.getItem('board.idxd'); if (n === 7 || n === 30) IDX_D = n; } catch (e) {}
   /* 날짜별 누락과 회복(2026-12-23 사용자 "놓치는날 없게", "이걸 봐야 암묵적인 블로그지수가 오르는지 가늠할수있어"). MISS.days = post_missing.py days.json:
-     [{d, at, used, runs, left(그날 못 본 글), est(12/23 전, 장부에 남은 날짜로 어림), blogs:{id:{n(확인하는 글), miss(누락 중), push(밀림 중. 없는 날은 miss가 둘을 합친 수), new(그날 새 누락), back(그날 회복)}}}]. 기록이 없는 날은 '확인 못 함'으로 드러낸다 */
+     [{d, at, used, runs, left(다시 볼 때가 된 글), un(그중 그날 한 번도 못 본 글. 없는 날은 left로 본다), est(12/23 전, 장부에 남은 날짜로 어림), blogs:{id:{n(확인하는 글), miss(누락 중), push(밀림 중. 없는 날은 miss가 둘을 합친 수), new(그날 새 누락), back(그날 회복)}}}]. 기록이 없는 날은 '확인 못 함'으로 드러낸다 */
   function renderMissDays(blogs, from){
     const box = $('missDays'); if (!box) return;
     const by = Object.fromEntries(((MISS && MISS.days) || []).map(r => [r.d, r])), keys = Object.keys(by).sort();
@@ -6131,7 +6131,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       + `${c.new ? `<div class="sm" style="color:var(--bad)">새 ${c.new}</div>` : ''}${c.back ? `<div class="sm" style="color:var(--ok)">회복 ${c.back}</div>` : ''}</td>`;
     const chk = (d, r) => !r ? '<span class="pill bad">확인 못 함</span>' : r.est ? '<span class="muted sm">예전 기록</span>'
       : d === MISS.day ? (r.left ? `<span class="muted sm">${r.left}편 남음</span>` : '<span class="pill ok">다 봄</span>')
-      : r.left ? `<span class="pill warn">${r.left}편 못 봄</span>` : '<span class="pill ok">다 봄</span>';
+      : (r.un ?? r.left) ? `<span class="pill warn">${r.un ?? r.left}편 못 봄</span>` : '<span class="pill ok">다 봄</span>';
     box.innerHTML = `<table class="miss-days"><thead><tr><th>날짜</th>${blogs.map(b => `<th>${bIcon(b.id, b.name)}</th>`).join('')}<th>확인</th></tr></thead><tbody>`
       + out.map(([d, r]) => `<tr><td class="num nw muted">${+d.slice(5, 7)}/${+d.slice(8, 10)}</td>${blogs.map(b => cell(r && (r.blogs || {})[b.id])).join('')}<td class="nw">${chk(d, r)}</td></tr>`).join('') + '</tbody></table>';
   }
