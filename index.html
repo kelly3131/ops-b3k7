@@ -2113,7 +2113,25 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .ptpl-r b{font-weight:500}
 .ptpl-r small{display:block;color:var(--muted);font-size:var(--fs-s);margin-top:2px}
 .ptpl-f{margin:18px 0 0}
-@media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-c{padding:14px}}
+.ptpl-g.emb{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ptpl-emb{margin:14px 0 2px;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--soft)}
+.ptpl-emb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--thbg)}
+.ptpl-emb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.ptpl-emb-lbl{font-size:var(--fs-s);font-weight:500;color:var(--muted)}
+.ptpl-emb-btn{border:0;border-radius:var(--r-pill);padding:4px 10px;font-size:var(--fs-s);font-weight:500;background:var(--soft);color:var(--muted);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.ptpl-emb-btn[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);font-weight:700;box-shadow:var(--shadow-s)}
+.ptpl-emb-act{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ptpl-emb-act .sb{padding:5px 10px;font-size:var(--fs-s);text-decoration:none}
+.ptpl-frame{display:block;width:100%;height:520px;border:0;background:var(--solid)}
+.ptpl-emb-cap{padding:10px 12px;background:var(--solid);border-top:1px solid var(--line);line-height:1.45}
+.ptpl-emb-cap b{display:block;font-size:var(--fs-m);font-weight:500;color:var(--ink)}
+.ptpl-emb-cap small{display:block;margin-top:2px;font-size:var(--fs-s);color:var(--muted)}
+.ptpl-modal{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+.ptpl-modal .ptpl-frame{height:72vh;min-height:480px;border:1px solid var(--line);border-radius:var(--r-l)}
+.ptpl-mh{margin:16px 0 6px;font-size:var(--fs-m);font-weight:500;color:var(--muted)}
+.ptpl-mol{margin:0;padding-left:20px;display:grid;gap:5px;line-height:1.5}
+.stp-list.blog{display:block}
+@media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-c{padding:14px}.ptpl-frame{height:440px}.ptpl-modal{grid-template-columns:minmax(0,1fr)}.ptpl-modal .ptpl-frame{height:62vh;min-height:380px}}
 
 /* 2026-12-26 홈 탭 위계 최종(파일 맨 끝에 두어 .tabs 기본값 덮어쓰기 방지 · apple-design 기준) */
 [data-subbar="home"]{
@@ -2792,8 +2810,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
 
     <section class="wide" aria-labelledby="s-stp" id="stpSec" data-panel="study" data-sub="study:shortstpl" hidden>
       <div class="wh"><h2 id="s-stp">디자인 틀</h2><span class="muted num" id="stpCount"></span></div>
-      <p class="lead ytw-lead" id="stpLead">내용만 바꿔 다시 쓰는 영상 템플릿이에요. 그림을 누르면 쓰는 법과 지시문이 나와요.</p>
-      <div class="row stp-bar"><div class="seg" id="stpKind" role="group" aria-label="영상 갈래"><button type="button" data-stp-kind="쇼츠" aria-pressed="true">쇼츠</button><button type="button" data-stp-kind="롱폼" aria-pressed="false">롱폼</button><button type="button" data-stp-kind="가이드" aria-pressed="false">가이드</button></div><button class="sb" id="stpSkillBtn" type="button" aria-haspopup="dialog" hidden>새 템플릿 만드는 말</button></div>
+      <p class="lead ytw-lead" id="stpLead">내용만 바꿔 다시 쓰는 영상·블로그 템플릿이에요. 그림을 누르면 쓰는 법과 지시문이 나와요.</p>
+      <div class="row stp-bar"><div class="seg" id="stpKind" role="group" aria-label="템플릿 갈래"><button type="button" data-stp-kind="쇼츠" aria-pressed="true">쇼츠</button><button type="button" data-stp-kind="롱폼" aria-pressed="false">롱폼</button><button type="button" data-stp-kind="블로그" aria-pressed="false">블로그</button><button type="button" data-stp-kind="가이드" aria-pressed="false">가이드</button></div><button class="sb" id="stpSkillBtn" type="button" aria-haspopup="dialog" hidden>새 템플릿 만드는 말</button></div>
       <div class="stp-list" id="stpList"><div class="empty">불러오는 중이에요.</div></div>
     </section>
 
@@ -6373,32 +6391,141 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
   /* 2주 발행·달력 */
   /* 설정·기록 > 규칙 > 글 템플릿(2026-12-25 사용자 "각 블로그당 글 구조 템플릿을 내가 보게 … 각 블로그마다 전략이 있어야 되잖아 … 템플릿 1 현재 적용 중 이런 식으로 태그",
-     "그 템플릿으로 쓰인 대표적인 URL을 기재해 놓으면 돼"). 자료 docs/post_tpl = post_template.py export(블로그 전략 tasks/templates/blogs.json + 템플릿 index.json) */
+     "그 템플릿으로 쓰인 대표적인 URL을 기재해 놓으면 돼").
+     2027-01-01 사용자 "유튜브 템플릿처럼 블로그 템플릿도 … 무드집 착장 네이버 올라간 거 임베드로 다 운영판에서 보이게, 무드집만 먼저":
+     무드집(PTPL_EMBED_BLOGS)은 대표 글을 m.blog.naver.com iframe으로 바로 미리보기·크게 보기 제공. 배우기 > 디자인 틀 > 블로그 탭에서도 같은 화면을 공유한다.
+     자료 docs/post_tpl = post_template.py export(블로그 전략 tasks/templates/blogs.json + 템플릿 index.json) */
   let ptplB = 'moodzip81';
-  function renderPostTpl(){
-    const body = $('ptplBody'), d = docs.find(x => x.id === 'post_tpl'); if (!body || !d) return;
-    const today = kst(), blogs = [...(d.blogs || []), {id: 'all', name: '상품 글'}];
-    const md = x => String(x || '').slice(5).replace(/^0/, '').replace(/-0?/, '/');
-    $('ptplWhen').textContent = d.updated ? d.updated.slice(0, 10) + ' 기준' : '';
-    $('ptplTabs').innerHTML = blogs.map(b => `<button class="tab" role="tab" type="button" aria-selected="${b.id === ptplB}" data-ptpl="${esc(b.id)}">${esc(b.name)}</button>`).join('');
-    const b = blogs.find(x => x.id === ptplB) || blogs[0];
+  const PTPL_EMBED_BLOGS = new Set(['moodzip81']);
+  const ptplEmbedUrl = u => String(u || '').replace(/^https:\/\/blog\.naver\.com\//, 'https://m.blog.naver.com/');
+  const ptplRefs = t => (t.refs || []).filter(x => /^https:\/\/blog\.naver\.com\//.test(x.url || ''));
+  function ptplFind(kindKey, no){
+    const d = docs.find(x => x.id === 'post_tpl'), r = d && d.kinds && d.kinds[kindKey];
+    const t = r && (r.templates || []).find(x => x.no === Number(no));
+    return t ? {r, t} : null;
+  }
+  function ptplCardHtml(t, r, kindKey, allowEmbed){
+    const today = kst(), md = x => String(x || '').slice(5).replace(/^0/, '').replace(/-0?/, '/');
+    const tr = r.trial && r.trial.no === t.no ? r.trial : null, cur = r.current === t.no;
+    const tag = [cur ? '<span class="pill ok">현재 적용 중</span>' : '', tr && today <= tr.to ? `<span class="pill warn num">${today < tr.from ? '곧 시험' : '시험 중'} ${md(tr.from)}~${md(tr.to)}${tr.note ? ' · ' + esc(tr.note) : ''}</span>` : '', !cur && !(tr && today <= tr.to) ? '<span class="pill">지금 안 씀</span>' : ''].join('');
+    const refs = ptplRefs(t);
+    let refBox = '';
+    if (allowEmbed && refs.length) {
+      const first = refs[0];
+      const tabs = refs.length > 1
+        ? refs.map((x, i) => `<button class="ptpl-emb-btn" type="button" aria-pressed="${i === 0}" data-ptpl-ref="${i}">예시 ${i + 1}</button>`).join('')
+        : `<span class="ptpl-emb-lbl">네이버 발행 예시</span>`;
+      refBox = `<div class="ptpl-emb" data-ptpl-kind="${esc(kindKey)}" data-ptpl-no="${t.no}" data-ptpl-idx="0">
+        <div class="ptpl-emb-bar">
+          <div class="ptpl-emb-tabs">${tabs}</div>
+          <div class="ptpl-emb-act">
+            <button class="sb" type="button" data-ptpl-pop>크게 보기</button>
+            <a class="sb" href="${esc(first.url)}" target="_blank" rel="noopener" data-ptpl-ext>네이버 ↗</a>
+          </div>
+        </div>
+        <iframe class="ptpl-frame" src="${esc(ptplEmbedUrl(first.url))}" title="${esc(first.title)}" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <div class="ptpl-emb-cap"><b data-ptpl-ctitle>${esc(first.title)}</b><small data-ptpl-cnote>${esc(first.note || '')}</small></div>
+      </div>`;
+    } else {
+      refBox = `<h5>대표 글</h5>${refs.length ? refs.map(x => `<a class="ptpl-r" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)} ↗</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</a>`).join('') : '<p class="muted">아직 발행된 글이 없어요.</p>'}`;
+    }
+    return `<article class="ptpl-c${cur ? ' on' : ''}${allowEmbed && refs.length ? ' has-emb' : ''}"><header><h4>템플릿 <span class="num">${t.no}</span></h4>${tag}</header>
+      <p class="ptpl-n">${esc(t.name)}</p><p class="muted">${esc(t.what)}</p>
+      <div class="ptpl-s">${(t.shape || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
+      ${allowEmbed && refs.length ? refBox : ''}
+      <h5>글 순서</h5><ol>${(t.flow || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${allowEmbed && refs.length ? '' : refBox}</article>`;
+  }
+  function ptplHtmlForBlog(blogId){
+    const d = docs.find(x => x.id === 'post_tpl'); if (!d) return '<div class="empty">불러오는 중이에요.</div>';
+    const blogs = [...(d.blogs || []), {id: 'all', name: '상품 글'}];
+    const b = blogs.find(x => x.id === blogId) || blogs[0];
     const line = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
-    const card = (t, r) => {
-      const tr = r.trial && r.trial.no === t.no ? r.trial : null, cur = r.current === t.no;
-      const tag = [cur ? '<span class="pill ok">현재 적용 중</span>' : '', tr && today <= tr.to ? `<span class="pill warn num">${today < tr.from ? '곧 시험' : '시험 중'} ${md(tr.from)}~${md(tr.to)}${tr.note ? ' · ' + esc(tr.note) : ''}</span>` : '', !cur && !(tr && today <= tr.to) ? '<span class="pill">지금 안 씀</span>' : ''].join('');
-      const refs = (t.refs || []).filter(x => /^https:\/\/blog\.naver\.com\//.test(x.url || ''));
-      return `<article class="ptpl-c${cur ? ' on' : ''}"><header><h4>템플릿 <span class="num">${t.no}</span></h4>${tag}</header>
-        <p class="ptpl-n">${esc(t.name)}</p><p class="muted">${esc(t.what)}</p>
-        <div class="ptpl-s">${(t.shape || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
-        <h5>글 순서</h5><ol>${(t.flow || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-        <h5>대표 글</h5>${refs.length ? refs.map(x => `<a class="ptpl-r" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)} ↗</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</a>`).join('') : '<p class="muted">아직 발행된 글이 없어요.</p>'}</article>`; };
-    const kinds = Object.values(d.kinds || {}).filter(r => b.id === 'all' ? /상품/.test(r.label) : !/상품/.test(r.label) && (r.blogs || []).includes(b.id));
+    const allowEmbed = PTPL_EMBED_BLOGS.has(b.id);
+    const entries = Object.entries(d.kinds || {}).filter(([, r]) => b.id === 'all' ? /상품/.test(r.label) : !/상품/.test(r.label) && (r.blogs || []).includes(b.id));
     const who = r => (r.blogs || []).includes('all') ? '7곳 공통' : (r.blogs || []).map(i => (d.blogs.find(x => x.id === i) || {}).name || i).join(' · ');
-    body.innerHTML = (b.id === 'all' ? '' : `<dl class="ptpl-st">${line('전략', b.strategy)}${line('읽는 사람', b.who)}${line('하루에 쓰는 글', b.mix)}${line('들어오는 길', b.path)}${line('쓰지 않는 것', b.avoid)}${line('목표', b.goal)}</dl>`)
-      + kinds.map(r => `<h3 class="ptpl-k">${esc(r.label)}${b.id === 'all' ? ` <small>${esc(who(r))}</small>` : ''}</h3><div class="ptpl-g">${[...r.templates].sort((x, y) => x.no - y.no).map(t => card(t, r)).join('')}</div>`).join('')
+    return (b.id === 'all' ? '' : `<dl class="ptpl-st">${line('전략', b.strategy)}${line('읽는 사람', b.who)}${line('하루에 쓰는 글', b.mix)}${line('들어오는 길', b.path)}${line('쓰지 않는 것', b.avoid)}${line('목표', b.goal)}</dl>`)
+      + entries.map(([k, r]) => `<h3 class="ptpl-k">${esc(r.label)}${b.id === 'all' ? ` <small>${esc(who(r))}</small>` : ''}</h3><div class="ptpl-g${allowEmbed ? ' emb' : ''}">${[...r.templates].sort((x, y) => x.no - y.no).map(t => ptplCardHtml(t, r, k, allowEmbed)).join('')}</div>`).join('')
       + (b.id === 'all' ? '' : '<p class="muted ptpl-f">쇼핑커넥트 상품 글은 위쪽 \'상품 글\'에 따로 있어요.</p>');
   }
-  $('ptplTabs').addEventListener('click', e => { const b = e.target.closest('[data-ptpl]'); if (b) { ptplB = b.dataset.ptpl; renderPostTpl(); } });
+  function ptplTabsHtml(activeId){
+    const d = docs.find(x => x.id === 'post_tpl'); if (!d) return '';
+    const blogs = [...(d.blogs || []), {id: 'all', name: '상품 글'}];
+    return blogs.map(b => `<button class="tab" role="tab" type="button" aria-selected="${b.id === activeId}" data-ptpl="${esc(b.id)}">${esc(b.name)}${PTPL_EMBED_BLOGS.has(b.id) ? ' · 미리보기' : ''}</button>`).join('');
+  }
+  function ptplOpenModal(kindKey, no, refIdx){
+    const hit = ptplFind(kindKey, no); if (!hit) return;
+    const {r, t} = hit, refs = ptplRefs(t), cur = refs[Number(refIdx) || 0] || refs[0]; if (!cur) return;
+    const tabs = refs.length > 1
+      ? `<div class="ptpl-emb-tabs" style="margin-bottom:10px">${refs.map((x, i) => `<button class="ptpl-emb-btn" type="button" aria-pressed="${i === (Number(refIdx) || 0)}" data-ptpl-mref="${i}">예시 ${i + 1}</button>`).join('')}</div>`
+      : '';
+    const html = `<div class="ptpl-modal" data-ptpl-mkind="${esc(kindKey)}" data-ptpl-mno="${t.no}">
+      <div class="ptpl-modal-l">
+        ${tabs}
+        <iframe class="ptpl-frame" id="ptplMFrame" src="${esc(ptplEmbedUrl(cur.url))}" title="${esc(cur.title)}" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="ptpl-modal-r">
+        <p class="ptpl-n">${esc(t.name)}</p>
+        <p class="muted">${esc(t.what)}</p>
+        <div class="ptpl-s">${(t.shape || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
+        <h5 class="ptpl-mh">글 순서</h5><ol class="ptpl-mol">${(t.flow || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <h5 class="ptpl-mh">예시 글 정보</h5>
+        <a class="ptpl-r" id="ptplMExt" href="${esc(cur.url)}" target="_blank" rel="noopener"><b id="ptplMTitle">${esc(cur.title)} ↗</b><small id="ptplMNote">${esc(cur.note || '')}</small></a>
+      </div>
+    </div>`;
+    if (typeof stpOpen === 'function') stpOpen(`${r.label} · 템플릿 ${t.no}`, html);
+  }
+  function ptplBindEvents(root){
+    if (!root || root.dataset.ptplBound) return;
+    root.dataset.ptplBound = '1';
+    root.addEventListener('click', e => {
+      const tb = e.target.closest('[data-ptpl]');
+      if (tb) { ptplB = tb.dataset.ptpl; renderPostTpl(); if (typeof renderShortsTpl === 'function' && typeof stpKind !== 'undefined' && stpKind === '블로그') renderShortsTpl(); return; }
+      const rb = e.target.closest('[data-ptpl-ref]');
+      if (rb) {
+        const box = rb.closest('.ptpl-emb'); if (!box) return;
+        const hit = ptplFind(box.dataset.ptplKind, box.dataset.ptplNo); if (!hit) return;
+        const idx = Number(rb.dataset.ptplRef) || 0, ref = ptplRefs(hit.t)[idx]; if (!ref) return;
+        box.dataset.ptplIdx = String(idx);
+        box.querySelectorAll('[data-ptpl-ref]').forEach(x => x.setAttribute('aria-pressed', String(x === rb)));
+        const fr = box.querySelector('iframe'); if (fr) { fr.src = ptplEmbedUrl(ref.url); fr.title = ref.title; }
+        const ext = box.querySelector('[data-ptpl-ext]'); if (ext) ext.href = ref.url;
+        const ct = box.querySelector('[data-ptpl-ctitle]'); if (ct) ct.textContent = ref.title;
+        const cn = box.querySelector('[data-ptpl-cnote]'); if (cn) cn.textContent = ref.note || '';
+        return;
+      }
+      const pb = e.target.closest('[data-ptpl-pop]');
+      if (pb) {
+        const box = pb.closest('.ptpl-emb'); if (!box) return;
+        ptplOpenModal(box.dataset.ptplKind, box.dataset.ptplNo, box.dataset.ptplIdx);
+      }
+    });
+  }
+  function renderPostTpl(){
+    const body = $('ptplBody'), d = docs.find(x => x.id === 'post_tpl'); if (!body || !d) return;
+    $('ptplWhen').textContent = d.updated ? d.updated.slice(0, 10) + ' 기준' : '';
+    $('ptplTabs').innerHTML = ptplTabsHtml(ptplB);
+    body.innerHTML = ptplHtmlForBlog(ptplB);
+    ptplBindEvents($('ptplTabs'));
+    ptplBindEvents(body);
+  }
+  function renderBlogTplInDesign(box){
+    const d = docs.find(x => x.id === 'post_tpl');
+    if (!d) { box.innerHTML = '<div class="empty">블로그 템플릿을 불러오는 중이에요.</div>'; return; }
+    box.innerHTML = `<div class="tabs sub2 ptpl-b" role="tablist" aria-label="블로그 고르기">${ptplTabsHtml(ptplB)}</div><div class="ptpl-wrap">${ptplHtmlForBlog(ptplB)}</div>`;
+    ptplBindEvents(box);
+  }
+  $('stpDlg')?.addEventListener('click', e => {
+    const mb = e.target.closest('[data-ptpl-mref]'); if (!mb) return;
+    const wrap = mb.closest('.ptpl-modal'); if (!wrap) return;
+    const hit = ptplFind(wrap.dataset.ptplMkind, wrap.dataset.ptplMno); if (!hit) return;
+    const idx = Number(mb.dataset.ptplMref) || 0, ref = ptplRefs(hit.t)[idx]; if (!ref) return;
+    wrap.querySelectorAll('[data-ptpl-mref]').forEach(x => x.setAttribute('aria-pressed', String(x === mb)));
+    const fr = $('ptplMFrame'); if (fr) { fr.src = ptplEmbedUrl(ref.url); fr.title = ref.title; }
+    const ext = $('ptplMExt'); if (ext) ext.href = ref.url;
+    const mt = $('ptplMTitle'); if (mt) mt.textContent = ref.title + ' ↗';
+    const mn = $('ptplMNote'); if (mn) mn.textContent = ref.note || '';
+  });
   /* 블로그 설정 > 변경 기록 탭 + 요약 '일별 조회수 추이' 아래 점
      (2026-11-20 사용자 "전부 진행해 … ui도 그렇고 전부", 토스 'New20 Timeline Hub' 글에서 가져옴).
      조회수가 움직인 날 "그날 무엇이 바뀌었지?"를 한 날짜축에서 본다. 날짜는 '기록한 날'이 아니라 '적용 시작일(eff)'.
@@ -8755,16 +8882,22 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   const stpLead = $('stpLead')?.textContent || '';
   function renderShortsTpl(){
     const box = $('stpList'); if (!box) return;
-    const rows = stpRows(stpKind), guide = stpKind === '가이드' ? stpDoc().guide || {} : null;
-    $('stpCount').textContent = stpDoc().updated ? `고친 날 ${stpDoc().updated}` : '';
-    $('stpSkillBtn').hidden = !stpDoc().skill || !!guide;
-    $('stpLead').textContent = guide ? guide.text || '' : stpLead;
+    const isBlog = stpKind === '블로그', guide = stpKind === '가이드' ? stpDoc().guide || {} : null;
+    const rows = isBlog || guide ? [] : stpRows(stpKind);
+    const pdoc = docs.find(x => x.id === 'post_tpl') || {};
+    const blogCnt = Object.values(pdoc.kinds || {}).reduce((n, r) => n + (r.templates || []).length, 0);
+    $('stpCount').textContent = isBlog ? (pdoc.updated ? `고친 날 ${pdoc.updated.slice(0, 10)}` : '') : (stpDoc().updated ? `고친 날 ${stpDoc().updated}` : '');
+    $('stpSkillBtn').hidden = !stpDoc().skill || !!guide || isBlog;
+    $('stpLead').textContent = isBlog ? '블로그별로 이미 올라간 대표 글을 템플릿으로 모아 둔 곳이에요. 무드집은 네이버 글을 바로 볼 수 있어요.' : guide ? guide.text || '' : stpLead;
     $('stpKind').querySelectorAll('button').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.stpKind === stpKind));
-      if (b.dataset.stpKind !== '가이드') b.textContent = `${b.dataset.stpKind} ${stpRows(b.dataset.stpKind).length}`;
+      if (b.dataset.stpKind === '블로그') b.textContent = blogCnt ? `블로그 ${blogCnt}` : '블로그';
+      else if (b.dataset.stpKind !== '가이드') b.textContent = `${b.dataset.stpKind} ${stpRows(b.dataset.stpKind).length}`;
     });
     box.classList.toggle('long', stpKind === '롱폼');
     box.classList.toggle('guide', !!guide);
+    box.classList.toggle('blog', isBlog);
+    if (isBlog) { renderBlogTplInDesign(box); return; }
     box.innerHTML = guide ? stpGuide(guide) || '<div class="empty">아직 넣어 둔 가이드가 없어요.</div>' : rows.length ? rows.map(stpThumb).join('') : '<div class="empty">아직 넣어 둔 템플릿이 없어요.</div>';
   }
   let stpTrig = null;
