@@ -2098,8 +2098,8 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .ptpl-st dd{margin:0;font-size:var(--fs-l);line-height:1.5;word-break:keep-all}
 .ptpl-k{margin:24px 0 10px;font-size:var(--fs-l);font-weight:700}
 .ptpl-k small{font-size:var(--fs-m);font-weight:400;color:var(--muted);margin-left:6px}
-.ptpl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
-.ptpl-c{border:1px solid var(--line);border-radius:var(--r-l);padding:18px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.ptpl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),400px));gap:14px;align-items:start}
+.ptpl-c{border:1px solid var(--line);border-radius:var(--r-l);padding:18px;min-width:0;max-width:420px;width:100%;word-break:keep-all;overflow-wrap:anywhere}
 .ptpl-c.on{border-color:var(--acc)}
 .ptpl-c header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .ptpl-c h4{margin:0 4px 0 0;font-size:var(--fs-l);font-weight:700}
@@ -2113,7 +2113,10 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .ptpl-r b{font-weight:500}
 .ptpl-r small{display:block;color:var(--muted);font-size:var(--fs-s);margin-top:2px}
 .ptpl-f{margin:18px 0 0}
-.ptpl-g.emb{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ptpl-g.emb{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),420px));gap:16px}
+.ptpl-old{margin-top:12px}
+.ptpl-old summary{cursor:pointer;font-size:var(--fs-m);color:var(--muted);padding:6px 0}
+.ptpl-old .ptpl-g{margin-top:10px}
 .ptpl-emb{margin:14px 0 2px;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--soft)}
 .ptpl-emb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--thbg)}
 .ptpl-emb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
@@ -2131,7 +2134,7 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .ptpl-mh{margin:16px 0 6px;font-size:var(--fs-m);font-weight:500;color:var(--muted)}
 .ptpl-mol{margin:0;padding-left:20px;display:grid;gap:5px;line-height:1.5}
 .stp-list.blog{display:block}
-@media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-c{padding:14px}.ptpl-frame{height:440px}.ptpl-modal{grid-template-columns:minmax(0,1fr)}.ptpl-modal .ptpl-frame{height:62vh;min-height:380px}}
+@media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-g,.ptpl-g.emb{grid-template-columns:minmax(0,1fr)}.ptpl-c{padding:14px;max-width:none}.ptpl-frame{height:440px}.ptpl-modal{grid-template-columns:minmax(0,1fr)}.ptpl-modal .ptpl-frame{height:62vh;min-height:380px}}
 
 /* 2026-12-26 홈 탭 위계 최종(파일 맨 끝에 두어 .tabs 기본값 덮어쓰기 방지 · apple-design 기준) */
 [data-subbar="home"]{
@@ -6453,8 +6456,24 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const allowEmbed = PTPL_EMBED_BLOGS.has(b.id);
     const entries = Object.entries(d.kinds || {}).filter(([, r]) => b.id === 'all' ? /상품/.test(r.label) : !/상품/.test(r.label) && (r.blogs || []).includes(b.id));
     const who = r => (r.blogs || []).includes('all') ? '7곳 공통' : (r.blogs || []).map(i => (d.blogs.find(x => x.id === i) || {}).name || i).join(' · ');
+    const today = kst();
+    const isActiveTpl = (t, r) => {
+      if (r.current === t.no) return true;
+      const tr = r.trial && r.trial.no === t.no ? r.trial : null;
+      return !!(tr && today <= tr.to);
+    };
+    const renderKind = ([k, r]) => {
+      const sorted = [...r.templates].sort((x, y) => x.no - y.no);
+      const active = sorted.filter(t => isActiveTpl(t, r));
+      const old = sorted.filter(t => !isActiveTpl(t, r));
+      const shown = active.length ? active : sorted;
+      const hiddenOld = active.length ? old : [];
+      return `<h3 class="ptpl-k">${esc(r.label)}${b.id === 'all' ? ` <small>${esc(who(r))}</small>` : ''}</h3>`
+        + `<div class="ptpl-g${allowEmbed ? ' emb' : ''}">${shown.map(t => ptplCardHtml(t, r, k, allowEmbed)).join('')}</div>`
+        + (hiddenOld.length ? `<details class="ptpl-old"><summary>사용 종료·이전 템플릿 ${hiddenOld.length}개 보기</summary><div class="ptpl-g${allowEmbed ? ' emb' : ''}">${hiddenOld.map(t => ptplCardHtml(t, r, k, false)).join('')}</div></details>` : '');
+    };
     return (b.id === 'all' ? '' : `<dl class="ptpl-st">${line('전략', b.strategy)}${line('읽는 사람', b.who)}${line('하루에 쓰는 글', b.mix)}${line('들어오는 길', b.path)}${line('쓰지 않는 것', b.avoid)}${line('목표', b.goal)}</dl>`)
-      + entries.map(([k, r]) => `<h3 class="ptpl-k">${esc(r.label)}${b.id === 'all' ? ` <small>${esc(who(r))}</small>` : ''}</h3><div class="ptpl-g${allowEmbed ? ' emb' : ''}">${[...r.templates].sort((x, y) => x.no - y.no).map(t => ptplCardHtml(t, r, k, allowEmbed)).join('')}</div>`).join('')
+      + entries.map(renderKind).join('')
       + (b.id === 'all' ? '' : '<p class="muted ptpl-f">쇼핑커넥트 상품 글은 위쪽 \'상품 글\'에 따로 있어요.</p>');
   }
   function ptplTabsHtml(activeId){
