@@ -2145,6 +2145,39 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .ptpl-modal .ptpl-frame{height:72vh;min-height:480px;border:1px solid var(--line);border-radius:var(--r-l)}
 .ptpl-mh{margin:16px 0 6px;font-size:var(--fs-m);font-weight:500;color:var(--muted)}
 .ptpl-mol{margin:0;padding-left:20px;display:grid;gap:5px;line-height:1.5}
+/* 2027-01-02 GIF 템플릿: 카드의 정지 그림 단추 + 팝업(왼쪽 큰 GIF·작은 그림, 오른쪽 시키는 말·글 순서) */
+.ptpl-gif{position:relative;display:block;width:100%;margin:14px 0 2px;padding:0;border:0;border-radius:var(--r-l);overflow:hidden;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;aspect-ratio:9/16;transition:transform .16s ease}
+.ptpl-gif img{display:block;width:100%;height:100%;object-fit:cover}
+.ptpl-gif:active{transform:scale(.98)}
+.ptpl-gif:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-l)}
+.ptpl-play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px 0 10px;border-radius:var(--r-pill);background:var(--solid);font-size:var(--fs-m);font-weight:700;box-shadow:var(--shadow-pop)}
+.ptpl-play svg{width:20px;height:20px;fill:var(--acc)}
+@media (hover:hover) and (pointer:fine){.ptpl-gif:hover .ptpl-play{background:var(--btn);color:var(--btn-fg)}.ptpl-gif:hover svg{fill:var(--btn-fg)}}
+.ptpl-gm{--gh:clamp(340px,90vh - 200px,620px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.ptpl-gl{position:sticky;top:72px;display:grid;grid-template-columns:auto 64px;gap:12px;align-items:start}
+.ptpl-stage{height:var(--gh);aspect-ratio:9/16;border-radius:var(--r-l);overflow:hidden;background:var(--soft)}
+.ptpl-stage video,.ptpl-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.ptpl-stage [hidden]{display:none}
+.ptpl-gt{display:grid;gap:10px}
+.ptpl-gt button{display:grid;place-items:center;width:64px;padding:0;border:0;aspect-ratio:9/16;border-radius:var(--r-s);overflow:hidden;background:var(--soft);color:var(--muted);font:inherit;cursor:pointer}
+.ptpl-gt img{display:block;width:100%;height:100%;object-fit:cover}
+.ptpl-gt button[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:2px}
+.ptpl-gt button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ptpl-gc{grid-column:1/-1;width:0;min-width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.45}
+.ptpl-gc b,.ptpl-gc span{display:block}
+.ptpl-gc b{font-size:var(--fs-l);font-weight:700}
+.ptpl-gc span{font-size:var(--fs-m);color:var(--muted)}
+.ptpl-gc .sb{flex:none;min-height:44px;padding:0 16px}
+.ptpl-gr{display:grid;gap:8px;min-width:0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.ptpl-gr p{margin:0}
+.ptpl-gr section{margin-top:16px}
+.ptpl-gr h5{margin:0 0 8px;font-size:var(--fs-l);font-weight:700}
+.ptpl-gr .stp-ask h5{margin:0}
+.ptpl-gr .ptpl-mol,.ptpl-gr .ptpl-r{font-size:var(--fs-l)}
+.ptpl-gr .ptpl-r+.ptpl-r{margin-top:10px}
+.ptpl-gn{font-size:var(--fs-h);font-weight:700;letter-spacing:-.015em;line-height:1.35}
+@media (max-width:760px){.ptpl-gm{--gh:min(60vh,(100vw - 118px) * 16 / 9);grid-template-columns:minmax(0,1fr);gap:20px;padding-top:4px}.ptpl-gl{position:static;justify-content:center}}
+@media (max-width:700px){.ptpl-gif{aspect-ratio:3/4}.ptpl-gif img{object-position:50% 30%}}
 .stp-list.blog{display:block}
 @media (max-width:1000px){.ptpl-g,.ptpl-g.emb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.ptpl-st{padding:14px}.ptpl-st div{grid-template-columns:minmax(0,1fr);gap:2px}.ptpl-g,.ptpl-g.emb{grid-template-columns:minmax(0,1fr)}.ptpl-c{padding:14px}.ptpl-frame{height:440px}.ptpl-modal{grid-template-columns:minmax(0,1fr)}.ptpl-modal .ptpl-frame{height:62vh;min-height:380px}}
@@ -6468,6 +6501,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   const PTPL_EMBED_BLOGS = new Set(['moodzip81']);
   const ptplEmbedUrl = u => String(u || '').replace(/^https:\/\/blog\.naver\.com\//, 'https://m.blog.naver.com/');
   const ptplRefs = t => (t.refs || []).filter(x => /^https:\/\/blog\.naver\.com\//.test(x.url || ''));
+  /* 2027-01-02 사용자 "팝업으로 띄워야겠다 gif만이니까": gifs[{name,do,mp4,img}]가 있으면 카드에는 정지 그림, 누르면 #stpDlg 팝업에서 움직인다.
+     from[{ch,url,note}] = 보고 만든 본보기, 글 종류의 also[번호] = current와 번갈아 쓰는 템플릿 */
+  const ptplMp4 = x => /^data:video\/mp4;base64,[A-Za-z0-9+/=]+$/.test(x.mp4 || '');
+  const ptplGifs = t => (t.gifs || []).filter(x => ptplMp4(x) || stpImg(x));
+  const ptplAlso = (t, r) => r.current !== t.no && (r.also || []).includes(t.no);
+  const ptplLink = x => `<a class="ptpl-r" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title || x.ch)} ↗</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</a>`;
+  const PTPL_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
   function ptplFind(kindKey, no){
     const d = docs.find(x => x.id === 'post_tpl'), r = d && d.kinds && d.kinds[kindKey];
     const t = r && (r.templates || []).find(x => x.no === Number(no));
@@ -6475,11 +6515,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   }
   function ptplCardHtml(t, r, kindKey, allowEmbed){
     const today = kst(), md = x => String(x || '').slice(5).replace(/^0/, '').replace(/-0?/, '/');
-    const tr = r.trial && r.trial.no === t.no ? r.trial : null, cur = r.current === t.no;
-    const tag = [cur ? '<span class="pill ok">현재 적용 중</span>' : '', tr && today <= tr.to ? `<span class="pill warn num">${today < tr.from ? '곧 시험' : '시험 중'} ${md(tr.from)}~${md(tr.to)}${tr.note ? ' · ' + esc(tr.note) : ''}</span>` : '', !cur && !(tr && today <= tr.to) ? '<span class="pill">지금 안 씀</span>' : ''].join('');
-    const refs = ptplRefs(t);
+    const tr = r.trial && r.trial.no === t.no ? r.trial : null, cur = r.current === t.no, also = ptplAlso(t, r);
+    const tag = [cur ? '<span class="pill ok">현재 적용 중</span>' : also ? '<span class="pill ok">같이 쓰는 중</span>' : '', tr && today <= tr.to ? `<span class="pill warn num">${today < tr.from ? '곧 시험' : '시험 중'} ${md(tr.from)}~${md(tr.to)}${tr.note ? ' · ' + esc(tr.note) : ''}</span>` : '', !cur && !also && !(tr && today <= tr.to) ? '<span class="pill">지금 안 씀</span>' : ''].join('');
+    const refs = ptplRefs(t), gifs = ptplGifs(t);
     let refBox = '';
-    if (allowEmbed && refs.length) {
+    if (gifs.length) {
+      refBox = `<button class="ptpl-gif" type="button" aria-haspopup="dialog" aria-label="템플릿 ${t.no} 움직이는 모습 보기, GIF ${gifs.length}개" data-ptpl-gif="${t.no}" data-ptpl-gkind="${esc(kindKey)}">${stpImg(gifs[0]) ? `<img src="${gifs[0].img}" alt="" loading="lazy">` : ''}<span class="ptpl-play">${PTPL_PLAY}GIF ${gifs.length}개 보기</span></button>${refs.length ? `<h5>올린 글</h5>${refs.map(ptplLink).join('')}` : ''}`;
+    } else if (allowEmbed && refs.length) {
       const first = refs[0];
       const tabs = refs.length > 1
         ? refs.map((x, i) => `<button class="ptpl-emb-btn" type="button" aria-pressed="${i === 0}" data-ptpl-ref="${i}">예시 ${i + 1}</button>`).join('')
@@ -6496,14 +6538,15 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         <div class="ptpl-emb-cap"><b data-ptpl-ctitle>${esc(first.title)}</b><small data-ptpl-cnote>${esc(first.note || '')}</small></div>
       </div>`;
     } else {
-      refBox = `<h5>대표 글</h5>${refs.length ? refs.map(x => `<a class="ptpl-r" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)} ↗</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}</a>`).join('') : '<p class="muted">아직 발행된 글이 없어요.</p>'}`;
+      refBox = `<h5>대표 글</h5>${refs.length ? refs.map(ptplLink).join('') : '<p class="muted">아직 발행된 글이 없어요.</p>'}`;
     }
-    return `<article class="ptpl-c${cur ? ' on' : ''}${allowEmbed && refs.length ? ' has-emb' : ''}"><header><h4>템플릿 <span class="num">${t.no}</span></h4>${tag}</header>
+    const top = gifs.length || (allowEmbed && refs.length); /* 그림이 있으면 글 순서보다 위 */
+    return `<article class="ptpl-c${cur || also ? ' on' : ''}${allowEmbed && refs.length ? ' has-emb' : ''}"><header><h4>템플릿 <span class="num">${t.no}</span></h4>${tag}</header>
       <p class="ptpl-n">${esc(t.name)}</p><p class="muted">${esc(t.what)}</p>
       <div class="ptpl-s">${(t.shape || []).map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
-      ${allowEmbed && refs.length ? refBox : ''}
+      ${top ? refBox : ''}
       <h5>글 순서</h5><ol>${(t.flow || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-      ${allowEmbed && refs.length ? '' : refBox}</article>`;
+      ${top ? '' : refBox}</article>`;
   }
   function ptplHtmlForBlog(blogId){
     const d = docs.find(x => x.id === 'post_tpl'); if (!d) return '<div class="empty">불러오는 중이에요.</div>';
@@ -6515,7 +6558,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const who = r => (r.blogs || []).includes('all') ? '7곳 공통' : (r.blogs || []).map(i => (d.blogs.find(x => x.id === i) || {}).name || i).join(' · ');
     const today = kst();
     const isActiveTpl = (t, r) => {
-      if (r.current === t.no) return true;
+      if (r.current === t.no || ptplAlso(t, r)) return true;
       const tr = r.trial && r.trial.no === t.no ? r.trial : null;
       return !!(tr && today <= tr.to);
     };
@@ -6571,6 +6614,48 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     </div>`;
     if (typeof stpOpen === 'function') stpOpen(`${r.label} · 템플릿 ${t.no}`, html);
   }
+  /* Claude에게 붙여 넣을 말. 숫자 뒤 '로/으로'는 끝자리로 고른다(3·6·0 → 으로) */
+  function ptplSay(t, r){
+    const no = `템플릿 ${t.no}${/[360]$/.test(String(t.no)) ? '으로' : '로'}`;
+    if (/상품/.test(r.label)) return `상품 ${no} 무드집 상품 글 써 줘. 상품 셋: (빈칸) / 자리 셋: (빈칸)`;
+    const d = docs.find(x => x.id === 'post_tpl') || {}, b = (d.blogs || []).find(x => x.id === (r.blogs || [])[0]);
+    return `${b ? b.name + ' ' : ''}${no} ${r.label} 써 줘. 브랜드: (빈칸) / 자리 셋: (빈칸)`;
+  }
+  const ptplStill = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ptplGifShow(wrap, idx){
+    const hit = ptplFind(wrap.dataset.ptplMkind, wrap.dataset.ptplMno), x = hit && ptplGifs(hit.t)[idx]; if (!x) return;
+    const v = wrap.querySelector('video'), im = wrap.querySelector('.ptpl-stage img'), pb = wrap.querySelector('[data-ptpl-pause]');
+    wrap.querySelectorAll('[data-ptpl-g]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ptplG) === idx)));
+    wrap.querySelector('[data-ptpl-gname]').textContent = x.name || '';
+    wrap.querySelector('[data-ptpl-gdo]').textContent = x.do || '';
+    const mov = ptplMp4(x), still = ptplStill();
+    v.hidden = !mov; im.hidden = mov; pb.hidden = !mov || still;
+    v.pause();
+    if (!mov) { v.removeAttribute('src'); im.src = x.img; im.alt = x.name || ''; return; }
+    /* muted는 innerHTML로 넣으면 안 먹는 브라우저가 있어 여기서 켠다 */
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = !still; v.controls = still;
+    if (stpImg(x)) v.poster = x.img; else v.removeAttribute('poster');
+    v.setAttribute('aria-label', x.name || 'GIF'); v.src = x.mp4;
+    if (!still) v.play().catch(err => { if (err.name === 'NotAllowedError') { v.controls = true; pb.hidden = true; } }); /* 기기가 막으면(저전력 등) 재생 단추를 보인다 */
+  }
+  function ptplOpenGif(kindKey, no){
+    const hit = ptplFind(kindKey, no); if (!hit) return;
+    const {r, t} = hit, gifs = ptplGifs(t), refs = ptplRefs(t), from = (t.from || []).filter(x => /^https:\/\//.test(x.url || ''));
+    if (!gifs.length) return;
+    const thumbs = gifs.length > 1 ? `<div class="ptpl-gt" role="group" aria-label="GIF 고르기">${gifs.map((x, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="${esc(x.name || 'GIF ' + (i + 1))}" data-ptpl-g="${i}">${stpImg(x) ? `<img src="${x.img}" alt="">` : `<span>${i + 1}</span>`}</button>`).join('')}</div>` : '';
+    stpOpen(`${r.label} · 템플릿 ${t.no}`, `<div class="ptpl-gm" data-ptpl-mkind="${esc(kindKey)}" data-ptpl-mno="${t.no}">
+      <div class="ptpl-gl"><div class="ptpl-stage"><video loop muted playsinline></video><img alt="" hidden></div>${thumbs}
+        <div class="ptpl-gc"><div role="status"><b data-ptpl-gname></b><span data-ptpl-gdo></span></div><button class="sb" type="button" data-ptpl-pause>멈추기</button></div></div>
+      <div class="ptpl-gr"><p class="ptpl-gn">${esc(t.name)}</p><p class="muted">${esc(t.what)}</p>
+        <section class="stp-ask"><h5>이 템플릿으로 시키는 말</h5><pre id="stpSayG" tabindex="0">${esc(ptplSay(t, r))}</pre><div class="stp-act"><button class="sb dark" type="button" data-stp-copy="G">이 말 복사</button><span class="saved" role="status"></span></div></section>
+        ${refs.length ? `<section><h5>올린 글</h5>${refs.map(ptplLink).join('')}</section>` : ''}
+        <section><h5>글 순서</h5><ol class="ptpl-mol">${(t.flow || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
+        ${from.length ? `<section><h5>보고 만든 본보기</h5>${from.map(ptplLink).join('')}</section>` : ''}</div></div>`);
+    const wrap = $('stpDlgBody').querySelector('.ptpl-gm'), v = wrap.querySelector('video'), pb = wrap.querySelector('[data-ptpl-pause]');
+    const label = () => { pb.textContent = v.paused ? '다시 재생' : '멈추기'; };
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    ptplGifShow(wrap, 0);
+  }
   function ptplBindEvents(root){
     if (!root || root.dataset.ptplBound) return;
     root.dataset.ptplBound = '1';
@@ -6590,6 +6675,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
         const cn = box.querySelector('[data-ptpl-cnote]'); if (cn) cn.textContent = ref.note || '';
         return;
       }
+      const gb = e.target.closest('[data-ptpl-gif]');
+      if (gb) { ptplOpenGif(gb.dataset.ptplGkind, gb.dataset.ptplGif); return; }
       const pb = e.target.closest('[data-ptpl-pop]');
       if (pb) {
         const box = pb.closest('.ptpl-emb'); if (!box) return;
@@ -6612,6 +6699,13 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     ptplBindEvents(box);
   }
   $('stpDlg')?.addEventListener('click', e => {
+    const gm = e.target.closest('.ptpl-gm');
+    if (gm) {
+      const g = e.target.closest('[data-ptpl-g]'), v = gm.querySelector('video');
+      if (g) ptplGifShow(gm, Number(g.dataset.ptplG));
+      else if (e.target.closest('[data-ptpl-pause]')) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
+      return;
+    }
     const mb = e.target.closest('[data-ptpl-mref]'); if (!mb) return;
     const wrap = mb.closest('.ptpl-modal'); if (!wrap) return;
     const hit = ptplFind(wrap.dataset.ptplMkind, wrap.dataset.ptplMno); if (!hit) return;
@@ -8984,7 +9078,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     const blogCnt = Object.values(pdoc.kinds || {}).reduce((n, r) => n + (r.templates || []).length, 0);
     $('stpCount').textContent = isBlog ? (pdoc.updated ? `고친 날 ${pdoc.updated.slice(0, 10)}` : '') : (stpDoc().updated ? `고친 날 ${stpDoc().updated}` : '');
     $('stpSkillBtn').hidden = !stpDoc().skill || !!guide || isBlog;
-    $('stpLead').textContent = isBlog ? '블로그별로 이미 올라간 대표 글을 템플릿으로 모아 둔 곳이에요. 무드집은 네이버 글을 바로 볼 수 있어요.' : guide ? guide.text || '' : stpLead;
+    $('stpLead').textContent = isBlog ? '블로그마다 쓰는 글 템플릿을 모아 둔 곳이에요. 무드집은 올린 글을 바로 볼 수 있고, GIF 템플릿은 그림을 누르면 움직여요.' : guide ? guide.text || '' : stpLead;
     $('stpKind').querySelectorAll('button').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.stpKind === stpKind));
       if (b.dataset.stpKind === '블로그') b.textContent = blogCnt ? `블로그 ${blogCnt}` : '블로그';
@@ -9006,6 +9100,8 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
   function stpClose(){
     const d = $('stpDlg'); if (!d || d.hidden) return;
     d.hidden = true;
+    d.querySelectorAll('video').forEach(v => v.pause());
+    $('stpDlgBody').replaceChildren(); /* 닫으면 GIF 재생과 iframe도 끝낸다. 열 때마다 stpOpen이 새로 채운다 */
     if (stpTrig && stpTrig.isConnected && typeof stpTrig.focus === 'function') stpTrig.focus();
     stpTrig = null;
   }
