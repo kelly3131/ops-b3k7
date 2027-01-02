@@ -1554,6 +1554,13 @@ body{background:var(--bg);letter-spacing:-.01em}
 .tabs.sub2 .tab[aria-selected="true"]{background:var(--soft);color:var(--ink);box-shadow:none}
 .tab.inactive,.tabs.sub2 .tab.inactive{color:var(--faint);opacity:.55;border:1px dashed var(--edge);background:transparent}
 .tab.inactive[aria-selected="true"],.tabs.sub2 .tab.inactive[aria-selected="true"]{opacity:.85;color:var(--muted);background:var(--soft);border-style:dashed}
+/* 2027-01-02 사용자 "프롬프트는 아이콘 누르면 팝업으로": 새 창 버튼 + 그 프롬프트 아이콘 한 쌍. 사이 선은 잘못 누르지 않게 나눈 것 */
+.tabpair{display:flex;flex:none}
+.tabpair .tab:first-child{padding-right:10px}
+.tab-ico{position:relative;display:grid;place-items:center;width:38px;padding:0}
+.tab-ico::before{content:"";position:absolute;left:0;top:50%;width:1px;height:14px;margin-top:-7px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.tab-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.tab-ico{width:44px}.tab-ico::after{content:"";position:absolute;inset:-3px -3px -3px 0}}
 .seg{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border:0;border-radius:var(--r-pill)}
 .seg button{border:0;background:transparent;color:var(--ink2);font-size:var(--fs-m);font-weight:500;padding:5px 14px;min-height:30px;border-radius:var(--r-pill);
   transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
@@ -1885,6 +1892,11 @@ html:has(.stp-dlg:not([hidden])){overflow:hidden}
 .stp-ask pre,.stp-say pre{margin:0;padding:14px;border-radius:var(--r-l);background:var(--soft);font-family:inherit;font-size:var(--fs-l);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .stp-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .stp-act .sb{min-height:44px;padding:8px 20px}
+/* 2027-01-02 AI Wrapped 프롬프트 팝업: 글이 길어 복사 버튼이 접힌 아래로 숨어서, 머리글처럼 아래에 붙여 둔다. 글 하나뿐이라 상자도 좁게 */
+.stp-dlg .cbox:has(.stp-long){width:min(720px,100%);padding-bottom:0}
+.stp-long{display:flex;flex-direction:column}
+.stp-long .stp-act{position:sticky;bottom:0;flex-wrap:wrap-reverse;row-gap:0;padding:12px 0;background:var(--solid);border-top:1px solid var(--line)}
+@media (max-width:700px){.stp-long .saved:not(:empty){padding-bottom:8px}}
 @media (max-width:700px){
   .stp-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   .stp-list.guide,.stp-gd{grid-template-columns:minmax(0,1fr)}
@@ -2783,7 +2795,9 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     <!-- 2026-12-27 사용자 "고니 html만들어준거. 운영판 배우기탭에 유튜브노트 전에 넣어줘": js/78-gonishop.js -->
     <button class="tab" role="tab" type="button" aria-selected="false" data-subgo="study:gonishop">고니 쇼핑구조</button>
     <!-- 2026-12-05 사용자: 유튜브 학습 노트를 로그인 뒤 새 창으로(Firestore pages/youtube) -->
-    <button class="tab" type="button" data-ytnote title="유튜브 학습 노트(프롬프트·제작 가이드)를 새 창으로 열어요">유튜브 노트 ↗</button>
+    <button class="tab" type="button" data-page="youtube" data-page-name="유튜브 학습 노트" title="유튜브 학습 노트(프롬프트·제작 가이드)를 새 창으로 열어요">유튜브 노트 ↗</button>
+    <!-- 2027-01-02 사용자 "프롬프트랑 결과, 운영판에 넣어줘 … 바로가기로 만들어서 이 페이지 띄우면 될듯.. 프롬프트는 아이콘 누르면 팝업으로 띄워서 복사버튼도": 결과와 프롬프트는 Firestore pages/ai_wrapped -->
+    <span class="tabpair"><button class="tab" type="button" data-page="ai_wrapped" data-page-name="AI Wrapped" title="1년 AI 사용 기록을 카드로 모은 페이지를 새 창으로 열어요">AI Wrapped ↗</button><button class="tab tab-ico" type="button" data-page-prompt="ai_wrapped" data-page-name="AI Wrapped" aria-haspopup="dialog" aria-label="AI Wrapped 프롬프트 보기" title="AI Wrapped 프롬프트 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 13h5"/></svg></button></span>
   </div>
   <section class="wide" aria-labelledby="s-study" id="study" data-panel="study" data-sub="study:notes" hidden>
     <!-- 2026-11-13 사용자 "공부탭에 글쓰기버튼 만들어서, 거기에 글쓰면 옵시디언에 md로 저장하게", "편집, 삭제버튼도": notes 컬렉션에 kind 'mine'으로 저장(sync 'pending') → Claude 회차(tasks/study_sync.md)가 자료 저장소 참고자료/내 글/에 md로 옮김 -->
@@ -8995,6 +9009,19 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (stpTrig && stpTrig.isConnected && typeof stpTrig.focus === 'function') stpTrig.focus();
     stpTrig = null;
   }
+  /* 2027-01-02 사용자 "프롬프트는 아이콘 누르면 팝업으로 띄워서 복사버튼도 만들어줘": 배우기 탭 줄의 아이콘(data-page-prompt) → pages/<이름>의 prompt.
+     기다리는 사이 다른 팝업을 열었으면(wait가 사라짐) 그 내용을 덮지 않는다 */
+  async function pagePrompt(id, name){
+    if (typeof db?.page !== 'function') { alert(name + ' 프롬프트는 깃 운영판(로그인)에서만 열려요.'); return; }
+    stpOpen(name + ' 프롬프트', '<div class="stp-long"><p class="muted" role="status">프롬프트 불러오는 중…</p></div>');
+    const wait = $('stpDlgBody').querySelector('p');
+    try {
+      const text = (await db.page(id))?.prompt;
+      if (!wait.isConnected) return;
+      if (!text) { wait.textContent = '아직 올라간 프롬프트가 없어요.'; return; }
+      $('stpDlgBody').innerHTML = `<div class="stp-ask stp-long"><pre id="stpSayP" tabindex="0">${esc(text)}</pre><div class="stp-act"><button class="sb dark" type="button" data-stp-copy="P" data-stp-done="복사했어요">프롬프트 복사</button><span class="saved" role="status"></span></div></div>`;
+    } catch (err) { wait.textContent = '불러오지 못했어요. 닫고 다시 눌러 보세요. (' + (err.code || err.message || String(err)) + ')'; }
+  }
   $('stpKind')?.addEventListener('click', e => { const b = e.target.closest('[data-stp-kind]'); if (b) { stpKind = b.dataset.stpKind; renderShortsTpl(); } });
   $('stpSkillBtn')?.addEventListener('click', () => stpOpen(stpDoc().skill.title, stpSkill(stpDoc().skill)));
   $('stpList')?.addEventListener('click', e => {
@@ -9011,7 +9038,7 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
     if (e.target === $('stpDlg')) return stpClose();
     const b = e.target.closest('[data-stp-copy]'); if (!b) return;
     const pre = $('stpSay' + b.dataset.stpCopy), msg = b.parentElement.querySelector('[role="status"]');
-    const done = '복사했어요. 빈칸을 채워 보내세요.';
+    const done = b.dataset.stpDone || '복사했어요. 빈칸을 채워 보내세요.'; /* 빈칸이 없는 글은 버튼에 data-stp-done */
     try { await navigator.clipboard.writeText(pre.textContent); msg.textContent = done; }
     catch (err) { /* 브라우저가 막으면 글을 골라 옛 방식으로 복사하고, 그것도 안 되면 골라 둔 채 알린다 */
       const g = getSelection(), r = document.createRange(); r.selectNodeContents(pre); g.removeAllRanges(); g.addRange(r);
@@ -9064,19 +9091,24 @@ Ego Lite 브라우저가 네이버에 로그인된 상태로 읽어서 일반 �
       return;
     }
     /* 2026-12-05 '유튜브' 메뉴: 로그인한 뒤에만 Firestore pages/youtube에서 학습 노트 html을 읽어 새 창(blob 주소)으로 연다.
-       공개 저장소에 파일로 두지 않는다(남의 프롬프트 원문이 들어 있음). 창은 누른 순간 먼저 열어야 팝업 차단을 안 당한다. */
-    if (e.target.closest('[data-ytnote]')) {
-      if (typeof db?.page !== 'function') { alert('유튜브 학습 노트는 깃 운영판(로그인)에서만 열려요.'); return; }
+       공개 저장소에 파일로 두지 않는다(남의 프롬프트 원문이 들어 있음). 창은 누른 순간 먼저 열어야 팝업 차단을 안 당한다.
+       2027-01-02 사용자 "바로가기로 만들어서 이 페이지 띄우면 될듯": AI Wrapped도 같이 쓴다. data-page = pages 문서 이름, data-page-name = 안내 글에 넣을 이름 */
+    const pg = e.target.closest('[data-page]');
+    if (pg) {
+      const name = pg.dataset.pageName;
+      if (typeof db?.page !== 'function') { alert(name + '는 깃 운영판(로그인)에서만 열려요.'); return; }
       const w = window.open('', '_blank');
       if (!w) { alert('팝업이 막혔어요. 이 사이트의 팝업을 허용해 주세요.'); return; }
-      w.document.write('<p style="font:15px sans-serif;padding:24px">유튜브 학습 노트 불러오는 중…</p>');
+      w.document.write('<p style="font:15px sans-serif;padding:24px">' + esc(name) + ' 불러오는 중…</p>');
       try {
-        const p = await db.page('youtube');
-        if (!p || !p.html) { w.document.body.innerHTML = '<p style="font:15px sans-serif;padding:24px">아직 올라간 학습 노트가 없어요.</p>'; return; }
+        const p = await db.page(pg.dataset.page);
+        if (!p || !p.html) { w.document.body.innerHTML = '<p style="font:15px sans-serif;padding:24px">아직 올라간 ' + esc(name) + '가 없어요.</p>'; return; }
         w.location.replace(URL.createObjectURL(new Blob([p.html], {type: 'text/html;charset=utf-8'})));
       } catch (err) { w.document.body.innerHTML = '<p style="font:15px sans-serif;padding:24px">불러오지 못했어요: ' + esc(err.code || err.message || String(err)) + '</p>'; }
       return;
     }
+    const pp = e.target.closest('[data-page-prompt]');
+    if (pp) { pagePrompt(pp.dataset.pagePrompt, pp.dataset.pageName); return; }
     const bs = e.target.closest('[data-bsns]');
     if (bs) { benchSns = bs.dataset.bsns; benchTag = 'all'; renderBench(); return; }
     const bt = e.target.closest('[data-btag]');
